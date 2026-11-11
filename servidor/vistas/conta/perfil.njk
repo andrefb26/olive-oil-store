@@ -1,0 +1,51 @@
+{% extends "layouts/base.njk" %}
+{% from "components/cabecalho-pagina.njk" import cabecalhoPagina %}
+{% from "componentes/formulario.njk" import campo, caixa, erroGeral %}
+
+{% block conteudo %}
+  {{ cabecalhoPagina("A minha conta", utilizador.email) }}
+
+  <section class="section section--sem-topo">
+    <div class="container">
+      <nav class="sub-nav" aria-label="Secções da conta">
+        <a class="sub-nav__link is-ativo" href="/conta">Perfil</a>
+        <a class="sub-nav__link" href="/conta/encomendas">Encomendas</a>
+      </nav>
+
+      {{ erroGeral(erros) }}
+
+      <div class="grelha grelha--duas">
+        <form class="formulario" method="post" action="/conta/perfil" novalidate>
+          <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+          <h2 class="section__titulo">Dados pessoais</h2>
+
+          {{ campo("nome", "Nome", valores, erros, "text", true) }}
+          {{ campo("telefone", "Telefone", valores, erros, "tel") }}
+          {{ campo("morada", "Morada", valores, erros) }}
+          {{ campo("codigoPostal", "Código postal", valores, erros) }}
+          {{ campo("localidade", "Localidade", valores, erros) }}
+          {{ campo("nif", "NIF (opcional)", valores, erros, "text", false,
+                   "Usado para pré-preencher a faturação nas suas compras.") }}
+          {{ caixa("newsletter", "Quero receber novidades e campanhas por email.", valores, erros) }}
+
+          <p class="formulario__acoes">
+            <button class="botao botao--primario" type="submit">Guardar</button>
+          </p>
+        </form>
+
+        <form class="formulario" method="post" action="/conta/password" novalidate>
+          <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+          <h2 class="section__titulo">Alterar password</h2>
+
+          {{ campo("passwordAtual", "Password atual", {}, erros, "password", true) }}
+          {{ campo("passwordNova", "Nova password", {}, erros, "password", true, "Pelo menos 10 caracteres.") }}
+
+          <p class="formulario__acoes">
+            <button class="botao botao--linha" type="submit">Alterar password</button>
+          </p>
+          <p class="campo__ajuda">Ao alterar a password, as sessões noutros dispositivos são terminadas.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+{% endblock %}

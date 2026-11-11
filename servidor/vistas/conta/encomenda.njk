@@ -1,0 +1,70 @@
+{% extends "layouts/base.njk" %}
+{% from "components/cabecalho-pagina.njk" import cabecalhoPagina %}
+{% from "componentes/encomenda.njk" import instrucoesPagamento, rastreio, artigos, dados %}
+
+{% block conteudo %}
+  {{ cabecalhoPagina("Encomenda " + encomenda.numero, encomenda.criadoEm | dataPt) }}
+
+  <section class="section section--sem-topo">
+    <div class="container container--estreito">
+      {% if nova %}
+        <p class="alerta alerta--sucesso" role="status">
+          {% if pagamentoEmLinha %}
+            Encomenda registada.
+          {% else %}
+            Encomenda registada. Vamos entrar em contacto para combinar o pagamento.
+          {% endif %}
+        </p>
+      {% endif %}
+
+      {% if podePagar %}
+        <form class="formulario" method="post" action="/conta/encomendas/{{ encomenda.id }}/pagar">
+          <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+          <div class="alerta" role="status">
+            <p>Esta encomenda está por pagar.</p>
+
+            {# Com mais do que um meio disponível, o cliente escolhe — senão
+               retomar o pagamento obrigá-lo-ia ao meio que falhou antes. #}
+            {% if metodosPagamento.length > 1 %}
+              {% for meio in metodosPagamento %}
+                <label class="opcao">
+                  <input class="opcao__radio" type="radio" name="metodoPagamento"
+                         value="{{ meio.valor }}" {% if loop.first %}checked{% endif %} />
+                  <span class="opcao__corpo">
+                    <span class="opcao__titulo">{{ meio.titulo }}</span>
+                    <span class="opcao__descricao">{{ meio.descricao }}</span>
+                  </span>
+                </label>
+              {% endfor %}
+            {% elif metodosPagamento.length == 1 %}
+              <input type="hidden" name="metodoPagamento" value="{{ metodosPagamento[0].valor }}" />
+              <p class="campo__ajuda">Pagamento por {{ metodosPagamento[0].titulo }}.</p>
+            {% endif %}
+
+            <p class="formulario__acoes">
+              <button class="botao botao--primario botao--pequeno" type="submit">
+                Pagar {{ encomenda.totalCentimos | euro }}
+              </button>
+            </p>
+          </div>
+        </form>
+      {% endif %}
+
+      {{ instrucoesPagamento(pagamento) }}
+      {{ rastreio(encomenda, rastreioUrl, nomeTransportadora) }}
+
+      {% if fatura %}
+        <p class="alerta" role="status">
+          A fatura desta encomenda está disponível.
+          <a class="botao botao--pequeno" href="/faturas/{{ fatura.id }}">Descarregar fatura</a>
+        </p>
+      {% endif %}
+
+      <p><a class="formulario__ligacao" href="/conta/encomendas">&larr; Voltar às encomendas</a></p>
+
+      {{ dados(encomenda) }}
+      {{ artigos(encomenda) }}
+
+    </div>
+  </section>
+{% endblock %}

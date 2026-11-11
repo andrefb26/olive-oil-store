@@ -1,0 +1,28 @@
+{% extends "layouts/base.njk" %}
+{% from "componentes/formulario.njk" import campo, erroGeral %}
+
+{% block conteudo %}
+  <section class="section">
+    <div class="container container--estreito">
+      <h1 class="cabecalho-pagina__titulo">Entrar</h1>
+      <p class="cabecalho-pagina__subtitulo">Aceda à sua conta para acompanhar encomendas.</p>
+
+      {{ erroGeral(erros) }}
+
+      <form class="formulario" method="post" action="/entrar" novalidate>
+        <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+        <input type="hidden" name="destino" value="{{ destino }}" />
+
+        {{ campo("email", "Email", valores, erros, "email", true) }}
+        {{ campo("password", "Password", valores, erros, "password", true) }}
+
+        <p class="formulario__acoes">
+          <button class="botao botao--primario" type="submit">Entrar</button>
+          <a class="formulario__ligacao" href="/recuperar-password">Esqueci-me da password</a>
+        </p>
+      </form>
+
+      <p class="formulario__rodape">Ainda não tem conta? <a href="/registar">Criar conta</a></p>
+    </div>
+  </section>
+{% endblock %}

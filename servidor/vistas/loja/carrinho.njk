@@ -1,0 +1,75 @@
+{% extends "layouts/base.njk" %}
+{% from "components/cabecalho-pagina.njk" import cabecalhoPagina %}
+
+{% block conteudo %}
+  {{ cabecalhoPagina("Carrinho") }}
+
+  <section class="section section--sem-topo">
+    <div class="container">
+      {% if linhas.length == 0 %}
+        <p class="alerta">O carrinho está vazio.</p>
+        <p class="hero__acoes"><a class="botao botao--primario" href="/comprar">Ver os azeites</a></p>
+      {% else %}
+        <div class="tabela-envolvente">
+          <table class="tabela">
+            <caption class="visually-hidden">Artigos no carrinho</caption>
+            <thead>
+              <tr>
+                <th scope="col">Produto</th>
+                <th scope="col">Preço</th>
+                <th scope="col">Quantidade</th>
+                <th scope="col">Total</th>
+                <th scope="col"><span class="visually-hidden">Ações</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for linha in linhas %}
+                <tr>
+                  <th scope="row">
+                    <a href="/azeite/{{ linha.produto.slug }}/">{{ linha.produto.nome }}</a>
+                    <span class="tabela__nota">{{ linha.produto.volume }}</span>
+                  </th>
+                  <td>{{ linha.produto.precoCentimos | euro }}</td>
+                  <td>
+                    <form class="formulario formulario--linha" method="post" action="/carrinho/atualizar">
+                      <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+                      <input type="hidden" name="slug" value="{{ linha.produto.slug }}" />
+                      <label class="visually-hidden" for="q-{{ linha.produto.slug }}">Quantidade</label>
+                      <input class="campo__controlo campo__controlo--estreito" id="q-{{ linha.produto.slug }}"
+                             type="number" name="quantidade" value="{{ linha.quantidade }}" min="0" max="99" />
+                      <button class="botao botao--linha botao--pequeno" type="submit">Atualizar</button>
+                    </form>
+                  </td>
+                  <td>{{ linha.totalCentimos | euro }}</td>
+                  <td>
+                    <form method="post" action="/carrinho/remover">
+                      <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+                      <input type="hidden" name="slug" value="{{ linha.produto.slug }}" />
+                      <button class="botao botao--linha botao--pequeno" type="submit">Remover</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="resumo">
+          <p class="resumo__linha"><span>Subtotal</span> <strong>{{ subtotalCentimos | euro }}</strong></p>
+          <p class="resumo__nota">
+            O custo de entrega é escolhido no passo seguinte:
+            {% for metodo in metodos %}
+              {{ metodo.titulo | lower }} ({{ metodo.custoCentimos | euro }}){% if not loop.last %}, {% endif %}
+            {% endfor %}.
+            Os portes dependem do peso e do código postal de entrega — o valor
+            final é apresentado no checkout, antes do pagamento.
+          </p>
+          <p class="resumo__acoes">
+            <a class="botao botao--primario" href="/checkout">Finalizar compra</a>
+            <a class="botao botao--linha" href="/comprar">Continuar a comprar</a>
+          </p>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

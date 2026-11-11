@@ -1,0 +1,200 @@
+{% extends "layouts/base.njk" %}
+{% from "components/cabecalho-pagina.njk" import cabecalhoPagina %}
+{% from "componentes/formulario.njk" import campo, area, caixa, erroGeral %}
+
+{% block conteudo %}
+  {{ cabecalhoPagina("Finalizar compra", "Confirme os artigos, escolha como quer receber e como quer pagar.") }}
+
+  <section class="section section--sem-topo">
+    <div class="container">
+      {{ erroGeral(erros) }}
+
+      <div class="grelha grelha--duas">
+        <form class="formulario" method="post" action="/checkout" novalidate>
+          <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+
+          {# --- Contacto -------------------------------------------------
+             Primeiro de propósito: sem conta, é o email e o telemóvel que
+             fazem chegar a confirmação, a referência de pagamento e o
+             rastreio. Tudo o resto depende disto estar certo. #}
+          <fieldset class="campo-grupo">
+            <legend class="campo-grupo__titulo">Os seus dados</legend>
+
+            {% if not utilizador %}
+              <p class="campo__ajuda campo__ajuda--destaque">
+                Já tem conta? <a href="/entrar?destino=/checkout">Inicie sessão</a> para
+                preencher tudo automaticamente — ou continue sem conta.
+              </p>
+            {% endif %}
+
+            {{ campo("nome", "Nome completo", valores, erros, "text", true) }}
+            {{ campo("email", "Email", valores, erros, "email", true,
+                     "Enviamos aqui a confirmação e a fatura.") }}
+            {# Repetido para apanhar gralhas: um email mal escrito só se
+               descobre quando o cliente diz que não recebeu nada. #}
+            {{ campo("emailConfirmacao", "Confirmar email", valores, erros, "email", true) }}
+            {{ campo("telefone", "Telemóvel", valores, erros, "tel", true,
+                     "Obrigatório. Usamos para o MB WAY e para avisar do envio. Ex.: 912 345 678") }}
+          </fieldset>
+
+          {# --- Entrega --------------------------------------------------- #}
+          <fieldset class="campo-grupo">
+            <legend class="campo-grupo__titulo">Método de entrega</legend>
+
+            {% for metodo in metodos %}
+              <label class="opcao">
+                <input
+                  class="opcao__radio"
+                  type="radio"
+                  name="metodoEntrega"
+                  value="{{ metodo.valor }}"
+                  data-exige-morada="{{ 'sim' if metodo.exigeMorada else 'nao' }}"
+                  {% if valores.metodoEntrega == metodo.valor %}checked{% endif %}
+                />
+                <span class="opcao__corpo">
+                  <span class="opcao__titulo">{{ metodo.titulo }}</span>
+                  <span class="opcao__descricao">{{ metodo.descricao }}</span>
+                </span>
+                <span class="opcao__preco" {% if metodo.exigeMorada %}data-custo-envio{% endif %}>
+                  {{ metodo.custoCentimos | euro }}
+                </span>
+              </label>
+            {% endfor %}
+
+            {% if erros.metodoEntrega %}<span class="campo__erro">{{ erros.metodoEntrega }}</span>{% endif %}
+
+            <p class="campo__ajuda">
+              No levantamento no local, a recolha é em
+              {{ site.morada.rua }}, {{ site.morada.lugar }} —
+              {{ site.morada.codigoPostal }} {{ site.morada.localidade }}.
+              Avisamos por email e SMS assim que estiver pronta.
+            </p>
+          </fieldset>
+
+          {# Só é preciso preencher com entrega por transportadora; o servidor
+             valida isto outra vez, o data-morada é apenas conveniência. #}
+          <fieldset class="campo-grupo" data-morada hidden>
+            <legend class="campo-grupo__titulo">Morada de entrega</legend>
+            {{ campo("nomeDestinatario", "Nome de quem recebe", valores, erros) }}
+            {{ campo("morada", "Morada", valores, erros) }}
+            {{ campo("codigoPostal", "Código postal", valores, erros, "text", false, "Ex.: 4000-001") }}
+            {{ campo("localidade", "Localidade", valores, erros) }}
+          </fieldset>
+
+          {# --- Faturação -------------------------------------------------
+             O NIF é opcional: um consumidor final não é obrigado a pedir
+             fatura com contribuinte. #}
+          <fieldset class="campo-grupo">
+            <legend class="campo-grupo__titulo">Faturação</legend>
+            {{ campo("nif", "NIF (opcional)", valores, erros, "text", false,
+                     "Só se quiser a fatura com o seu contribuinte.") }}
+
+            {{ caixa("faturacaoDiferente", "Usar uma morada de faturação diferente",
+                     valores, erros, false, "faturacao") }}
+
+            <div data-faturacao hidden>
+              {{ campo("faturacaoNome", "Nome ou empresa", valores, erros) }}
+              {{ campo("faturacaoMorada", "Morada de faturação", valores, erros) }}
+              {{ campo("faturacaoCodigoPostal", "Código postal", valores, erros) }}
+              {{ campo("faturacaoLocalidade", "Localidade", valores, erros) }}
+            </div>
+          </fieldset>
+
+          {# --- Pagamento -------------------------------------------------
+             O erro fica FORA do `if`: a lista de meios é recalculada a cada
+             tentativa e pode ficar vazia justamente por causa do erro (ex.:
+             escolher MB WAY com um número estrangeiro elimina-o da lista).
+             Dentro do `if`, a mensagem desaparecia e o cliente via um 422 sem
+             explicação nenhuma. #}
+          <fieldset class="campo-grupo">
+            <legend class="campo-grupo__titulo">Como quer pagar</legend>
+
+            {% for meio in metodosPagamento %}
+              <label class="opcao">
+                <input
+                  class="opcao__radio"
+                  type="radio"
+                  name="metodoPagamento"
+                  value="{{ meio.valor }}"
+                  {% if valores.metodoPagamento == meio.valor %}checked{% endif %}
+                />
+                <span class="opcao__corpo">
+                  <span class="opcao__titulo">{{ meio.titulo }}</span>
+                  <span class="opcao__descricao">{{ meio.descricao }}</span>
+                </span>
+              </label>
+            {% endfor %}
+
+            {% if not metodosPagamento.length %}
+              <p class="campo__ajuda">
+                {% if pagamentoEmLinha %}
+                  Nenhum dos meios de pagamento em linha serve para os dados
+                  indicados. Reveja o número de telemóvel acima.
+                {% else %}
+                  O pagamento em linha está temporariamente indisponível. A
+                  encomenda fica registada e entramos em contacto para combinar
+                  o pagamento.
+                {% endif %}
+              </p>
+            {% endif %}
+
+            {% if erros.metodoPagamento %}
+              <span class="campo__erro">{{ erros.metodoPagamento }}</span>
+            {% endif %}
+          </fieldset>
+
+          {# --- Notas e consentimentos ------------------------------------ #}
+          <fieldset class="campo-grupo">
+            <legend class="campo-grupo__titulo">Antes de concluir</legend>
+
+            {{ area("notas", "Notas para o lagar (opcional)", valores, erros, 3) }}
+
+            {# A aceitação é gravada com data e versão dos termos — é isso que
+               a torna demonstrável se alguma vez for preciso. #}
+            {{ caixa("aceitaTermos", "", valores, erros,
+                     'Li e aceito os <a href="/termos-e-condicoes/" target="_blank" rel="noopener">Termos e Condições</a>
+                      e a <a href="/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.') }}
+
+            {{ caixa("newsletter", "Quero receber novidades e campanhas por email. (opcional)", valores, erros) }}
+          </fieldset>
+
+          <p class="formulario__acoes">
+            <button class="botao botao--primario" type="submit">
+              {% if metodosPagamento.length %}Pagar e concluir{% else %}Confirmar encomenda{% endif %}
+            </button>
+            <a class="formulario__ligacao" href="/carrinho">Voltar ao carrinho</a>
+          </p>
+
+          {% if metodosPagamento.length %}
+            <p class="campo__ajuda">
+              Pagamento seguro. Os dados do cartão são introduzidos nas páginas da Stripe
+              e nunca passam por este site; o MB WAY é confirmado na aplicação do seu
+              telemóvel.
+            </p>
+          {% endif %}
+        </form>
+
+        <aside class="resumo resumo--lateral" aria-label="Resumo da encomenda">
+          <h2 class="resumo__titulo">Resumo</h2>
+          <ul class="resumo__lista">
+            {% for linha in linhas %}
+              <li class="resumo__artigo">
+                <span>{{ linha.quantidade }} × {{ linha.produto.nome }} {{ linha.produto.volume }}</span>
+                <span>{{ linha.totalCentimos | euro }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+          <p class="resumo__linha"><span>Subtotal</span> <strong>{{ subtotalCentimos | euro }}</strong></p>
+          <p class="resumo__nota">
+            O custo de entrega depende do peso e do código postal, e é somado ao
+            total antes do pagamento.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/assets/js/checkout.js" defer></script>
+{% endblock %}

@@ -1,0 +1,51 @@
+/* Resumo de valores do carrinho e do checkout. */
+
+.resumo {
+  margin-top: var(--espaco-6);
+  padding: var(--espaco-5);
+  background-color: var(--fundo-superficie);
+  border: var(--borda);
+  border-radius: var(--raio-grande);
+}
+
+.resumo--lateral {
+  align-self: start;
+  position: sticky;
+  top: calc(84px + var(--espaco-4));
+}
+
+.resumo__titulo {
+  font-size: var(--texto-xl);
+}
+
+.resumo__lista {
+  margin: var(--espaco-4) 0;
+}
+
+.resumo__artigo,
+.resumo__linha {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-4);
+  padding-block: var(--espaco-2);
+  font-size: var(--texto-sm);
+}
+
+.resumo__linha {
+  padding-top: var(--espaco-4);
+  border-top: var(--borda);
+  font-size: var(--texto-base);
+}
+
+.resumo__nota {
+  margin-top: var(--espaco-3);
+  color: var(--texto-secundario);
+  font-size: var(--texto-xs);
+}
+
+.resumo__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-4);
+  margin-top: var(--espaco-5);
+}

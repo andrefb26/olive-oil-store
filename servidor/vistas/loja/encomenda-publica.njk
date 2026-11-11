@@ -1,0 +1,60 @@
+{% extends "layouts/base.njk" %}
+{% from "components/cabecalho-pagina.njk" import cabecalhoPagina %}
+{% from "componentes/encomenda.njk" import instrucoesPagamento, rastreio, artigos, dados %}
+
+{# Página da encomenda para quem comprou SEM conta. O acesso vem do token no
+   URL (ver servidor/rotas/publico.js), por isso todos os links desta página
+   têm de o levar consigo — senão o cliente perde o acesso ao primeiro clique. #}
+
+{% block conteudo %}
+  {{ cabecalhoPagina("Encomenda " + encomenda.numero, encomenda.criadoEm | dataPt) }}
+
+  <section class="section section--sem-topo">
+    <div class="container container--estreito">
+      {% if nova %}
+        <p class="alerta alerta--sucesso" role="status">
+          Encomenda registada. Enviámos a confirmação para {{ encomenda.email }}.
+        </p>
+      {% endif %}
+
+      {{ instrucoesPagamento(pagamento) }}
+      {{ rastreio(encomenda, rastreioUrl, nomeTransportadora) }}
+
+      {% if fatura %}
+        <p class="alerta" role="status">
+          A fatura desta encomenda está disponível.
+          <a class="botao botao--pequeno" href="/faturas/{{ fatura.id }}?t={{ token }}">
+            Descarregar fatura
+          </a>
+        </p>
+      {% endif %}
+
+      {{ dados(encomenda) }}
+      {{ artigos(encomenda) }}
+
+      {# Criar conta depois da compra: a encomenda passa a ficar ligada a ela,
+         com o histórico todo. O email já vem preenchido e é o que faz a
+         ligação — ver servidor/rotas/auth.js. #}
+      {% if podeCriarConta %}
+        <div class="alerta alerta--informacao">
+          <p>
+            <strong>Quer guardar esta encomenda?</strong>
+            Crie uma conta com {{ encomenda.email }} e passa a ver aqui o histórico
+            de todas as suas compras, sem precisar deste link.
+          </p>
+          <p>
+            <a class="botao botao--primario botao--pequeno"
+               href="/registar?email={{ encomenda.email | urlencode }}&encomenda={{ encomenda.id }}&t={{ token }}">
+              Criar conta
+            </a>
+          </p>
+        </div>
+      {% endif %}
+
+      <p class="campo__ajuda">
+        Guarde este link — é por ele que acede a esta encomenda sem iniciar sessão.
+        Qualquer dúvida, responda ao email de confirmação ou ligue-nos.
+      </p>
+    </div>
+  </section>
+{% endblock %}

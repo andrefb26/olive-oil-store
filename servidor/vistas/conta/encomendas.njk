@@ -1,0 +1,46 @@
+{% extends "layouts/base.njk" %}
+{% from "components/cabecalho-pagina.njk" import cabecalhoPagina %}
+
+{% block conteudo %}
+  {{ cabecalhoPagina("As minhas encomendas") }}
+
+  <section class="section section--sem-topo">
+    <div class="container">
+      <nav class="sub-nav" aria-label="Secções da conta">
+        <a class="sub-nav__link" href="/conta">Perfil</a>
+        <a class="sub-nav__link is-ativo" href="/conta/encomendas">Encomendas</a>
+      </nav>
+
+      {% if encomendas.length == 0 %}
+        <p class="alerta">Ainda não fez nenhuma encomenda.</p>
+        <p class="hero__acoes"><a class="botao botao--primario" href="/comprar">Ver os azeites</a></p>
+      {% else %}
+        <div class="tabela-envolvente">
+          <table class="tabela">
+            <caption class="visually-hidden">Histórico de encomendas</caption>
+            <thead>
+              <tr>
+                <th scope="col">Nº</th>
+                <th scope="col">Data</th>
+                <th scope="col">Entrega</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for encomenda in encomendas %}
+                <tr>
+                  <th scope="row"><a href="/conta/encomendas/{{ encomenda.id }}">{{ encomenda.numero }}</a></th>
+                  <td>{{ encomenda.criadoEm | dataPt }}</td>
+                  <td>{{ "Levantamento" if encomenda.metodoEntrega == "LEVANTAMENTO_LOCAL" else "Transportadora" }}</td>
+                  <td><span class="etiqueta">{{ encomenda.estado | replace("_", " ") | lower }}</span></td>
+                  <td>{{ encomenda.totalCentimos | euro }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

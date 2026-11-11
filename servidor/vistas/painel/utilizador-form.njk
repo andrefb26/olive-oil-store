@@ -1,0 +1,35 @@
+{% extends "painel/_layout.njk" %}
+{% from "componentes/formulario.njk" import campo, escolha, erroGeral %}
+
+{% block painel %}
+  {{ erroGeral(erros) }}
+
+  <form class="formulario" method="post"
+        action="{{ '/painel/utilizadores' if novo else '/painel/utilizadores/' + valores.id }}" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+
+    {{ campo("nome", "Nome", valores, erros, "text", true) }}
+    {{ campo("email", "Email", valores, erros, "email", true) }}
+    {{ campo("telefone", "Telefone", valores, erros, "tel") }}
+
+    {% set opcoesPapel = [] %}
+    {% for p in papeis %}{% set opcoesPapel = (opcoesPapel.push({ valor: p, titulo: p | lower }), opcoesPapel) %}{% endfor %}
+    {{ escolha("papel", "Papel", opcoesPapel, valores, erros) }}
+
+    {% if not novo %}
+      {% set opcoesEstado = [
+        { valor: "1", titulo: "Ativa" },
+        { valor: "0", titulo: "Desativada" }
+      ] %}
+      {{ escolha("ativo", "Estado da conta", opcoesEstado, { ativo: "1" if valores.ativo else "0" }, erros) }}
+    {% endif %}
+
+    {{ campo("password", "Password" if novo else "Nova password (deixar vazio para manter)",
+             valores, erros, "password", novo, "Pelo menos 10 caracteres.") }}
+
+    <p class="formulario__acoes">
+      <button class="botao botao--primario" type="submit">{{ "Criar" if novo else "Guardar" }}</button>
+      <a class="formulario__ligacao" href="/painel/utilizadores">Cancelar</a>
+    </p>
+  </form>
+{% endblock %}

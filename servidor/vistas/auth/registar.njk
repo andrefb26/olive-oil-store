@@ -1,0 +1,45 @@
+{% extends "layouts/base.njk" %}
+{% from "componentes/formulario.njk" import campo, caixa, erroGeral %}
+
+{% block conteudo %}
+  <section class="section">
+    <div class="container container--estreito">
+      <h1 class="cabecalho-pagina__titulo">Criar conta</h1>
+      <p class="cabecalho-pagina__subtitulo">Para encomendar e acompanhar as suas compras.</p>
+
+      {{ erroGeral(erros) }}
+
+      <form class="formulario" method="post" action="/registar" novalidate>
+        <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+
+        {# Vindo do convite numa encomenda feita sem conta: o par (encomenda,
+           token) viaja escondido para que a conta fique logo ligada a ela.
+           Ver reclamarEncomendas() em servidor/rotas/auth.js. #}
+        {% if valores.encomenda %}
+          <input type="hidden" name="encomenda" value="{{ valores.encomenda }}" />
+          <input type="hidden" name="t" value="{{ valores.t }}" />
+          <p class="alerta alerta--informacao">
+            Ao criar a conta, a encomenda que acabou de fazer passa a ficar
+            guardada no seu histórico.
+          </p>
+        {% endif %}
+
+        {{ campo("nome", "Nome", valores, erros, "text", true) }}
+        {{ campo("email", "Email", valores, erros, "email", true) }}
+        {{ campo("telefone", "Telemóvel (opcional)", valores, erros, "tel", false,
+                 "Ex.: 912 345 678. Usamos para avisar do envio das encomendas.") }}
+        {{ campo("nif", "NIF (opcional)", valores, erros, "text", false,
+                 "Preenche automaticamente a faturação nas suas compras.") }}
+        {{ campo("password", "Password", valores, erros, "password", true, "Pelo menos 10 caracteres.") }}
+
+        {{ caixa("newsletter", "Quero receber novidades e campanhas por email. (opcional)", valores, erros) }}
+
+        <p class="formulario__acoes">
+          <button class="botao botao--primario" type="submit">Criar conta</button>
+        </p>
+      </form>
+
+      <p class="formulario__rodape">Já tem conta? <a href="/entrar">Entrar</a></p>
+    </div>
+  </section>
+{% endblock %}

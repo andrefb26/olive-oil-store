@@ -1,0 +1,65 @@
+{% extends "layouts/base.njk" %}
+{% from "components/cartao-produto.njk" import cartaoProduto %}
+
+{% block conteudo %}
+  <section class="section">
+    <div class="container">
+      <nav class="migalhas" aria-label="Onde estou">
+        <a href="/comprar">Comprar Azeite</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ produto.nome }} {{ produto.volume }}</span>
+      </nav>
+
+      <div class="produto">
+        <figure class="produto__media">
+          <img class="produto__imagem" src="{{ produto.imagem }}" alt="{{ produto.alt or produto.nome }}"
+               width="800" height="800" />
+        </figure>
+
+        <div class="produto__info">
+          <p class="eyebrow">{{ produto.volume }}</p>
+          <h1 class="produto__titulo">{{ produto.nome }}</h1>
+          <p class="produto__resumo">{{ produto.resumo | replace("\n", " ") }}</p>
+          <p class="produto__preco">
+            {{ produto.precoCentimos | euro }}
+            {% set porLitro = produto | precoLitro %}
+            {% if porLitro %}<span class="produto__preco-litro">{{ porLitro }}</span>{% endif %}
+          </p>
+          <p class="produto__descricao">{{ produto.descricao }}</p>
+
+          <div class="produto__acoes">
+            {% if produto.disponivel and (not produto.gerirStock or produto.stock > 0) %}
+              <form class="formulario formulario--linha" method="post" action="/carrinho/adicionar">
+                <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+                <input type="hidden" name="slug" value="{{ produto.slug }}" />
+                <label class="campo campo--compacto">
+                  <span class="campo__etiqueta">Quantidade</span>
+                  {# O máximo acompanha o stock quando ele é gerido: pedir mais do
+                     que existe só seria recusado no checkout, tarde de mais. #}
+                  <input class="campo__controlo" type="number" name="quantidade" value="1" min="1"
+                         max="{% if produto.gerirStock %}{{ produto.stock }}{% else %}99{% endif %}" />
+                </label>
+                <button class="botao botao--primario" type="submit">Adicionar ao carrinho</button>
+              </form>
+            {% else %}
+              <span class="cartao-produto__esgotado">Esgotado</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% if outros.length %}
+    <section class="section section--clara">
+      <div class="container">
+        <header class="section__cabecalho">
+          <h2 class="section__titulo">Outros formatos</h2>
+        </header>
+        <div class="grelha grelha--produtos">
+          {% for p in outros %}{{ cartaoProduto(p, csrfToken) }}{% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

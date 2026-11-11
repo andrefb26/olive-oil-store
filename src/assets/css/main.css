@@ -1,0 +1,45 @@
+/* =============================================================================
+   Lagar Exemplo — folha de estilos principal
+   Único ficheiro ligado ao HTML. Importa as camadas pela ordem de especificidade:
+
+   1. base       — reset, variáveis (tokens) e tipografia global
+   2. layout     — estruturas da página (container, grelha, header, footer)
+   3. components — peças reutilizáveis (botão, cartão, hero, secção…)
+   4. utils      — utilitários e acessibilidade (sempre no fim)
+
+   Regra: cada componente tem o seu ficheiro e todas as cores/espaços vêm dos
+   tokens em base/tokens.css. Não escrever valores fixos fora desse ficheiro.
+   ========================================================================== */
+
+/* 1. Base ------------------------------------------------------------------ */
+@import "base/reset.css";
+@import "base/tokens.css";
+@import "base/tipografia.css";
+
+/* 2. Layout ---------------------------------------------------------------- */
+@import "layout/pagina.css";
+@import "layout/container.css";
+@import "layout/grelha.css";
+@import "layout/site-header.css";
+@import "layout/site-footer.css";
+@import "layout/painel.css";
+
+/* 3. Componentes ----------------------------------------------------------- */
+@import "components/eyebrow.css";
+@import "components/botao.css";
+@import "components/hero.css";
+@import "components/carrossel.css";
+@import "components/section.css";
+@import "components/cartao-produto.css";
+@import "components/cabecalho-pagina.css";
+@import "components/contactos.css";
+@import "components/produto.css";
+@import "components/prose.css";
+@import "components/formulario.css";
+@import "components/tabela.css";
+@import "components/alerta.css";
+@import "components/resumo.css";
+
+/* 4. Utilitários ----------------------------------------------------------- */
+@import "utils/acessibilidade.css";
+@import "utils/helpers.css";

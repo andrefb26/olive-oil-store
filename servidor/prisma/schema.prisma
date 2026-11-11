@@ -1,0 +1,403 @@
+// Esquema da base de dados do Lagar Exemplo.
+//
+// Regra de ouro: dinheiro é sempre guardado em CÊNTIMOS (Int). Nunca Float —
+// 0.1 + 0.2 não dá 0.3 e uma loja não se pode dar a esse luxo.
+//
+// Para passar a PostgreSQL: trocar `provider` para "postgresql", apontar
+// DATABASE_URL para o servidor e correr `npx prisma migrate dev`.
+//
+// Os campos de papel, estado e método de entrega são String porque o conector
+// SQLite do Prisma não suporta enums. Os valores permitidos estão listados no
+// comentário de cada campo e são validados com zod nas rotas (a lista viva
+// está em servidor/rotas/painel.js e servidor/lib/envio.js). Em PostgreSQL
+// podem ser promovidos a enum sem alterar o código da aplicação.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Utilizador {
+  id           String   @id @default(cuid())
+  nome         String
+  email        String   @unique
+  passwordHash String
+  papel        String   @default("CLIENTE") // Papel: ADMIN | TRABALHADOR | CLIENTE
+  telefone     String?
+  // Morada guardada no perfil, usada para pré-preencher o checkout.
+  morada       String?
+  codigoPostal String?
+  localidade   String?
+  // NIF guardado no perfil, usado para pré-preencher a faturação.
+  nif          String?
+  // Consentimento de marketing. Separado da conta: o RGPD exige que seja
+  // dado activamente e possa ser retirado sem apagar a conta.
+  newsletter   Boolean  @default(false)
+  // Desativar em vez de apagar preserva o histórico de encomendas.
+  ativo        Boolean  @default(true)
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  sessoes    Sessao[]
+  tokens     TokenRecuperacao[]
+  encomendas Encomenda[]
+}
+
+model Sessao {
+  id           String   @id @default(cuid())
+  // Só o SHA-256 do token é guardado; o valor em claro vive apenas no cookie.
+  tokenHash    String   @unique
+  utilizadorId String
+  expiraEm     DateTime
+  criadoEm     DateTime @default(now())
+  userAgent    String?
+  ip           String?
+
+  utilizador Utilizador @relation(fields: [utilizadorId], references: [id], onDelete: Cascade)
+
+  @@index([utilizadorId])
+}
+
+model TokenRecuperacao {
+  id           String    @id @default(cuid())
+  tokenHash    String    @unique
+  utilizadorId String
+  expiraEm     DateTime
+  usadoEm      DateTime?
+  criadoEm     DateTime  @default(now())
+
+  utilizador Utilizador @relation(fields: [utilizadorId], references: [id], onDelete: Cascade)
+
+  @@index([utilizadorId])
+}
+
+model Produto {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  nome          String
+  volume        String
+  resumo        String
+  descricao     String
+  precoCentimos Int
+  // Peso do artigo já embalado, usado no cálculo dos portes.
+  pesoGramas    Int      @default(500)
+  imagem        String
+  alt           String?
+  destaque      Boolean  @default(false)
+  disponivel    Boolean  @default(true)
+  // Gestão de stock desligada por omissão: `disponivel` continua a mandar e
+  // nada no comportamento actual muda. Ligada, `stock` passa a ser
+  // decrementado na mesma transacção que cria a encomenda.
+  gerirStock    Boolean  @default(false)
+  stock         Int      @default(0)
+  criadoEm      DateTime @default(now())
+  atualizadoEm  DateTime @updatedAt
+
+  linhas LinhaEncomenda[]
+}
+
+model Encomenda {
+  id           String  @id @default(cuid())
+  numero       String  @unique
+  // Opcional: uma compra sem conta (guest checkout) não tem utilizador. Os
+  // dados de contacto vivem na própria encomenda, para que o histórico
+  // sobreviva a uma conta apagada e para que o guest possa ser reclamado
+  // mais tarde por quem registar a mesma morada de email.
+  utilizadorId String?
+  // Estado: PENDENTE | PAGA | EM_PREPARACAO | PRONTA_LEVANTAMENTO | ENVIADA |
+  // ENTREGUE | CANCELADA | FALHADA | REEMBOLSADA
+  estado       String  @default("PENDENTE")
+
+  // --- Contacto do comprador ----------------------------------------------
+  // Cópia, não referência: o email de uma encomenda de 2026 é o que foi usado
+  // em 2026, mesmo que a conta o mude depois.
+  email    String
+  nome     String
+  // Obrigatório desde a introdução das notificações por SMS. Guardado em
+  // formato E.164 (+351912345678) para que qualquer gateway o aceite.
+  telefone String?
+
+  // --- Método: LEVANTAMENTO_LOCAL | TRANSPORTADORA ------------------------
+  metodoEntrega      String
+  custoEnvioCentimos Int
+  subtotalCentimos   Int
+  totalCentimos      Int
+
+  // Preenchidos apenas quando o método é TRANSPORTADORA.
+  nomeDestinatario String?
+  morada           String?
+  codigoPostal     String?
+  localidade       String?
+  pais             String? @default("PT")
+  notas            String?
+
+  // --- Faturação ----------------------------------------------------------
+  // NIF é opcional (consumidor final não é obrigado a pedir fatura com NIF).
+  nif                   String?
+  // Preenchidos só quando a morada de faturação difere da de entrega; a
+  // ausência significa "usar a de entrega".
+  faturacaoNome         String?
+  faturacaoMorada       String?
+  faturacaoCodigoPostal String?
+  faturacaoLocalidade   String?
+  faturacaoPais         String?
+
+  // --- Consentimentos -----------------------------------------------------
+  // Data em vez de boolean: a prova de aceitação exige saber QUANDO, e a
+  // versão dos termos em vigor nessa altura.
+  aceitouTermosEm DateTime?
+  termosVersao    String?
+  newsletter      Boolean   @default(false)
+
+  // --- Acesso sem conta ---------------------------------------------------
+  // SHA-256 de um token aleatório. O valor em claro só existe no link enviado
+  // por email/SMS; quem conseguir ler esta tabela não consegue forjá-lo.
+  tokenAcessoHash String? @unique
+
+  // --- Expedição ----------------------------------------------------------
+  // Transportadora: CTT | DPD | GLS | NACEX | DHL | OUTRA (ver lib/transportadoras.js)
+  transportadora String?
+  codigoRastreio String?
+  expedidaEm     DateTime?
+  entregueEm     DateTime?
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  utilizador Utilizador?      @relation(fields: [utilizadorId], references: [id], onDelete: SetNull)
+  linhas     LinhaEncomenda[]
+  pagamentos Pagamento[]
+  faturas    Fatura[]
+
+  @@index([utilizadorId])
+  @@index([email])
+  @@index([estado])
+  @@index([criadoEm])
+}
+
+model LinhaEncomenda {
+  id          String @id @default(cuid())
+  encomendaId String
+  produtoId   String
+
+  // Cópias do produto no momento da compra: alterar o preço no painel não
+  // pode reescrever o histórico.
+  nomeProduto           String
+  volume                String
+  precoUnitarioCentimos Int
+  quantidade            Int
+
+  encomenda Encomenda @relation(fields: [encomendaId], references: [id], onDelete: Cascade)
+  produto   Produto   @relation(fields: [produtoId], references: [id])
+
+  @@index([encomendaId])
+}
+
+// Definições editáveis pelo admin sem tocar em código (ex.: custo de envio).
+model Configuracao {
+  chave        String   @id
+  valor        String
+  descricao    String?
+  atualizadoEm DateTime @updatedAt
+}
+
+// --- Pagamentos -------------------------------------------------------------
+
+// Um pagamento por tentativa. Só metadados: dados de cartão nunca chegam a
+// este servidor, porque o pagamento decorre nas páginas da Stripe.
+model Pagamento {
+  id          String @id @default(cuid())
+  encomendaId String
+
+  // Fornecedor: STRIPE | IFTHENPAY
+  fornecedor String @default("STRIPE")
+  // Meio de pagamento escolhido: CARTAO | MBWAY | MULTIBANCO
+  metodo     String @default("CARTAO")
+  // Estado: PENDENTE | PAGO | FALHADO | REEMBOLSADO | PARCIALMENTE_REEMBOLSADO
+  //       | CANCELADO | EXPIRADO
+  estado     String @default("PENDENTE")
+
+  stripeSessionId       String? @unique
+  stripePaymentIntentId String? @unique
+
+  // Identificador do lado do fornecedor não-Stripe (ex.: o requestId do
+  // Ifthenpay). Único para que o webhook possa localizar o pagamento sem
+  // confiar em nada que venha no corpo do pedido.
+  referenciaExterna String? @unique
+
+  // --- Referência Multibanco ----------------------------------------------
+  // Só preenchidos no método MULTIBANCO. Não são segredos — são impressos no
+  // email e no SMS — mas expiram, daí a validade.
+  mbEntidade   String?
+  mbReferencia String?
+  expiraEm     DateTime?
+
+  montanteCentimos    Int
+  reembolsadoCentimos Int    @default(0)
+  moeda               String @default("eur")
+
+  // Resumo do meio de pagamento, ex.: "visa ****4242". Nunca o número.
+  metodoResumo String?
+  falhaMotivo  String?
+
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+  pagoEm       DateTime?
+
+  encomenda Encomenda       @relation(fields: [encomendaId], references: [id], onDelete: Cascade)
+  eventos   EventoWebhook[]
+
+  @@index([encomendaId])
+}
+
+// Idempotência dos webhooks. Todos os fornecedores de pagamento reenviam
+// eventos por desenho. Usar o identificador do evento como chave primária
+// torna a proteção contra repetição um simples create que falha com P2002 —
+// sem a corrida de um ler-depois-escrever.
+//
+// O Ifthenpay não numera os callbacks, por isso o id é sintetizado a partir
+// do que identifica o pagamento (ver lib/pagamentos/ifthenpay.js).
+model EventoWebhook {
+  id           String   @id
+  // Fornecedor: STRIPE | IFTHENPAY
+  fornecedor   String   @default("STRIPE")
+  tipo         String
+  pagamentoId  String?
+  processadoEm DateTime @default(now())
+
+  pagamento Pagamento? @relation(fields: [pagamentoId], references: [id], onDelete: SetNull)
+
+  @@index([tipo])
+  @@index([fornecedor])
+}
+
+// --- Faturação ---------------------------------------------------------------
+
+// Uma fatura por encomenda faturada. O PDF pode vir do fornecedor certificado
+// (guardado em `urlExterna`) ou ser gerado localmente (`ficheiro`).
+//
+// ATENÇÃO FISCAL: em Portugal a emissão de faturas exige software certificado
+// pela AT. O PDF gerado localmente serve para desenvolvimento e como rede de
+// segurança quando o fornecedor está em baixo — não substitui a certificação.
+model Fatura {
+  id          String @id @default(cuid())
+  encomendaId String
+
+  // Fornecedor: INVOICEXPRESS | LOCAL
+  fornecedor String @default("LOCAL")
+  // Tipo: FATURA_RECIBO | FATURA | NOTA_CREDITO
+  tipo       String @default("FATURA_RECIBO")
+  // Estado: PENDENTE | EMITIDA | FALHADA | ANULADA
+  estado     String @default("PENDENTE")
+
+  // Numeração do documento tal como o emissor a produziu. Nunca gerada aqui
+  // quando há fornecedor certificado — a série é dele.
+  numero     String?
+  // Identificador do documento no fornecedor, para consultas posteriores.
+  externaId  String? @unique
+  urlExterna String?
+  // Caminho relativo do PDF gerado localmente, dentro de FATURAS_DIR.
+  ficheiro   String?
+
+  nif           String?
+  nome          String?
+  totalCentimos Int
+  falhaMotivo   String?
+
+  // SHA-256 do token do link público de descarga. O link vai por email e SMS,
+  // por isso não pode depender de sessão iniciada — mas também não pode ser
+  // adivinhável nem ficar em claro na base de dados.
+  tokenAcessoHash String? @unique
+
+  emitidaEm    DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+
+  encomenda Encomenda @relation(fields: [encomendaId], references: [id], onDelete: Cascade)
+
+  @@index([encomendaId])
+  @@index([estado])
+}
+
+// --- Notificações ------------------------------------------------------------
+
+// Registo do que foi enviado a quem. Serve três coisas: não enviar o mesmo SMS
+// duas vezes, responder a "o cliente diz que não recebeu nada" e dar visibilidade
+// às falhas de gateway sem as deixar rebentar um checkout.
+model Notificacao {
+  id          String  @id @default(cuid())
+  encomendaId String?
+
+  // Canal: EMAIL | SMS | WHATSAPP
+  canal   String
+  // Evento: ENCOMENDA_CRIADA | PAGAMENTO_CONFIRMADO | FATURA_EMITIDA |
+  //         ENCOMENDA_EXPEDIDA | RECUPERAR_PASSWORD
+  evento  String
+  // Estado: ENVIADA | FALHADA | IGNORADA
+  estado  String
+  destino String
+
+  fornecedor  String?
+  externaId   String?
+  falhaMotivo String?
+
+  criadoEm DateTime @default(now())
+
+  @@unique([encomendaId, canal, evento])
+  @@index([criadoEm])
+}
+
+// --- Portes -----------------------------------------------------------------
+
+// Escalões de portes por zona e peso. Editáveis em /painel/definicoes.
+model TarifaEnvio {
+  id               String   @id @default(cuid())
+  zona             String // CONTINENTE | MADEIRA | ACORES
+  pesoMaximoGramas Int
+  custoCentimos    Int
+  ativo            Boolean  @default(true)
+  criadoEm         DateTime @default(now())
+  atualizadoEm     DateTime @updatedAt
+
+  @@unique([zona, pesoMaximoGramas])
+  @@index([zona])
+}
+
+// --- Operação ---------------------------------------------------------------
+
+// Quem fez o quê no painel. É isto que torna respondível "quem reembolsou?".
+model RegistoAuditoria {
+  id        String   @id @default(cuid())
+  autorId   String?
+  autorNome String?
+  acao      String
+  alvoTipo  String?
+  alvoId    String?
+  // JSON serializado com o antes/depois relevante. Nunca PII sensível.
+  detalhes  String?
+  ip        String?
+  criadoEm  DateTime @default(now())
+
+  @@index([criadoEm])
+  @@index([acao])
+}
+
+// Contador do número de encomenda. Um count() não é uma reserva: dois
+// checkouts em paralelo produziriam o mesmo número.
+model SequenciaEncomenda {
+  chave String @id
+  valor Int    @default(0)
+}
+
+// Travão a tentativas de login repetidas contra a mesma conta. O limitador por
+// IP não chega: um ataque distribuído passa-lhe ao lado.
+model TentativaLogin {
+  email        String    @id
+  falhas       Int       @default(0)
+  ultimaFalha  DateTime  @default(now())
+  bloqueadoAte DateTime?
+}

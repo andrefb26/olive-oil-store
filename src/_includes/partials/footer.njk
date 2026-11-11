@@ -1,0 +1,57 @@
+{# Rodapé partilhado pelo Eleventy e pelo Express.
+
+   Só pode usar `site` (global nos dois) e o filtro `ano` (registado em
+   eleventy.config.js e em servidor/index.js). Nada de csrfToken nem de
+   utilizador — no Eleventy não existem. #}
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__marca">
+      <p class="site-footer__nome">{{ site.nome }}</p>
+      <p class="site-footer__descricao">{{ site.descricao }}</p>
+      <ul class="site-footer__lista">
+        <li><a class="site-footer__link" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li><a class="site-footer__link" href="tel:{{ site.telefone | replace(" ", "") }}">{{ site.telefone }}</a></li>
+      </ul>
+    </div>
+
+    {% for coluna in site.rodape.colunas %}
+      <nav class="site-footer__coluna" aria-label="{{ coluna.titulo }}">
+        <p class="site-footer__coluna-titulo">{{ coluna.titulo }}</p>
+        <ul class="site-footer__lista">
+          {% for link in coluna.links %}
+            <li>
+              <a class="site-footer__link" href="{{ link.url }}"
+                 {% if link.externo %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                {{ link.titulo }}
+                {% if link.externo %}<span class="visually-hidden">(abre em nova janela)</span>{% endif %}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endfor %}
+
+    <div class="site-footer__coluna">
+      <p class="site-footer__coluna-titulo">Visite-nos</p>
+      <address class="site-footer__morada">
+        {{ site.morada.rua }}<br />
+        {{ site.morada.lugar }}<br />
+        {{ site.morada.codigoPostal }} {{ site.morada.localidade }}
+      </address>
+      <ul class="site-footer__lista">
+        {% for periodo in site.horario %}
+          <li>{{ periodo.dias }}: {{ periodo.horas }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="container site-footer__base">
+    <p>&copy; {{ "" | ano }} {{ site.nome }}. Todos os direitos reservados.</p>
+    <ul class="site-footer__redes">
+      {% for rede in site.redes %}
+        <li><a class="site-footer__link" href="{{ rede.url }}" rel="noopener">{{ rede.titulo }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</footer>

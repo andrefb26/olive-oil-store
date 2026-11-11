@@ -1,0 +1,76 @@
+{% extends "painel/_layout.njk" %}
+
+{# Botão de promoção/despromoção. O `desativado` do último admin é só uma
+   ajuda visual — quem defende a regra é a rota. #}
+{% macro mudarPapel(alvo, papel, etiqueta, csrfToken, desativado=false) %}
+  <form method="post" action="/painel/utilizadores/{{ alvo.id }}/papel"
+        data-confirmar="{{ etiqueta }} — {{ alvo.nome }}?">
+    <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+    <input type="hidden" name="papel" value="{{ papel }}" />
+    <button class="botao botao--linha botao--pequeno" type="submit"
+            {% if desativado %}disabled{% endif %}>{{ etiqueta }}</button>
+  </form>
+{% endmacro %}
+
+{% block painel %}
+  <p class="formulario__acoes">
+    <a class="botao botao--primario botao--pequeno" href="/painel/utilizadores/novo">Novo utilizador</a>
+  </p>
+
+  <div class="tabela-envolvente">
+    <table class="tabela">
+      <caption class="visually-hidden">Contas de utilizador</caption>
+      <thead>
+        <tr>
+          <th scope="col">Nome</th>
+          <th scope="col">Email</th>
+          <th scope="col">Papel</th>
+          <th scope="col">Encomendas</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Ações rápidas</th>
+          <th scope="col"><span class="visually-hidden">Apagar</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in utilizadores %}
+          <tr>
+            <th scope="row"><a href="/painel/utilizadores/{{ u.id }}">{{ u.nome }}</a></th>
+            <td>{{ u.email }}</td>
+            <td><span class="etiqueta">{{ u.papel | lower }}</span></td>
+            <td>{{ u._count.encomendas }}</td>
+            <td>{{ "Ativa" if u.ativo else "Desativada" }}</td>
+            <td>
+              {% if u.id == utilizador.id %}
+                <span class="tabela__nota">a sua conta</span>
+              {% else %}
+                {% set ultimoAdmin = u.papel == "ADMIN" and u.ativo and adminsAtivos < 2 %}
+                <div class="tabela__acoes">
+                  {% if u.papel == "CLIENTE" %}
+                    {{ mudarPapel(u, "TRABALHADOR", "Promover a trabalhador", csrfToken) }}
+                  {% elif u.papel == "TRABALHADOR" %}
+                    {{ mudarPapel(u, "CLIENTE", "Despromover a cliente", csrfToken) }}
+                    {{ mudarPapel(u, "ADMIN", "Promover a admin", csrfToken) }}
+                  {% else %}
+                    {{ mudarPapel(u, "TRABALHADOR", "Despromover a trabalhador", csrfToken, ultimoAdmin) }}
+                  {% endif %}
+                </div>
+                {% if ultimoAdmin %}
+                  <p class="tabela__nota">Último administrador ativo.</p>
+                {% endif %}
+              {% endif %}
+            </td>
+            <td>
+              {% if u.id != utilizador.id %}
+                <form method="post" action="/painel/utilizadores/{{ u.id }}/apagar"
+                      data-confirmar="Apagar ou desativar {{ u.nome }}?">
+                  <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+                  <button class="botao botao--linha botao--pequeno" type="submit">Apagar</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

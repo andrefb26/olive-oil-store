@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+---
+
+{% from "components/cabecalho-pagina.njk" import cabecalhoPagina %}
+
+{{ cabecalhoPagina(title, subtitulo, eyebrow) }}
+
+<section class="section">
+  <div class="container container--estreito">
+    <div class="prose">{{ content | safe }}</div>
+  </div>
+</section>

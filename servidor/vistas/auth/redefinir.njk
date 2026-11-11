@@ -1,0 +1,25 @@
+{% extends "layouts/base.njk" %}
+{% from "componentes/formulario.njk" import campo %}
+
+{% block conteudo %}
+  <section class="section">
+    <div class="container container--estreito">
+      <h1 class="cabecalho-pagina__titulo">Definir nova password</h1>
+
+      {% if not valido %}
+        <p class="alerta alerta--erro" role="alert">
+          Este link já foi usado ou expirou. Peça um novo link de recuperação.
+        </p>
+        <p class="formulario__rodape"><a href="/recuperar-password">Pedir novo link</a></p>
+      {% else %}
+        <form class="formulario" method="post" action="/redefinir-password/{{ token }}" novalidate>
+          <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+          {{ campo("password", "Nova password", {}, erros, "password", true, "Pelo menos 10 caracteres.") }}
+          <p class="formulario__acoes">
+            <button class="botao botao--primario" type="submit">Guardar password</button>
+          </p>
+        </form>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,17 @@
+/* Utilitários pontuais. Usar com moderação — a regra é resolver no componente. */
+
+.texto-centro {
+  text-align: center;
+}
+
+.sem-margem-topo {
+  margin-top: 0;
+}
+
+.medida {
+  max-width: 60ch;
+}
+
+[hidden] {
+  display: none !important;
+}

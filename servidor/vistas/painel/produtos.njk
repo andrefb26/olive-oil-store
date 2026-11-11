@@ -1,0 +1,42 @@
+{% extends "painel/_layout.njk" %}
+
+{% block painel %}
+  <p class="formulario__acoes">
+    <a class="botao botao--primario botao--pequeno" href="/painel/produtos/novo">Novo produto</a>
+  </p>
+
+  <div class="tabela-envolvente">
+    <table class="tabela">
+      <caption class="visually-hidden">Produtos e preços</caption>
+      <thead>
+        <tr>
+          <th scope="col">Produto</th>
+          <th scope="col">Preço</th>
+          <th scope="col">Destaque</th>
+          <th scope="col">Disponível</th>
+          <th scope="col"><span class="visually-hidden">Ações</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in produtos %}
+          <tr>
+            <th scope="row">
+              <a href="/painel/produtos/{{ p.id }}">{{ p.nome }}</a>
+              <span class="tabela__nota">{{ p.volume }}</span>
+            </th>
+            <td>{{ p.precoCentimos | euro }}</td>
+            <td>{{ "Sim" if p.destaque else "—" }}</td>
+            <td>{{ "Sim" if p.disponivel else "—" }}</td>
+            <td>
+              <form method="post" action="/painel/produtos/{{ p.id }}/apagar"
+                    onsubmit="return confirm('Remover {{ p.nome }} {{ p.volume }} da loja?')">
+                <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+                <button class="botao botao--linha botao--pequeno" type="submit">Remover</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

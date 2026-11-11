@@ -1,0 +1,68 @@
+{# Macros de formulário: um campo = etiqueta + input + mensagem de erro.
+   Mantém a marcação consistente em todos os formulários do site. #}
+
+{% macro campo(nome, etiqueta, valores, erros, tipo="text", obrigatorio=false, ajuda=false) %}
+  <p class="campo{% if erros[nome] %} campo--erro{% endif %}">
+    <label class="campo__etiqueta" for="campo-{{ nome }}">{{ etiqueta }}</label>
+    <input
+      class="campo__controlo"
+      id="campo-{{ nome }}"
+      name="{{ nome }}"
+      type="{{ tipo }}"
+      value="{{ valores[nome] if tipo != 'password' else '' }}"
+      {% if obrigatorio %}required{% endif %}
+      {% if erros[nome] %}aria-describedby="erro-{{ nome }}" aria-invalid="true"{% endif %}
+    />
+    {% if ajuda %}<span class="campo__ajuda">{{ ajuda }}</span>{% endif %}
+    {% if erros[nome] %}<span class="campo__erro" id="erro-{{ nome }}">{{ erros[nome] }}</span>{% endif %}
+  </p>
+{% endmacro %}
+
+{% macro area(nome, etiqueta, valores, erros, linhas=4) %}
+  <p class="campo{% if erros[nome] %} campo--erro{% endif %}">
+    <label class="campo__etiqueta" for="campo-{{ nome }}">{{ etiqueta }}</label>
+    <textarea class="campo__controlo" id="campo-{{ nome }}" name="{{ nome }}" rows="{{ linhas }}">{{ valores[nome] }}</textarea>
+    {% if erros[nome] %}<span class="campo__erro">{{ erros[nome] }}</span>{% endif %}
+  </p>
+{% endmacro %}
+
+{% macro escolha(nome, etiqueta, opcoes, valores, erros) %}
+  <p class="campo{% if erros[nome] %} campo--erro{% endif %}">
+    <label class="campo__etiqueta" for="campo-{{ nome }}">{{ etiqueta }}</label>
+    <select class="campo__controlo" id="campo-{{ nome }}" name="{{ nome }}">
+      {% for opcao in opcoes %}
+        <option value="{{ opcao.valor }}" {% if valores[nome] == opcao.valor %}selected{% endif %}>
+          {{ opcao.titulo }}
+        </option>
+      {% endfor %}
+    </select>
+    {% if erros[nome] %}<span class="campo__erro">{{ erros[nome] }}</span>{% endif %}
+  </p>
+{% endmacro %}
+
+{# `conteudo` permite passar HTML já marcado como seguro (ex.: a etiqueta dos
+   termos, que leva links). Quando não vem, usa-se `etiqueta`, que é escapada
+   normalmente. #}
+{% macro caixa(nome, etiqueta, valores, erros={}, conteudo=false, controla=false) %}
+  <p class="campo campo--caixa{% if erros[nome] %} campo--erro{% endif %}">
+    <label class="campo__caixa-etiqueta">
+      <input
+        type="checkbox"
+        id="campo-{{ nome }}"
+        name="{{ nome }}"
+        value="1"
+        {% if controla %}data-controla="{{ controla }}"{% endif %}
+        {% if valores[nome] %}checked{% endif %}
+        {% if erros[nome] %}aria-describedby="erro-{{ nome }}" aria-invalid="true"{% endif %}
+      />
+      <span>{% if conteudo %}{{ conteudo | safe }}{% else %}{{ etiqueta }}{% endif %}</span>
+    </label>
+    {% if erros[nome] %}<span class="campo__erro" id="erro-{{ nome }}">{{ erros[nome] }}</span>{% endif %}
+  </p>
+{% endmacro %}
+
+{% macro erroGeral(erros) %}
+  {% if erros.geral %}
+    <p class="alerta alerta--erro" role="alert">{{ erros.geral }}</p>
+  {% endif %}
+{% endmacro %}

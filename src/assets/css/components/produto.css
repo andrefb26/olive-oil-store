@@ -1,0 +1,76 @@
+/* Página individual de produto: imagem à esquerda, informação à direita. */
+
+.migalhas {
+  display: flex;
+  gap: var(--espaco-2);
+  margin-bottom: var(--espaco-6);
+  color: var(--texto-secundario);
+  font-size: var(--texto-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.produto {
+  display: grid;
+  grid-template-columns: minmax(min(320px, 100%), 1fr);
+  gap: var(--espaco-8);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .produto {
+    /* Imagem e informação partilham a largura, sem a imagem crescer sem limite. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+}
+
+.produto__media {
+  max-width: 640px;
+  overflow: hidden;
+  border: var(--borda);
+  border-radius: var(--raio-grande);
+  background-color: var(--fundo-superficie);
+}
+
+.produto__imagem {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.produto__titulo {
+  margin-top: var(--espaco-2);
+  font-size: var(--texto-3xl);
+}
+
+.produto__resumo {
+  margin-top: var(--espaco-4);
+  color: var(--texto-secundario);
+  font-size: var(--texto-lg);
+}
+
+.produto__preco {
+  margin-top: var(--espaco-5);
+  color: var(--texto-titulo);
+  font-family: var(--fonte-display);
+  font-size: var(--texto-2xl);
+}
+
+.produto__descricao {
+  margin-top: var(--espaco-5);
+  max-width: 52ch;
+}
+
+.produto__acoes {
+  margin-top: var(--espaco-6);
+}
+
+/* Preço por litro na página do produto — mesma hierarquia do cartão. */
+.produto__preco-litro {
+  display: block;
+  margin-top: var(--espaco-1);
+  color: var(--texto-secundario);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-normal);
+}

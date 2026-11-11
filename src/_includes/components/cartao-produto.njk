@@ -1,0 +1,50 @@
+{# Cartão de produto usado na homepage e na página de loja.
+
+   Os produtos vêm da base de dados (servidor/rotas/loja.js), por isso o preço
+   chega em cêntimos e é formatado pelo filtro `euro`. #}
+{% macro cartaoProduto(produto, csrfToken) %}
+  <article class="cartao-produto">
+    <a class="cartao-produto__media" href="/azeite/{{ produto.slug }}/">
+      <img
+        class="cartao-produto__imagem"
+        src="{{ produto.imagem }}"
+        alt="{{ produto.alt or produto.nome }}"
+        width="600"
+        height="600"
+        loading="lazy"
+      />
+    </a>
+
+    <div class="cartao-produto__corpo">
+      <p class="eyebrow">{{ produto.volume }}</p>
+      <h3 class="cartao-produto__titulo">
+        <a href="/azeite/{{ produto.slug }}/">{{ produto.nome }}</a>
+      </h3>
+      <p class="cartao-produto__resumo">{{ produto.resumo | replace("\n", " ") }}</p>
+    </div>
+
+    <div class="cartao-produto__rodape">
+      <p class="cartao-produto__preco">
+        {{ produto.precoCentimos | euro }}
+        {# Preço por unidade de medida: obrigatório na UE ao lado do preço de
+           venda (Diretiva 98/6/CE). Só aparece quando o volume do produto é
+           interpretável — ver servidor/lib/precos.js. #}
+        {% set porLitro = produto | precoLitro %}
+        {% if porLitro %}<span class="cartao-produto__preco-litro">{{ porLitro }}</span>{% endif %}
+      </p>
+      {% if produto.disponivel and (not produto.gerirStock or produto.stock > 0) %}
+        <form method="post" action="/carrinho/adicionar">
+          <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+          <input type="hidden" name="slug" value="{{ produto.slug }}" />
+          <input type="hidden" name="quantidade" value="1" />
+          <button class="botao botao--primario botao--pequeno" type="submit">Adicionar</button>
+        </form>
+        {% if produto.gerirStock and produto.stock <= 5 %}
+          <p class="cartao-produto__stock">Últimas {{ produto.stock }} unidades</p>
+        {% endif %}
+      {% else %}
+        <span class="cartao-produto__esgotado">Esgotado</span>
+      {% endif %}
+    </div>
+  </article>
+{% endmacro %}

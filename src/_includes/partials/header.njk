@@ -1,0 +1,61 @@
+{# Cabeçalho + navegação.
+
+   A variável `utilizador` só existe nas páginas servidas pelo Express; nas
+   páginas geradas pelo Eleventy é indefinida e o menu mostra a versão de
+   visitante. Os itens por papel são apenas cosmética — quem manda são os
+   guards em servidor/middleware/autenticacao.js. #}
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__marca" href="/">{{ site.nome }}</a>
+
+    <button
+      class="site-header__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="nav-principal"
+      data-menu-toggle
+    >
+      <span class="visually-hidden">Abrir menu</span>
+      <span class="site-header__toggle-barra" aria-hidden="true"></span>
+    </button>
+
+    <nav class="nav" id="nav-principal" aria-label="Navegação principal" data-menu>
+      <ul class="nav__lista">
+        {% for item in site.navegacao %}
+          <li class="nav__item">
+            <a
+              class="nav__link{% if page.url == item.url %} is-ativo{% endif %}"
+              href="{{ item.url }}"
+              {% if page.url == item.url %}aria-current="page"{% endif %}
+            >{{ item.titulo }}</a>
+          </li>
+        {% endfor %}
+
+        {% if utilizador %}
+          {% if utilizador.papel == "ADMIN" %}
+            <li class="nav__item"><a class="nav__link" href="/painel">Painel</a></li>
+          {% elif utilizador.papel == "TRABALHADOR" %}
+            <li class="nav__item"><a class="nav__link" href="/painel/encomendas">Encomendas</a></li>
+          {% else %}
+            <li class="nav__item"><a class="nav__link" href="/conta">A minha conta</a></li>
+          {% endif %}
+
+          <li class="nav__item">
+            <form class="nav__form" method="post" action="/sair">
+              <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+              <button class="nav__link nav__link--botao" type="submit">Sair</button>
+            </form>
+          </li>
+        {% else %}
+          <li class="nav__item"><a class="nav__link" href="/entrar">Entrar</a></li>
+        {% endif %}
+
+        <li class="nav__item">
+          <a class="nav__link nav__link--carrinho" href="/carrinho">
+            Carrinho{% if totalArtigos %} <span class="nav__contador">{{ totalArtigos }}</span>{% endif %}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

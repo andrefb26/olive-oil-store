@@ -1,0 +1,33 @@
+{% extends "painel/_layout.njk" %}
+
+{% block painel %}
+  <p class="painel__intro">
+    As últimas 200 operações feitas no painel. O registo é só de leitura.
+  </p>
+
+  <div class="tabela-envolvente">
+    <table class="tabela">
+      <caption class="visually-hidden">Registo de auditoria</caption>
+      <thead>
+        <tr>
+          <th scope="col">Quando</th>
+          <th scope="col">Quem</th>
+          <th scope="col">Ação</th>
+          <th scope="col">Detalhes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for registo in registos %}
+          <tr>
+            <th scope="row">{{ registo.criadoEm | dataPt }}</th>
+            <td>{{ registo.autorNome or "—" }}</td>
+            <td><span class="etiqueta">{{ registo.acao | lower }}</span></td>
+            <td class="tabela__nota">{{ registo.detalhes or "—" }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4">Ainda não há registos.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

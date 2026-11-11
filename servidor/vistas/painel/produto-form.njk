@@ -1,0 +1,41 @@
+{% extends "painel/_layout.njk" %}
+{% from "componentes/formulario.njk" import campo, area, caixa, erroGeral %}
+
+{% block painel %}
+  {{ erroGeral(erros) }}
+
+  <form class="formulario" method="post"
+        action="{{ '/painel/produtos' if novo else '/painel/produtos/' + valores.id }}" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+
+    {{ campo("nome", "Nome", valores, erros, "text", true) }}
+    {{ campo("volume", "Volume", valores, erros, "text", true, "Ex.: 500 ml") }}
+    {{ campo("slug", "Slug (endereço)", valores, erros, "text", true, "Ex.: azeite-virgem-extra-500ml") }}
+    {{ campo("preco", "Preço em euros", valores, erros, "number", true, "Ex.: 21.00") }}
+    {{ campo("pesoGramas", "Peso embalado (gramas)", valores, erros, "number", true,
+             "Garrafa cheia mais embalagem. Usado no cálculo dos portes.") }}
+    {{ campo("imagem", "Caminho da imagem", valores, erros, "text", true) }}
+    {{ campo("alt", "Texto alternativo da imagem", valores, erros) }}
+    {{ area("resumo", "Resumo", valores, erros, 2) }}
+    {{ area("descricao", "Descrição", valores, erros, 5) }}
+    {{ caixa("destaque", "Mostrar na homepage", valores, erros) }}
+    {{ caixa("disponivel", "Disponível para venda", valores, erros) }}
+
+    <fieldset class="campo-grupo">
+      <legend class="campo-grupo__titulo">Stock</legend>
+      {# Com a gestão desligada, "Disponível para venda" continua a ser quem
+         manda — que é o comportamento de sempre. Ligada, cada compra desconta
+         e o produto deixa de ser vendável a zero. #}
+      {{ caixa("gerirStock", "Gerir stock deste produto", valores, erros, false, "stock") }}
+      <div data-stock hidden>
+        {{ campo("stock", "Unidades em stock", valores, erros, "number", false,
+                 "Descontado a cada compra. A zero, o produto aparece como esgotado.") }}
+      </div>
+    </fieldset>
+
+    <p class="formulario__acoes">
+      <button class="botao botao--primario" type="submit">{{ "Criar" if novo else "Guardar" }}</button>
+      <a class="formulario__ligacao" href="/painel/produtos">Cancelar</a>
+    </p>
+  </form>
+{% endblock %}

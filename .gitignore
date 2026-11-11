@@ -1,0 +1,12 @@
+node_modules/
+_site/
+.DS_Store
+*.log
+.cache/
+.env
+*.db
+*.db-journal
+
+# PDFs de faturas gerados localmente. Contêm dados pessoais (nome, morada,
+# NIF) e não pertencem ao repositório — mas faça cópia de segurança deles.
+dados/

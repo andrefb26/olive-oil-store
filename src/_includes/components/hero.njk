@@ -1,0 +1,22 @@
+{% from "components/botao.njk" import botao %}
+
+{# Hero da homepage: eyebrow, título grande, CTA e imagem larga. #}
+{% macro hero(eyebrow, titulo, cta, ctaUrl, imagem, alt) %}
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__texto">
+        {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+        <h1 class="hero__titulo">{{ titulo }}</h1>
+        {% if cta %}
+          <div class="hero__acoes">{{ botao(cta, ctaUrl, "primario", "seta") }}</div>
+        {% endif %}
+      </div>
+
+      {% if imagem %}
+        <figure class="hero__figura">
+          <img class="hero__imagem" src="{{ imagem }}" alt="{{ alt }}" width="1600" height="900" />
+        </figure>
+      {% endif %}
+    </div>
+  </section>
+{% endmacro %}

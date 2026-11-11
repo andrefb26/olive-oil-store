@@ -1,0 +1,70 @@
+{
+  "nome": "Lagar Exemplo",
+  "descricao": "Azeite virgem extra de origem portuguesa.",
+  "local": "Portugal",
+  "email": "ola@lagar.example",
+  "telefone": "+351 000 000 000",
+  "url": "https://lagar.example",
+  "idioma": "pt-PT",
+  "navegacao": [
+    { "titulo": "Origem", "url": "/origem/" },
+    { "titulo": "O Lagar", "url": "/o-lagar/" },
+    { "titulo": "Comprar Azeite", "url": "/comprar/" }
+  ],
+  "redes": [
+    { "titulo": "Instagram", "url": "https://instagram.com/" },
+    { "titulo": "Facebook", "url": "https://facebook.com/" }
+  ],
+
+  "empresa": {
+    "_NOTA": "SUBSTITUIR POR DADOS REAIS antes de publicar. A identificação do prestador é obrigatória (DL 7/2004, art. 10.º) e aparece no Aviso Legal.",
+    "designacao": "Lagar Exemplo, Unipessoal Lda.",
+    "nif": "PT000000000",
+    "capitalSocial": "5.000,00 €",
+    "conservatoria": "Conservatória do Registo Comercial de Exemplo",
+    "matricula": "000000000",
+    "responsavel": "Nome do responsável"
+  },
+
+  "morada": {
+    "_NOTA": "MORADA E COORDENADAS DE EXEMPLO — substituir pelas reais e confirmar o pin em openstreetmap.org.",
+    "rua": "Rua do Lagar, 12",
+    "lugar": "Vila Exemplo",
+    "codigoPostal": "4000-001",
+    "localidade": "Localidade Exemplo",
+    "pais": "Portugal",
+    "latitude": 40.0000,
+    "longitude": -8.0000,
+    "linkMapa": "https://www.openstreetmap.org/?mlat=40.0000&mlon=-8.0000#map=16/40.0000/-8.0000",
+    "embedMapa": "https://www.openstreetmap.org/export/embed.html?bbox=-8.0100%2C39.9950%2C-7.9900%2C40.0050&layer=mapnik&marker=40.0000%2C-8.0000"
+  },
+
+  "horario": [
+    { "dias": "Segunda a sexta", "horas": "09:00 – 18:00" },
+    { "dias": "Sábado", "horas": "09:00 – 13:00" },
+    { "dias": "Domingo e feriados", "horas": "Encerrado" }
+  ],
+
+  "rodape": {
+    "colunas": [
+      {
+        "titulo": "Apoio ao Cliente",
+        "links": [
+          { "titulo": "FAQs", "url": "/faqs/" },
+          { "titulo": "Envios e Devoluções", "url": "/envios-e-devolucoes/" },
+          { "titulo": "Livro de Reclamações", "url": "https://www.livroreclamacoes.pt/inicio", "externo": true },
+          { "titulo": "Política de Reembolso", "url": "/politica-de-reembolso/" }
+        ]
+      },
+      {
+        "titulo": "Legal & Políticas",
+        "links": [
+          { "titulo": "Aviso Legal", "url": "/aviso-legal/" },
+          { "titulo": "Política de Privacidade", "url": "/politica-de-privacidade/" },
+          { "titulo": "Política de Cookies", "url": "/politica-de-cookies/" },
+          { "titulo": "Termos e Condições", "url": "/termos-e-condicoes/" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{% extends "painel/_layout.njk" %}
+
+{% block painel %}
+  <div class="cartoes-numero">
+    <p class="cartao-numero"><span class="cartao-numero__valor">{{ totalEncomendas }}</span> encomendas</p>
+    <p class="cartao-numero"><span class="cartao-numero__valor">{{ totalClientes }}</span> clientes ativos</p>
+    <p class="cartao-numero"><span class="cartao-numero__valor">{{ receitaCentimos | euro }}</span> faturado</p>
+  </div>
+
+  <h2 class="section__titulo">Encomendas por estado</h2>
+  <div class="tabela-envolvente">
+    <table class="tabela">
+      <thead><tr><th scope="col">Estado</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        {% for linha in porEstado %}
+          <tr>
+            <th scope="row">
+              <a href="/painel/encomendas?estado={{ linha.estado }}">{{ linha.estado | replace("_", " ") | lower }}</a>
+            </th>
+            <td>{{ linha._count._all }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="2">Ainda não há encomendas.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

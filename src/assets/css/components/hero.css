@@ -1,0 +1,51 @@
+/* Hero da homepage. Empilhado em ecrãs pequenos, duas colunas a partir de 900px. */
+
+.hero {
+  padding-block: var(--espaco-secao);
+}
+
+.hero__inner {
+  display: grid;
+  gap: var(--espaco-7);
+  align-items: center;
+}
+
+.hero__titulo {
+  max-width: 16ch;
+  margin-top: var(--espaco-4);
+  font-size: var(--texto-4xl);
+}
+
+.hero__acoes {
+  margin-top: var(--espaco-6);
+}
+
+.hero__figura {
+  overflow: hidden;
+  border-radius: var(--raio-grande);
+  background-color: var(--cor-linha);
+}
+
+.hero__imagem {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--espaco-8);
+  }
+
+  .hero__imagem {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__imagem {
+    aspect-ratio: 4 / 3;
+  }
+}

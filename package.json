@@ -1,0 +1,42 @@
+{
+  "name": "lagar-exemplo",
+  "version": "1.0.0",
+  "description": "Website do Lagar de Azeite Exemplo",
+  "private": true,
+  "scripts": {
+    "start": "node servidor/index.js",
+    "dev": "npm run build && node servidor/index.js",
+    "build": "eleventy",
+    "eleventy:serve": "eleventy --serve",
+    "prisma:migrate": "prisma migrate dev --schema servidor/prisma/schema.prisma",
+    "prisma:generate": "prisma generate --schema servidor/prisma/schema.prisma",
+    "prisma:studio": "prisma studio --schema servidor/prisma/schema.prisma",
+    "studio": "npm run prisma:studio",
+    "seed": "node servidor/prisma/seed.js",
+    "test": "NODE_ENV=test DATABASE_URL=\"file:./teste.db\" STRIPE_WEBHOOK_SECRET=\"whsec_teste_do_lagar\" node --test --test-concurrency=1 testes/",
+    "clean": "rm -rf _site",
+    "pretest": "DATABASE_URL=\"file:./teste.db\" prisma migrate deploy --schema servidor/prisma/schema.prisma",
+    "limpeza": "node scripts/limpeza.js",
+    "diagnostico": "node scripts/diagnostico.js",
+    "stripe:webhook": "stripe listen --forward-to localhost:3000/webhooks/stripe",
+    "setup": "npm run prisma:generate && prisma migrate deploy --schema servidor/prisma/schema.prisma && npm run seed && npm run build"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "prisma": "^5.22.0",
+    "supertest": "^7.2.2"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.0",
+    "helmet": "^8.3.0",
+    "nodemailer": "^9.1.1",
+    "nunjucks": "^3.2.4",
+    "stripe": "^22.6.1",
+    "zod": "^4.5.4"
+  }
+}

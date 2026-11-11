@@ -1,0 +1,65 @@
+{# Contactos e localização.
+
+   O mapa do OpenStreetMap é um embed de terceiros: só é carregado depois de
+   um clique explícito. A morada e o link "Abrir no OpenStreetMap" estão
+   sempre presentes, por isso a secção funciona sem JavaScript e sem qualquer
+   ligação a servidores externos. #}
+{% macro seccaoContactos(site) %}
+  <section class="section" id="contactos">
+    <div class="container">
+      <header class="section__cabecalho">
+        <h2 class="section__titulo">Onde nos encontrar</h2>
+        <p class="section__subtitulo">Venha provar o azeite no lagar, ou fale connosco.</p>
+      </header>
+
+      <div class="grelha grelha--duas">
+        <div class="contactos">
+          <h3 class="contactos__titulo">Morada</h3>
+          <address class="contactos__morada">
+            <strong>{{ site.nome }}</strong><br />
+            {{ site.morada.rua }}<br />
+            {{ site.morada.lugar }}<br />
+            {{ site.morada.codigoPostal }} {{ site.morada.localidade }}<br />
+            {{ site.morada.pais }}
+          </address>
+
+          <h3 class="contactos__titulo">Contactos</h3>
+          <ul class="contactos__lista">
+            <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+            <li><a href="tel:{{ site.telefone | replace(" ", "") }}">{{ site.telefone }}</a></li>
+          </ul>
+
+          <h3 class="contactos__titulo">Horário</h3>
+          <ul class="contactos__lista">
+            {% for periodo in site.horario %}
+              <li><span class="contactos__dias">{{ periodo.dias }}</span> {{ periodo.horas }}</li>
+            {% endfor %}
+          </ul>
+
+          <p class="contactos__acoes">
+            <a class="botao botao--linha botao--pequeno" href="{{ site.morada.linkMapa }}"
+               target="_blank" rel="noopener noreferrer">
+              Abrir no OpenStreetMap
+              <span class="visually-hidden">(abre em nova janela)</span>
+            </a>
+          </p>
+        </div>
+
+        <div class="mapa" data-mapa>
+          <img class="mapa__poster" src="/assets/img/mapa-placeholder.svg"
+               alt="Pré-visualização do mapa da localização do lagar"
+               width="800" height="600" />
+          <div class="mapa__aviso">
+            <p class="mapa__nota">
+              Ao carregar o mapa, o seu navegador liga-se a openstreetmap.org.
+            </p>
+            <button class="botao botao--primario botao--pequeno" type="button"
+                    data-mapa-carregar data-mapa-src="{{ site.morada.embedMapa }}">
+              Carregar mapa
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endmacro %}

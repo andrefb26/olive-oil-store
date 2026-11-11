@@ -1,0 +1,85 @@
+{% extends "painel/_layout.njk" %}
+{% from "componentes/formulario.njk" import campo, escolha %}
+
+{% block painel %}
+  <p class="painel__intro">
+    Os portes são calculados no momento em que a encomenda é criada, a partir do
+    peso total e da zona do código postal de entrega. Alterar aqui não muda
+    encomendas já feitas.
+  </p>
+
+  {% if mensagem %}<p class="alerta alerta--sucesso" role="status">{{ mensagem }}</p>{% endif %}
+
+  <h2 class="painel__subtitulo">Escalões de portes</h2>
+
+  <div class="tabela-envolvente">
+    <table class="tabela">
+      <caption class="visually-hidden">Escalões de portes por zona e peso</caption>
+      <thead>
+        <tr>
+          <th scope="col">Zona</th>
+          <th scope="col">Peso até</th>
+          <th scope="col">Custo</th>
+          <th scope="col"><span class="visually-hidden">Ações</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for tarifa in tarifas %}
+          <tr>
+            <th scope="row">{{ tarifa.zona | lower }}</th>
+            <td>{{ tarifa.pesoMaximoGramas }} g</td>
+            <td>{{ tarifa.custoCentimos | euro }}</td>
+            <td>
+              <form method="post" action="/painel/definicoes/tarifas/{{ tarifa.id }}/apagar"
+                    data-confirmar="Apagar o escalão de {{ tarifa.pesoMaximoGramas }} g em {{ tarifa.zona | lower }}?">
+                <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+                <button class="botao botao--linha botao--pequeno" type="submit">Apagar</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="4">
+              Sem escalões definidos — é usado o custo único de recurso indicado abaixo.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <form class="formulario" method="post" action="/painel/definicoes/tarifas" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+    {% set opcoesZona = [] %}
+    {% for zona in zonas %}
+      {% set opcoesZona = (opcoesZona.push({ valor: zona.valor, titulo: zona.titulo }), opcoesZona) %}
+    {% endfor %}
+    {{ escolha("zona", "Zona", opcoesZona, valores, erros) }}
+    {{ campo("pesoMaximoGramas", "Peso máximo (gramas)", valores, erros, "number", true,
+             "Repetir a mesma zona e peso corrige o escalão existente.") }}
+    {{ campo("custo", "Custo (€)", valores, erros, "number", true) }}
+    <p class="formulario__acoes">
+      <button class="botao botao--primario" type="submit">Guardar escalão</button>
+    </p>
+  </form>
+
+  <h2 class="painel__subtitulo">Outras definições de envio</h2>
+
+  <form class="formulario" method="post" action="/painel/definicoes" novalidate>
+    <input type="hidden" name="_csrf" value="{{ csrfToken }}" />
+    {{ campo("custoEnvio", "Custo de recurso (€)", { custoEnvio: custoEnvio }, erros, "number", true,
+             "Usado apenas quando não existe nenhum escalão para a zona.") }}
+    {{ campo("suplementoKg", "Suplemento por quilo extra (€)", { suplementoKg: suplementoKg }, erros, "number", true,
+             "Aplicado por cada quilo acima do escalão mais alto.") }}
+
+    {% for zona in zonas %}
+      {{ campo("gratis" + zona.valor, "Envio grátis acima de (€) — " + zona.titulo,
+               envioGratis, erros, "number", false,
+               "0 desliga o envio grátis nesta zona.") }}
+    {% endfor %}
+
+    <p class="formulario__acoes">
+      <button class="botao botao--primario" type="submit">Guardar</button>
+    </p>
+  </form>
+{% endblock %}

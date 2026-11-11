@@ -1,0 +1,11 @@
+/* Esqueleto da página: header + main + footer colado ao fundo. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page__main {
+  flex: 1 0 auto;
+}

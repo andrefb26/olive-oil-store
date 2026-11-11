@@ -1,0 +1,69 @@
+{% from "components/botao.njk" import botao %}
+
+{# Carrossel do topo da homepage.
+
+   Acessibilidade: só o primeiro slide tem <h1> (os outros repetem o estilo com
+   <p>, para a página não ficar com quatro títulos de nível 1); os slides
+   inativos ficam aria-hidden para não serem lidos em voz alta. #}
+{% macro carrosselHero(slides, intervalo=6000) %}
+  <section class="carrossel" aria-roledescription="carrossel" aria-label="Destaques"
+           data-carrossel data-intervalo="{{ intervalo }}">
+    <div class="carrossel__pista">
+      {% for slide in slides %}
+        {% if slide.provisoria %}<!-- IMAGEM PROVISÓRIA: substituir por fotografia real -->{% endif %}
+        <div class="carrossel__slide{% if loop.first %} is-ativo{% endif %}"
+             role="group" aria-roledescription="slide"
+             aria-label="{{ loop.index }} de {{ slides.length }}"
+             {% if not loop.first %}aria-hidden="true"{% endif %}
+             data-slide>
+          <img class="carrossel__imagem" src="{{ slide.imagem }}" alt="{{ slide.alt }}"
+               width="1600" height="900"
+               {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} />
+
+          <div class="carrossel__overlay">
+            <div class="container carrossel__texto">
+              {% if slide.eyebrow %}<p class="eyebrow">{{ slide.eyebrow }}</p>{% endif %}
+
+              {% if loop.first %}
+                <h1 class="carrossel__titulo">{{ slide.titulo }}</h1>
+              {% else %}
+                <p class="carrossel__titulo">{{ slide.titulo }}</p>
+              {% endif %}
+
+              {% if slide.texto %}<p class="carrossel__descricao">{{ slide.texto }}</p>{% endif %}
+              {% if slide.cta %}
+                <div class="carrossel__acoes">{{ botao(slide.cta, slide.ctaUrl, "primario", "seta") }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <button class="carrossel__controlo carrossel__controlo--anterior" type="button" data-carrossel-anterior>
+      <span class="visually-hidden">Slide anterior</span>
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">
+        <path d="M13 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <button class="carrossel__controlo carrossel__controlo--seguinte" type="button" data-carrossel-seguinte>
+      <span class="visually-hidden">Slide seguinte</span>
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">
+        <path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <div class="carrossel__pontos">
+      {% for slide in slides %}
+        <button class="carrossel__ponto{% if loop.first %} is-ativo{% endif %}" type="button"
+                aria-current="{{ 'true' if loop.first else 'false' }}"
+                data-carrossel-ponto="{{ loop.index0 }}">
+          <span class="visually-hidden">Ir para o slide {{ loop.index }}</span>
+        </button>
+      {% endfor %}
+    </div>
+  </section>
+{% endmacro %}
