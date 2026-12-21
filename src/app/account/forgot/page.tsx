@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { T } from "@/components/lang-provider";
 import { ForgotForm } from "../forms";
 
-export const metadata: Metadata = { title: "Recuperar password · Lagar do Vale Verde", robots: { index: false } };
+export const metadata: Metadata = { title: "Recuperar password · Lagar de Azeite de Cossourado", robots: { index: false } };
 
 export default function ForgotPasswordPage() {
   return (

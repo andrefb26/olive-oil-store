@@ -234,7 +234,7 @@ export default async function AdminOrder({ params, searchParams }: { params: Pro
               </ul>
             ) : isPaid ? (
               <p className="shop-alert">
-                Emitir no programa de faturação e enviar ao cliente ({order.email}) até 5 dias úteis após o pagamento. Os dados de faturação estão em
+                Emitir no ATOMgest e enviar ao cliente ({order.email}) até 5 dias úteis após o pagamento. Os dados de faturação estão em
                 «Cliente».
               </p>
             ) : (
@@ -244,7 +244,7 @@ export default async function AdminOrder({ params, searchParams }: { params: Pro
               <form action={markInvoiceSent} className="admin-inline" style={{ marginTop: "1rem" }}>
                 <input type="hidden" name="id" value={order.id} />
                 <div className="shop-field">
-                  <label htmlFor="invoiceNumber">N.º da fatura emitida no programa de faturação</label>
+                  <label htmlFor="invoiceNumber">N.º da fatura emitida no ATOMgest</label>
                   <input id="invoiceNumber" name="invoiceNumber" maxLength={40} required />
                 </div>
                 <ConfirmButton className="shop-button is-outline" message="Marcar a fatura como enviada ao cliente?">

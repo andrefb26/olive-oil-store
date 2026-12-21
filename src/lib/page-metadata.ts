@@ -11,25 +11,25 @@ export const pageMetadata = {
   home: {
     path: "/",
     pt: {
-      title: "Lagar do Vale Verde | Azeite Virgem em Vila Exemplo",
+      title: "Lagar de Azeite de Cossourado | Azeite Virgem em Barcelos",
       description:
-        "Conheça o Lagar do Vale Verde, em Vila Exemplo. Produzimos azeite desde 1985. Descubra os nossos produtos e visite-nos.",
+        "Conheça o Lagar de Azeite de Cossourado, em Barcelos. Produzimos azeite desde 1971. Descubra os nossos produtos e visite-nos.",
     },
     en: {
-      title: "Lagar do Vale Verde | Virgin Olive Oil in Vila Exemplo",
+      title: "Lagar de Azeite de Cossourado | Virgin Olive Oil in Barcelos",
       description:
-        "Discover Lagar do Vale Verde in Vila Exemplo. We have produced olive oil since 1985. Explore our products and visit us.",
+        "Discover Lagar de Azeite de Cossourado in Barcelos. We have produced olive oil since 1971. Explore our products and visit us.",
     },
   },
   product: {
     path: "/product",
     pt: {
-      title: "Azeite Virgem | Lagar do Vale Verde",
+      title: "Azeite Virgem | Lagar de Cossourado",
       description:
         "Azeite virgem em garrafas de 0,75 L e em formatos de 2 L e 5 L. Compre online, com entrega em Portugal continental ou levantamento no lagar.",
     },
     en: {
-      title: "Virgin Olive Oil | Lagar do Vale Verde",
+      title: "Virgin Olive Oil | Lagar de Cossourado",
       description:
         "Virgin olive oil in 0.75 L bottles and in 2 L and 5 L sizes. Buy online, with delivery in mainland Portugal or pickup at the mill.",
     },
@@ -37,53 +37,53 @@ export const pageMetadata = {
   history: {
     path: "/history",
     pt: {
-      title: "A Nossa História desde 1985 | Lagar do Vale Verde",
+      title: "A Nossa História desde 1971 | Lagar de Cossourado",
       description:
-        "Conheça a história do Lagar do Vale Verde, fundado em 1985, e da família que mantém viva esta tradição.",
+        "Conheça a história do Lagar de Azeite de Cossourado, fundado em 1971, e da família que mantém viva esta tradição.",
     },
     en: {
-      title: "Our History Since 1985 | Lagar do Vale Verde",
+      title: "Our History Since 1971 | Lagar de Cossourado",
       description:
-        "Discover the history of Lagar do Vale Verde, founded in 1985, and the family that keeps this tradition alive.",
+        "Discover the history of Lagar de Azeite de Cossourado, founded in 1971, and the family that keeps this tradition alive.",
     },
   },
   contact: {
     path: "/contact",
     pt: {
-      title: "Contactos e Horário | Lagar do Vale Verde",
+      title: "Contactos e Horário | Lagar de Azeite de Cossourado",
       description:
-        "Consulte o horário, os contactos e a localização do nosso lagar em Vale Verde, Vila Exemplo. Fale connosco.",
+        "Consulte o horário, os contactos e a localização do nosso lagar em Cossourado, Barcelos. Fale connosco.",
     },
     en: {
-      title: "Contact Details and Opening Hours | Lagar do Vale Verde",
+      title: "Contact Details and Opening Hours | Lagar de Azeite de Cossourado",
       description:
-        "Find opening hours, contact details, and directions to our mill in Vale Verde, Vila Exemplo. Get in touch.",
+        "Find opening hours, contact details, and directions to our mill in Cossourado, Barcelos. Get in touch.",
     },
   },
   terms: {
     path: "/terms",
     pt: {
-      title: "Termos e Condições de Venda | Lagar do Vale Verde",
+      title: "Termos e Condições de Venda | Lagar de Azeite de Cossourado",
       description:
-        "Condições das compras de azeite no site do Lagar do Vale Verde: encomendas, pagamento, entregas e livre resolução.",
+        "Condições das compras de azeite no site do Lagar de Azeite de Cossourado: encomendas, pagamento, entregas e livre resolução.",
     },
     en: {
-      title: "Terms and Conditions of Sale | Lagar do Vale Verde",
+      title: "Terms and Conditions of Sale | Lagar de Azeite de Cossourado",
       description:
-        "Terms for olive oil purchases on the Lagar do Vale Verde website: orders, payment, delivery, and the right of withdrawal.",
+        "Terms for olive oil purchases on the Lagar de Azeite de Cossourado website: orders, payment, delivery, and the right of withdrawal.",
     },
   },
   privacy: {
     path: "/privacy",
     pt: {
-      title: "Política de Privacidade | Lagar do Vale Verde",
+      title: "Política de Privacidade | Lagar de Azeite de Cossourado",
       description:
-        "Como o Lagar do Vale Verde usa e protege os seus dados pessoais, e como pode exercer os seus direitos.",
+        "Como o Lagar de Azeite de Cossourado usa e protege os seus dados pessoais, e como pode exercer os seus direitos.",
     },
     en: {
-      title: "Privacy Policy | Lagar do Vale Verde",
+      title: "Privacy Policy | Lagar de Azeite de Cossourado",
       description:
-        "How Lagar do Vale Verde uses and protects your personal data, and how you can exercise your rights.",
+        "How Lagar de Azeite de Cossourado uses and protects your personal data, and how you can exercise your rights.",
     },
   },
 } satisfies Record<string, LocalizedPageMetadata>;
@@ -100,7 +100,7 @@ export function toPageMetadata({ path, pt }: LocalizedPageMetadata): Metadata {
       ...pt,
       url: path,
       images: [shareImage],
-      siteName: "Lagar do Vale Verde",
+      siteName: "Lagar de Azeite de Cossourado",
       locale: "pt_PT",
       type: "website",
     },
@@ -111,7 +111,7 @@ export function toPageMetadata({ path, pt }: LocalizedPageMetadata): Metadata {
 // Same picture for every page: the three bottles on a kitchen counter.
 // Most apps show 1.91:1 cards; X shows 2:1, so it gets its own crop.
 const shareImageAlt =
-  "Garrafas de 0,75 L, 2 L e 5 L de azeite do Lagar do Vale Verde";
+  "Garrafas de 0,75 L, 2 L e 5 L de azeite do Lagar de Azeite de Cossourado";
 const shareImage = {
   url: "/images/share-preview.jpg",
   width: 1200,

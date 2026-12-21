@@ -83,10 +83,10 @@ export function SiteNav() {
         className={`site-nav${shrunk ? " shrunk" : ""}${menuOpen ? " menu-open" : ""}${viewingFooter && !menuOpen ? " footer-hidden" : ""}`}
         inert={viewingFooter && !menuOpen}
       >
-        <Link href="/" className="nav-logo" aria-label="Lagar do Vale Verde">
+        <Link href="/" className="nav-logo" aria-label="Lagar de Azeite de Cossourado">
           <Image
             className="nav-logo-image"
-            src="/images/logo-demo.png"
+            src="/images/logo-cossourado.png"
             alt=""
             width={453}
             height={220}

@@ -206,7 +206,7 @@ export async function forgotPasswordAction(_previous: FormState, form: FormData)
     try {
       await sendEmail({
         to: user.email,
-        subject: `${title} · Lagar do Vale Verde`,
+        subject: `${title} · Lagar de Azeite de Cossourado`,
         text: en
           ? `Hello ${user.name},\n\nTo set a new password, open the link below (valid for 1 hour):\n\n${link}\n\nIf you did not ask for this, ignore this email.`
           : `Olá ${user.name},\n\nPara definir uma nova password, abra o link abaixo (válido durante 1 hora):\n\n${link}\n\nSe não foi você que pediu, ignore este email.`,

@@ -3,17 +3,17 @@
 // store's site.json; confirm before going live.
 
 export const BUSINESS = {
-  name: "Lagar do Vale Verde",
+  name: "Lagar de Azeite de Cossourado",
   // Sole trader: no share capital or commercial registry, so those are omitted.
   legalName: "Maria Exemplo da Silva",
   nif: "PT000000000",
   email: "geral@lagar-demo.example",
-  phone: "+351 210 000 000",
+  phone: "+351 910 000 000",
   address: {
     street: "R. do Exemplo 1",
-    place: "Vale Verde, Vila Exemplo",
-    postalCode: "0000-000",
-    city: "Vale Verde",
+    place: "Cossourado, Barcelos",
+    postalCode: "4750-000",
+    city: "Cossourado",
     country: "Portugal",
   },
 } as const;

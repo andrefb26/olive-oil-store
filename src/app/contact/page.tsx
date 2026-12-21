@@ -140,7 +140,7 @@ export default function ContactPage() {
               <T pt="Visite-nos" en="Visit us" />
             </p>
             <h2 id="contact-visit-title">
-              <T pt="Estamos em Vale Verde." en="We are in Vale Verde." />
+              <T pt="Estamos em Cossourado." en="We are in Cossourado." />
             </h2>
             <address>
               {BUSINESS.address.street}

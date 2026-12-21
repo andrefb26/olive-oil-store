@@ -7,7 +7,7 @@ import { T, useLang } from "@/components/lang-provider";
 import { DirectionsTrigger } from "@/components/directions-popup";
 import { BUSINESS } from "@/lib/business";
 
-// Lagar do Vale Verde. The home and contact pages both show this map.
+// Lagar de Azeite de Cossourado. The home and contact pages both show this map.
 const LAGAR: [number, number] = [BUSINESS.geo.lng, BUSINESS.geo.lat];
 
 const placeName = ["coalesce", ["get", "name:pt"], ["get", "name"]];
@@ -222,7 +222,7 @@ export function HomeContactMap({ interactive = false }: { interactive?: boolean 
           "(prefers-reduced-motion: reduce)",
         ).matches;
         // The contact map is small on phones, so it zooms out to show the
-        // villages around Vale Verde.
+        // villages around Cossourado.
         const contactZoom = window.matchMedia("(max-width: 770px)").matches ? 11.6 : 13;
         // Home: tilted 3D view close to the mill. Contact: flat, north-up view of the area.
         const finalView = interactive
@@ -312,13 +312,13 @@ export function HomeContactMap({ interactive = false }: { interactive?: boolean 
         ref={containerRef}
         className="home-map-canvas"
         {...(interactive
-          ? { role: "region", "aria-label": t("Mapa do Lagar do Vale Verde", "Map of Lagar do Vale Verde") }
+          ? { role: "region", "aria-label": t("Mapa do Lagar de Azeite de Cossourado", "Map of Lagar de Azeite de Cossourado") }
           : { "aria-hidden": true })}
       />
       {!interactive && (
         <DirectionsTrigger className="home-map-link">
           <span className="sr-only">
-            <T pt="Como chegar ao Lagar do Vale Verde" en="Get directions to Lagar do Vale Verde" />
+            <T pt="Como chegar ao Lagar de Azeite de Cossourado" en="Get directions to Lagar de Azeite de Cossourado" />
           </span>
         </DirectionsTrigger>
       )}

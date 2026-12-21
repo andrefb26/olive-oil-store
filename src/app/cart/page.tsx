@@ -11,7 +11,7 @@ import { SHIPPING_ZONE, MAX_QUANTITY } from "@/lib/shop/labels";
 import { setCartQuantity } from "./actions";
 
 export const metadata: Metadata = {
-  title: "Carrinho · Lagar do Vale Verde",
+  title: "Carrinho · Lagar de Azeite de Cossourado",
   robots: { index: false, follow: false },
 };
 

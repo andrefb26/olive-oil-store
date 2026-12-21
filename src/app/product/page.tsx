@@ -47,7 +47,7 @@ export default function ProductPage() {
         <OilUses />
       </section>
 
-      <section className="oil-stories oil-section" aria-label="Vale Verde">
+      <section className="oil-stories oil-section" aria-label="Cossourado">
         <div className="oil-container oil-stories-grid">
           <div className="oil-media">
             <p className="oil-kicker">
@@ -79,8 +79,8 @@ export default function ProductPage() {
         </h2>
         <p>
           <T
-            pt="Venha ver um dos poucos lagares da região e provar o nosso azeite."
-            en="Come and see one of the few olive mills in the North, and taste our oil."
+            pt="Venha ver um dos poucos lagares da região minhota e provar o nosso azeite."
+            en="Come and see one of the few olive mills in the Minho, and taste our oil."
           />
         </p>
         <div className="oil-contact-actions">

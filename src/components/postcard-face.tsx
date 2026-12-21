@@ -126,7 +126,7 @@ export function PostcardFace({
                 letterSpacing="0.5"
                 fill="currentColor"
               >
-                VALE VERDE
+                COSSOURADO
               </text>
               <text
                 x="30"

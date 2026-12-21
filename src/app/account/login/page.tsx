@@ -7,7 +7,7 @@ import { getCurrentUser } from "@/lib/server/session";
 import { safeNextPath } from "@/lib/server/request";
 import { LoginForm } from "../forms";
 
-export const metadata: Metadata = { title: "Entrar · Lagar do Vale Verde", robots: { index: false } };
+export const metadata: Metadata = { title: "Entrar · Lagar de Azeite de Cossourado", robots: { index: false } };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const query = await searchParams;

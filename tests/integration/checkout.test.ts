@@ -34,7 +34,7 @@ describe("placing an order", () => {
       ],
     });
     const oil = await makeProduct({ weightGrams: 1150 });
-    const data = checkoutData({ deliveryMethod: "CARRIER", recipientName: "Ana", address: "Rua 1", postalCode: "4000-123", city: "Vila Exemplo" });
+    const data = checkoutData({ deliveryMethod: "CARRIER", recipientName: "Ana", address: "Rua 1", postalCode: "4000-123", city: "Barcelos" });
     const result = await placeOrder({ data, cart: cartOf([oil, 2]), user: null, locale: "pt" });
     expect(result.ok && result.order.shippingCents).toBe(554);
   });

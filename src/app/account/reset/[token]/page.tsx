@@ -6,7 +6,7 @@ import { hashToken } from "@/lib/server/tokens";
 import { ResetForm } from "../../forms";
 
 export const metadata: Metadata = {
-  title: "Nova password · Lagar do Vale Verde",
+  title: "Nova password · Lagar de Azeite de Cossourado",
   robots: { index: false },
   referrer: "no-referrer",
 };

@@ -49,7 +49,7 @@ export function buttonEmail({
   <tr><td align="center" style="padding:32px 16px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${CREAM};border-radius:6px;border-top:4px solid ${GOLD};">
       <tr><td align="center" style="padding:32px 32px 8px;">
-        <img src="cid:${LOGO_ID}" width="150" alt="Lagar do Vale Verde" style="display:block;width:150px;max-width:100%;height:auto;border:0;font-family:${SERIF};font-size:20px;color:${OLIVE};">
+        <img src="cid:${LOGO_ID}" width="150" alt="Lagar de Azeite de Cossourado" style="display:block;width:150px;max-width:100%;height:auto;border:0;font-family:${SERIF};font-size:20px;color:${OLIVE};">
       </td></tr>
       <tr><td style="padding:16px 40px 8px;">
         <h1 style="margin:0 0 20px;font-family:${SERIF};font-size:28px;font-weight:normal;line-height:1.25;color:${INK};">${escapeHtml(title)}</h1>
@@ -68,10 +68,10 @@ export function buttonEmail({
         <p style="margin:0;font-family:${SANS};font-size:12px;line-height:1.5;color:${INK_LIGHT};">${fallback}<br><a href="${url}" style="color:${OLIVE};word-break:break-all;">${url}</a></p>
       </td></tr>
     </table>
-    <p style="margin:20px 0 0;font-family:${SERIF};font-size:13px;color:${INK_LIGHT};">Lagar do Vale Verde</p>
+    <p style="margin:20px 0 0;font-family:${SERIF};font-size:13px;color:${INK_LIGHT};">Lagar de Azeite de Cossourado</p>
   </td></tr>
 </table>
 </body>
 </html>`;
-  return { html, attachments: [{ filename: "lagar-demo.png", content: EMAIL_LOGO_PNG_BASE64, content_id: LOGO_ID }] };
+  return { html, attachments: [{ filename: "lagar-cossourado.png", content: EMAIL_LOGO_PNG_BASE64, content_id: LOGO_ID }] };
 }

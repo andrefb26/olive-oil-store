@@ -15,7 +15,7 @@ import * as templates from "./templates";
 //     into a create that fails with P2002, so a replayed webhook sends nothing.
 
 // INVOICE_ISSUED stays in the database enum for old rows; invoices are now
-// sent by hand from the invoicing program, so the shop never emits it.
+// sent by hand from ATOMgest, so the shop never emits it.
 type NotificationEvent = Exclude<AnyEvent, "INVOICE_ISSUED">;
 
 type Payloads = {

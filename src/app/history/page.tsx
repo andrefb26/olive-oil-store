@@ -34,6 +34,12 @@ type TimelineEntry = {
   };
 };
 
+const SETE_JORNAL_URL =
+  "https://setejornal.pt/revisitacao-das-memorias-da-velha-fabrica-do-azeite-novo/";
+
+const NOTICIAS_BARROSELAS_URL =
+  "https://www.facebook.com/jornalnoticiasdebarroselas/posts/1470296321770431";
+
 // Postcard photos on the timeline. The photos are drawn a little wider than
 // their box (object-fit: cover), so this keeps the base widths (90vw, then
 // 40vw) up to 1725px instead of adding bytes. Wider, the drawn width stays
@@ -43,11 +49,11 @@ const TIMELINE_PHOTO_SIZES =
 
 const TIMELINE: TimelineEntry[] = [
   {
-    year: "1985",
+    year: "1971",
     title: { pt: "O início do Lagar", en: "The beginning of the mill" },
     body: {
-      pt: "Texto de demonstração. Num pequeno pavilhão, no lugar do Outeiro, começou a produzir-se azeite com a ajuda das pessoas da terra. Esta página é um exemplo: o conteúdo real foi substituído.",
-      en: "Demo text. In a small building, a family began making olive oil with the help of local people. This page is an example: the real content has been replaced.",
+      pt: "Foi num pequeno pavilhão branco, no lugar do Souto, em Cossourado, que Fernando Esteves Baptista (1937–2016) começou a produzir azeite em 1971. Nessa primeira campanha, contou com a ajuda das pessoas da terra e seguindo os métodos da altura produziu os primeiros litros de azeite.",
+      en: "It was in a small white building, in Souto, Cossourado, that Fernando Esteves Baptista (1937–2016) began making olive oil in 1971. In that first season, he had the help of local people and, following the methods of the time, made his first litres of olive oil.",
     },
     postcard: {
       tint: "oklch(82% 0.06 70)",
@@ -55,10 +61,16 @@ const TIMELINE: TimelineEntry[] = [
       tilt: 2,
       vintage: 1,
       photo: {
-        src: "/images/history/2004-founder-press.jpg",
-        alt: { pt: "Imagem de demonstração", en: "Demo image" },
+        src: "/images/history/2004-fernando-baptista-prensa.jpg",
+        alt: {
+          pt: "Fernando Baptista, o fundador, sorri junto à prensa do lagar",
+          en: "Fernando Baptista, the founder, smiles beside the mill's press",
+        },
       },
-      caption: { pt: "O fundador (imagem de demonstração)", en: "The founder (demo image)" },
+      caption: {
+        pt: "Fernando Baptista, o Fundador",
+        en: "Fernando Baptista, the Founder",
+      },
     },
   },
   {
@@ -68,24 +80,214 @@ const TIMELINE: TimelineEntry[] = [
       en: "The mill of presses and ropes",
     },
     body: {
-      pt: "Texto de demonstração. Parte do trabalho ainda se fazia à mão: a massa era espalhada em capachos de corda e levada às prensas hidráulicas antes de passar pela centrifugadora.",
-      en: "Demo text. Much of the work was still done by hand: the paste was spread on rope mats and taken to hydraulic presses before going through the centrifuge.",
+      pt: (
+        <>
+          Em 2004, cada «lagarada» levava cerca de três horas, e boa parte do
+          trabalho ainda se fazia à mão. Depois de lavada e moída a azeitona,
+          espalhava-se a massa nos capachos, discos de corda que se empilhavam
+          para levar às prensas hidráulicas. O líquido repousava nas «tarefas»
+          antes de passar pela centrifugadora, que retirava as últimas
+          impurezas. Era só neste último passo, que se via o azeite já limpo, e
+          que o lagareiro descrevia como «a fase mais bonita de todo o
+          processo».
+        </>
+      ),
+      en: (
+        <>
+          In 2004, each batch took about three hours, and much of the work was
+          still done by hand. Once the olives were washed and ground, the paste
+          was spread on round rope mats, which were stacked and taken to the
+          hydraulic presses. The liquid rested in metal vats before it went
+          through the centrifuge, which removed the last impurities. Only at
+          this last step could you see the clean olive oil, a step the miller
+          called «the most beautiful stage of the whole process».
+        </>
+      ),
+    },
+    credit: {
+      href: SETE_JORNAL_URL,
+      text: {
+        pt: "Reportagem e fotografias: Paulo Vila, SETE Jornal",
+        en: "Report and photographs: Paulo Vila, SETE Jornal (in Portuguese)",
+      },
     },
     pile: [
       {
-        src: "/images/history/2004-batedeira.jpg",
-        caption: { pt: "A batedeira", en: "The mixer" },
-        label: { pt: "Imagem de demonstração", en: "Demo image" },
+        src: "/images/history/2004-carrinho-capachos.jpg",
+        caption: {
+          pt: "Os capachos a caminho da prensa",
+          en: "The mats on their way to the press",
+        },
+        label: {
+          pt: "Dois homens empurram o carrinho de capachos para a prensa",
+          en: "Two men push the cart of pressing mats to the press",
+        },
       },
       {
-        src: "/images/history/2004-carrinho-capachos.jpg",
-        caption: { pt: "Os capachos", en: "The rope mats" },
-        label: { pt: "Imagem de demonstração", en: "Demo image" },
+        src: "/images/history/2004-batedeira.jpg",
+        caption: {
+          pt: "A massa de azeitona na batedeira",
+          en: "Olive paste in the mixer",
+        },
+        label: {
+          pt: "Um trabalhador junto à batedeira que mistura a massa de azeitona",
+          en: "A worker beside the mixer that stirs the olive paste",
+        },
       },
       {
         src: "/images/history/2004-centrifugadora.jpg",
-        caption: { pt: "A centrifugadora", en: "The centrifuge" },
-        label: { pt: "Imagem de demonstração", en: "Demo image" },
+        caption: {
+          pt: "Junto à centrifugadora",
+          en: "At the centrifuge",
+        },
+        label: {
+          pt: "O lagareiro controla a centrifugadora, com as prensas ao fundo",
+          en: "The miller works the centrifuge, with the presses behind",
+        },
+      },
+      {
+        src: "/images/history/2004-desencapachamento.jpg",
+        caption: {
+          pt: "A limpeza dos capachos",
+          en: "Cleaning the mats",
+        },
+        label: {
+          pt: "Três homens na máquina que limpa os capachos",
+          en: "Three men at the machine that cleans the pressing mats",
+        },
+      },
+    ],
+  },
+  {
+    year: "2021",
+    title: { pt: "50 anos do Lagar", en: "50 years of the mill" },
+    body: {
+      pt: "Em 2021, juntámos a família, os amigos e os vizinhos para festejar os 50 anos. Entre os presentes estavam muitas das pessoas que fizeram parte desta história ao longo das décadas. Houve um almoço partilhado e um brinde, com a Rádio Barcelos a acompanhar a celebração em direto. Por um dia, foi o aniversário de meio século que nos reuniu à porta do Lagar.",
+      en: "In 2021, we brought together family, friends and neighbours to celebrate 50 years. Among them were many of the people who have been part of this story over the decades. There was a shared lunch and a toast, and Rádio Barcelos covered the celebration live. For one day, it was the half-century anniversary that brought us together at the door of the mill.",
+    },
+    pile: [
+      {
+        src: "/images/history/celebracao-50-anos.jpg",
+        caption: {
+          pt: "Celebrando os 50 anos do Lagar",
+          en: "Celebrating 50 years of the mill",
+        },
+        label: {
+          pt: "A família e os amigos na celebração dos 50 anos",
+          en: "Family and friends at the 50th anniversary",
+        },
+      },
+      {
+        src: "/images/history/missa-capela-souto.jpg",
+        caption: {
+          pt: "Missa de celebração na capela do Souto",
+          en: "Celebration mass at the Souto chapel",
+        },
+        label: {
+          pt: "Missa de celebração na capela do Souto",
+          en: "Celebration mass at the Souto chapel",
+        },
+      },
+      {
+        src: "/images/history/amigos-familia-vizinhos.jpg",
+        caption: {
+          pt: "Amigos, família e vizinhos",
+          en: "Friends, family and neighbours",
+        },
+        label: {
+          pt: "Amigos, família e vizinhos à porta do lagar",
+          en: "Friends, family and neighbours at the door of the mill",
+        },
+      },
+      {
+        src: "/images/history/inauguracao-nova-entrada.jpg",
+        caption: {
+          pt: "Inaugurando a nova entrada",
+          en: "Opening the new entrance",
+        },
+        label: {
+          pt: "A inauguração da nova entrada, com a Rádio Barcelos em direto",
+          en: "Opening the new entrance, live on Rádio Barcelos",
+        },
+      },
+      {
+        src: "/images/history/nova-placa-lagar.jpg",
+        caption: { pt: "A nova placa do Lagar", en: "The mill's new sign" },
+        label: {
+          pt: "A nova placa do lagar, fundado em 1971",
+          en: "The mill's new sign, founded in 1971",
+        },
+      },
+      {
+        src: "/images/history/radio-barcelos-direto.jpg",
+        caption: {
+          pt: "Em direto na Rádio Barcelos",
+          en: "Live on Rádio Barcelos",
+        },
+        label: {
+          pt: "Uma emissão de rádio em direto no lagar",
+          en: "A live radio broadcast at the mill",
+        },
+      },
+      {
+        src: "/images/history/familia-e-amigos.jpg",
+        caption: { pt: "Com família e amigos", en: "With family and friends" },
+        label: {
+          pt: "A família reunida no lagar",
+          en: "The family together at the mill",
+        },
+      },
+      {
+        src: "/images/history/colaboradores-lagar.jpg",
+        caption: {
+          pt: "Com colaboradores do Lagar",
+          en: "With the mill's team",
+        },
+        label: {
+          pt: "Colaboradores do lagar em frente à nova placa",
+          en: "The mill's team in front of the new sign",
+        },
+      },
+      {
+        src: "/images/history/cuba-azeite.jpg",
+        caption: { pt: "Azeite tirado da cuba", en: "Oil drawn from the tank" },
+        label: {
+          pt: "Azeite tirado da cuba de inox para um cliente",
+          en: "Olive oil drawn from a stainless steel tank for a customer",
+        },
+      },
+      {
+        src: "/images/history/brinde-amigos-familia.jpg",
+        caption: {
+          pt: "Um brinde entre amigos e família",
+          en: "A toast with friends and family",
+        },
+        label: {
+          pt: "Amigos e família brindam dentro do lagar",
+          en: "Friends and family raise their cups inside the mill",
+        },
+      },
+      {
+        src: "/images/history/almoco-partilhado.jpg",
+        caption: {
+          pt: "O almoço partilhado da celebração",
+          en: "The shared celebration lunch",
+        },
+        label: {
+          pt: "O almoço partilhado da celebração, à entrada do lagar",
+          en: "The shared celebration lunch at the mill entrance",
+        },
+      },
+      {
+        src: "/images/history/azeite-servido.jpg",
+        caption: {
+          pt: "Azeite acabado de servir",
+          en: "Freshly poured olive oil",
+        },
+        label: {
+          pt: "Azeite vertido para o recipiente de um cliente",
+          en: "Olive oil poured into a customer's container",
+        },
       },
     ],
   },
@@ -93,24 +295,96 @@ const TIMELINE: TimelineEntry[] = [
     year: "2025",
     title: { pt: "O lagar de hoje", en: "The mill today" },
     body: {
-      pt: "Texto de demonstração. Hoje o processo é totalmente mecanizado, mas na essência é o mesmo: lavagem, moagem, batedeira e separação do azeite.",
-      en: "Demo text. Today the process is fully mechanised, but at its heart it is the same: washing, grinding, mixing and separating the oil.",
+      pt: (
+        <>
+          Aos dias de hoje, o cenário é diferente. Encontra-se outras máquinas e
+          outras pessoas, um processo totalmente mecanizado, mas na sua essência
+          o mesmo: depois da limpeza e lavagem, a azeitona segue para a moagem e
+          para a batedeira. O decantador centrífugo separa o azeite da água e do
+          bagaço, e o separador retira as últimas impurezas.
+          <br />
+          Mudou a forma de trabalhar, mas o lagar continua a marcar o início do
+          inverno para muita gente. Uns chegam com azeitona, outros simplesmente
+          vêm comprar azeite. Para muitos, esta visita já é quase uma tradição,
+          feita com a vontade de provar o azeite novo nas suas ceias de Natal.
+        </>
+      ),
+      en: (
+        <>
+          Today, the scene is different. There are other machines and other
+          people, and the process is fully mechanised, but at its heart it is
+          the same: after cleaning and washing, the olives go to the mill and
+          the mixer. The centrifugal decanter separates the oil from the water
+          and the pomace, and the separator removes the last impurities.
+          <br />
+          The way we work has changed, but the mill still marks the start of
+          winter for many people. Some arrive with olives, others come to buy
+          olive oil. For many, this visit is almost a tradition, made with the
+          wish to taste the new olive oil at their Christmas Eve suppers.
+        </>
+      ),
+    },
+    credit: {
+      href: NOTICIAS_BARROSELAS_URL,
+      text: {
+        pt: "Reportagem e fotografias: Notícias de Barroselas",
+        en: "Report and photographs: Notícias de Barroselas (in Portuguese)",
+      },
     },
     pile: [
       {
         src: "/images/history/2025-rececao-azeitona.jpg",
         caption: { pt: "A chegada da azeitona", en: "The olives arrive" },
-        label: { pt: "Imagem de demonstração", en: "Demo image" },
+        label: {
+          pt: "Produtores despejam sacos de azeitona na grelha de receção do lagar",
+          en: "Producers empty sacks of olives onto the mill's intake grate",
+        },
+      },
+      {
+        src: "/images/history/2025-lavagem.jpg",
+        caption: { pt: "Limpeza e lavagem", en: "Cleaning and washing" },
+        label: {
+          pt: "A azeitona lavada sobe pelo tapete até à moagem",
+          en: "The washed olives travel up the conveyor to the mill",
+        },
       },
       {
         src: "/images/history/2025-batedeira.jpg",
         caption: { pt: "A batedeira", en: "The mixer" },
-        label: { pt: "Imagem de demonstração", en: "Demo image" },
+        label: {
+          pt: "Um trabalhador verifica a batedeira, onde a massa de azeitona é misturada",
+          en: "A worker checks the mixer, where the olive paste is stirred",
+        },
+      },
+      {
+        src: "/images/history/2025-separador-centrifugo.jpg",
+        caption: {
+          pt: "O separador centrífugo",
+          en: "The centrifugal separator",
+        },
+        label: {
+          pt: "O separador centrífugo, com os depósitos de inox ao fundo",
+          en: "The centrifugal separator, with stainless steel tanks behind",
+        },
       },
       {
         src: "/images/history/2025-enchimento.jpg",
         caption: { pt: "Pronto a engarrafar", en: "Ready to bottle" },
-        label: { pt: "Imagem de demonstração", en: "Demo image" },
+        label: {
+          pt: "Funis e o depósito de onde se enche o azeite dos clientes",
+          en: "Funnels and the tank used to fill customers' containers",
+        },
+      },
+      {
+        src: "/images/history/2025-venda-azeite.jpg",
+        caption: {
+          pt: "Azeite pronto para o Natal",
+          en: "Olive oil ready for Christmas",
+        },
+        label: {
+          pt: "Garrafões de 5 L e garrafas de 0,75 L à venda no lagar, ao lado de um saco de Natal",
+          en: "5 L containers and 0.75 L bottles for sale at the mill, beside a Christmas gift bag",
+        },
       },
     ],
   },
@@ -134,14 +408,14 @@ export default function HistoryPage() {
           </h1>
           <p>
             <T
-              pt="Texto de demonstração: a história de um lagar familiar do Norte de Portugal, desde a fundação até hoje."
-              en="Demo text: the story of a family olive mill in the north of Portugal, from its founding to today."
+              pt="O Lagar de Azeite de Cossourado nasceu em 1971, fundado por Fernando Baptista na aldeia de Cossourado, Barcelos. O que começou como uma produção familiar para uso próprio cresceu ao longo de cinco décadas para se tornar um dos lagares mais respeitados da região Minhota."
+              en="The Lagar de Azeite de Cossourado was founded in 1971 by Fernando Baptista in the village of Cossourado, Barcelos. What began as family production for personal use grew over five decades into one of the region's most respected mills in the Minho Region."
             />
           </p>
         </div>
         <Image
           src="/images/history/casa_souto.png"
-          alt="Demo image"
+          alt="Casa do Souto, Cossourado"
           width={1491}
           height={1055}
           sizes="(max-width: 770px) 86vw, (max-width: 1440px) 54vw, 740px"

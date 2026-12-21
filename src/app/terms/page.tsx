@@ -40,10 +40,10 @@ const SECTIONS: LegalSection[] = [
     pt: (
       <>
         <p>
-          O Lagar do Vale Verde é a denominação do estabelecimento
-          explorado por MARIA EXEMPLO DA SILVA, empresária em nome
+          O Lagar de Azeite de Cossourado é a denominação do estabelecimento
+          explorado por MARIA LUCILIA GONÇALVES VILA CHÃ, empresária em nome
           individual, NIF 000000000, com morada na Rua do Exemplo, 1,
-          0000-000 Vale Verde, Vila Exemplo.
+          4750-000 Cossourado, Barcelos.
         </p>
         <p>
           Para questões sobre compras, entregas, devoluções ou reclamações,
@@ -55,10 +55,10 @@ const SECTIONS: LegalSection[] = [
     en: (
       <>
         <p>
-          Lagar do Vale Verde is the trading name of the business run
-          by MARIA EXEMPLO DA SILVA, sole trader, tax number (NIF)
-          000000000, with address at Rua do Exemplo, 1, 0000-000
-          Vale Verde, Vila Exemplo.
+          Lagar de Azeite de Cossourado is the trading name of the business run
+          by MARIA LUCILIA GONÇALVES VILA CHÃ, sole trader, tax number (NIF)
+          000000000, with address at Rua do Exemplo, 1, 4750-000
+          Cossourado, Barcelos.
         </p>
         <p>
           For questions about purchases, deliveries, returns, or complaints,
@@ -255,8 +255,8 @@ const SECTIONS: LegalSection[] = [
           hora.
         </p>
         <p>
-          Devolva os produtos para Rua do Exemplo, 1, 0000-000 Vale Verde,
-          Vila Exemplo até 14 dias depois de comunicar a decisão. Embale as
+          Devolva os produtos para Rua do Exemplo, 1, 4750-000 Cossourado,
+          Barcelos até 14 dias depois de comunicar a decisão. Embale as
           garrafas ou garrafões de modo a evitar quebras ou fugas. Os custos
           diretos do envio de retorno ficam a cargo do cliente quando este
           tiver sido previamente informado desse encargo. O cliente responde
@@ -297,8 +297,8 @@ const SECTIONS: LegalSection[] = [
           immediately email you a receipt with the date and time.
         </p>
         <p>
-          Return the products to Rua do Exemplo, 1, 0000-000 Vale Verde,
-          Vila Exemplo within 14 days after you tell us your decision. Pack the
+          Return the products to Rua do Exemplo, 1, 4750-000 Cossourado,
+          Barcelos within 14 days after you tell us your decision. Pack the
           bottles or jugs so that they do not break or leak. The customer pays
           the direct cost of the return shipment when told of this cost in
           advance. The customer is liable only for loss in value caused by
@@ -410,7 +410,7 @@ const SECTIONS: LegalSection[] = [
         </ExternalLink>
         . O consumidor pode recorrer ao CIAB — Centro de Informação, Mediação e
         Arbitragem de Consumo, cuja área de competência territorial abrange o
-        concelho de Vila Exemplo. Contactos:{" "}
+        concelho de Barcelos. Contactos:{" "}
         <a href="mailto:geral@ciab.pt">geral@ciab.pt</a> e{" "}
         <ExternalLink href="https://ciab.pt">https://ciab.pt</ExternalLink>.
         Pode consultar as restantes entidades competentes em{" "}
@@ -432,7 +432,7 @@ const SECTIONS: LegalSection[] = [
         . The consumer can go to CIAB (Centro de Informação, Mediação e
         Arbitragem de Consumo), the consumer information, mediation and
         arbitration centre whose territory includes the municipality of
-        Vila Exemplo. Contacts: <a href="mailto:geral@ciab.pt">geral@ciab.pt</a>{" "}
+        Barcelos. Contacts: <a href="mailto:geral@ciab.pt">geral@ciab.pt</a>{" "}
         and <ExternalLink href="https://ciab.pt">https://ciab.pt</ExternalLink>
         . You can find the other competent bodies at{" "}
         <ExternalLink href="https://meiosral.justica.gov.pt">
@@ -453,7 +453,8 @@ const SECTIONS: LegalSection[] = [
     pt: (
       <div className="legal-form">
         <p>
-          Destinatária: MARIA EXEMPLO DA SILVA, Lagar do Vale Verde, Rua do Exemplo, 1, 0000-000 Vale Verde, Vila Exemplo.
+          Destinatária: MARIA LUCILIA GONÇALVES VILA CHÃ, Lagar de Azeite de
+          Cossourado, Rua do Exemplo, 1, 4750-000 Cossourado, Barcelos.
           E-mail: {email}.
         </p>
         <p>
@@ -483,8 +484,8 @@ const SECTIONS: LegalSection[] = [
     en: (
       <div className="legal-form">
         <p>
-          To: MARIA EXEMPLO DA SILVA, Lagar do Vale Verde,
-          Rua do Exemplo, 1, 0000-000 Vale Verde, Vila Exemplo. Email: {email}.
+          To: MARIA LUCILIA GONÇALVES VILA CHÃ, Lagar de Azeite de Cossourado,
+          Rua do Exemplo, 1, 4750-000 Cossourado, Barcelos. Email: {email}.
         </p>
         <p>
           I/We hereby give notice that I/we withdraw from my/our contract of

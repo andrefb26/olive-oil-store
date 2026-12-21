@@ -35,8 +35,8 @@ export const DELIVERY_METHOD: Record<string, Bilingual & { description: Bilingua
     pt: "Levantamento no lagar",
     en: "Pick up at the mill",
     description: {
-      pt: "Levanta a encomenda no lagar, em Vale Verde. Sem custos.",
-      en: "Collect your order at the mill in Vale Verde. Free of charge.",
+      pt: "Levanta a encomenda no lagar, em Cossourado. Sem custos.",
+      en: "Collect your order at the mill in Cossourado. Free of charge.",
     },
   },
   CARRIER: {

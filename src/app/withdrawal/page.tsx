@@ -8,8 +8,8 @@ import { WithdrawalForm } from "./withdrawal-form";
 // the order page and the order emails, during the whole withdrawal period.
 
 export const metadata: Metadata = {
-  title: "Livre resolução · Lagar do Vale Verde",
-  description: "Resolver o contrato de uma compra no Lagar do Vale Verde.",
+  title: "Livre resolução · Lagar de Azeite de Cossourado",
+  description: "Resolver o contrato de uma compra no Lagar de Azeite de Cossourado.",
 };
 
 export default async function WithdrawalPage({ searchParams }: { searchParams: Promise<{ order?: string | string[] }> }) {

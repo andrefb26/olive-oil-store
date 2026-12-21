@@ -13,19 +13,29 @@ const QUOTE_MS = 5000;
 // "\n" marks a line break in the quote.
 const quotes = [
   {
-    pt: "Depoimento de demonstração.\nAzeite de grande qualidade.",
-    en: "Demo testimonial.\nA high-quality olive oil.",
-    name: "Cliente A",
+    pt: "É, sem dúvida alguma, azeite de alta qualidade.\nGrata à família por dar continuidade a esta tradição.",
+    en: "Without a doubt, a high-quality olive oil.\nI am grateful to the family for carrying on this tradition.",
+    name: "Fernanda",
   },
   {
-    pt: "Depoimento de demonstração.\nRecomendo a toda a gente.",
-    en: "Demo testimonial.\nI recommend it to everyone.",
-    name: "Cliente B",
+    pt: "Recomendo-o a toda a gente.\nQuem o prova sabe que é um sabor delicioso. Azeite de Cossourado.",
+    en: "I recommend it to everyone.\nAnyone who tries it knows the taste is delicious. Azeite de Cossourado.",
+    name: "Manuel",
   },
   {
-    pt: "Depoimento de demonstração.\nO meu azeite de eleição para a Ceia de Natal.",
-    en: "Demo testimonial.\nMy olive oil of choice for Christmas Eve dinner.",
-    name: "Cliente C",
+    pt: "O azeite feito neste lagar até já chegou à Austrália!\nAutêntico ouro líquido!",
+    en: "The olive oil made at this mill has even reached Australia!\nTrue liquid gold!",
+    name: "Elizabete",
+  },
+  {
+    pt: "O meu azeite de eleição para a Ceia de Natal.\nMuito bom!",
+    en: "My olive oil of choice for Christmas Eve dinner.\nVery good!",
+    name: "Joaquim",
+  },
+  {
+    pt: "Todos os verões, compro alguns garrafões para levar para França.\nAjuda a matar saudades da nossa terra!",
+    en: "Every summer, I buy a few large bottles to take to France.\nIt helps me miss our homeland a little less!",
+    name: "Júlia",
   },
 ];
 

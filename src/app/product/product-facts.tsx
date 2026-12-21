@@ -58,8 +58,8 @@ export function ProductFacts({ size, enSize }: { size: string; enSize: string })
       </p>
       <p>
         <T
-          pt="Produzido e engarrafado por: Maria Exemplo da Silva, Rua do Exemplo, n.º 1, 0000-000 Vale Verde, Vila Exemplo."
-          en="Produced and bottled by: Maria Exemplo da Silva, Rua do Exemplo, n.º 1, 0000-000 Vale Verde, Vila Exemplo, Portugal."
+          pt="Produzido e engarrafado por: Maria Exemplo da Silva, Rua do Exemplo, n.º 1, 4750-000 Cossourado, Barcelos."
+          en="Produced and bottled by: Maria Exemplo da Silva, Rua do Exemplo, n.º 1, 4750-000 Cossourado, Barcelos, Portugal."
         />
       </p>
     </details>

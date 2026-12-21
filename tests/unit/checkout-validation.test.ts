@@ -37,7 +37,7 @@ describe("checkout validation", () => {
   });
 
   it("delivers only to mainland Portugal and points the rest to the mill", () => {
-    const carrier = { ...base, deliveryMethod: "CARRIER", recipientName: "Anna", address: "Rua A, 1", city: "Vila Exemplo" };
+    const carrier = { ...base, deliveryMethod: "CARRIER", recipientName: "Anna", address: "Rua A, 1", city: "Barcelos" };
     const pt = validateCheckout({ ...carrier, country: "PT", postalCode: "4000-123" });
     expect("data" in pt && pt.data.postalCode).toBe("4000-123");
     const badPostal = validateCheckout({ ...carrier, country: "PT", postalCode: "10115" });

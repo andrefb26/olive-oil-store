@@ -54,7 +54,7 @@ export const config = {
       return env("RESEND_API_KEY");
     },
     get from() {
-      return env("EMAIL_FROM") ?? "Lagar do Vale Verde <nao-responder@localhost>";
+      return env("EMAIL_FROM") ?? "Lagar de Azeite de Cossourado <nao-responder@localhost>";
     },
   },
 

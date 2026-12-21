@@ -13,7 +13,7 @@ describe("phone", () => {
     expect(normalizePhone("912 345 678")).toBe("+351912345678");
     expect(normalizePhone("00351 912-345-678")).toBe("+351912345678");
     expect(normalizePhone("351912345678")).toBe("+351912345678");
-    expect(normalizePhone("253 123 456")).toBe("+351253123456");
+    expect(normalizePhone("253 123 456")).toBe("+351210000001");
   });
 
   it("keeps foreign numbers only with their country code", () => {
@@ -24,7 +24,7 @@ describe("phone", () => {
 
   it("recognises Portuguese mobiles for MB WAY", () => {
     expect(isPortugueseMobile("+351912345678")).toBe(true);
-    expect(isPortugueseMobile("+351253123456")).toBe(false);
+    expect(isPortugueseMobile("+351210000001")).toBe(false);
     expect(isPortugueseMobile("+447700900123")).toBe(false);
   });
 
@@ -52,7 +52,7 @@ describe("postal code and email", () => {
   it("normalises postal codes", () => {
     expect(normalizePostalCode("4000123")).toBe("4000-123");
     expect(normalizePostalCode("4000-123")).toBe("4000-123");
-    expect(normalizePostalCode("4000")).toBeNull();
+    expect(normalizePostalCode("4750")).toBeNull();
   });
 
   it("suggests a fix for common domain typos, never for correct ones", () => {

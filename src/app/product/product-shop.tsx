@@ -21,8 +21,8 @@ const products = [
     ],
     photo: "bottle-075l",
     alt: [
-      "Garrafa de 0,75 L de azeite virgem Lagar do Vale Verde",
-      "0.75 L bottle of Lagar do Vale Verde virgin olive oil",
+      "Garrafa de 0,75 L de azeite virgem Lagar de Azeite de Cossourado",
+      "0.75 L bottle of Lagar de Azeite de Cossourado virgin olive oil",
     ],
   },
   {
@@ -37,8 +37,8 @@ const products = [
     ],
     photo: "bottle-2l",
     alt: [
-      "Garrafa de 2 L de azeite virgem Lagar do Vale Verde",
-      "2 L bottle of Lagar do Vale Verde virgin olive oil",
+      "Garrafa de 2 L de azeite virgem Lagar de Azeite de Cossourado",
+      "2 L bottle of Lagar de Azeite de Cossourado virgin olive oil",
     ],
   },
   {
@@ -53,8 +53,8 @@ const products = [
     ],
     photo: "jug-5l",
     alt: [
-      "Garrafão de 5 L de azeite virgem Lagar do Vale Verde",
-      "5 L jug of Lagar do Vale Verde virgin olive oil",
+      "Garrafão de 5 L de azeite virgem Lagar de Azeite de Cossourado",
+      "5 L jug of Lagar de Azeite de Cossourado virgin olive oil",
     ],
   },
 ] as const;

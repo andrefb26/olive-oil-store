@@ -8,7 +8,7 @@ import { prisma } from "@/lib/server/prisma";
 import { ORDER_STATUS } from "@/lib/shop/labels";
 import { AccountNav } from "../account-nav";
 
-export const metadata: Metadata = { title: "As minhas encomendas · Lagar do Vale Verde", robots: { index: false } };
+export const metadata: Metadata = { title: "As minhas encomendas · Lagar de Azeite de Cossourado", robots: { index: false } };
 
 const date = { pt: new Intl.DateTimeFormat("pt-PT", { dateStyle: "medium" }), en: new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" }) };
 

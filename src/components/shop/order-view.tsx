@@ -140,6 +140,25 @@ export function OrderView(props: Props) {
             </section>
           )}
 
+          {pendingPayment && payment.externalRef?.startsWith("demo-") && (
+            <section className="shop-section">
+              <p className="shop-alert">
+                <T
+                  pt="Demonstração: este pagamento é simulado. Use o botão abaixo para o confirmar como se o tivesse feito no MB WAY, no homebanking ou com o cartão."
+                  en="Demo: this payment is simulated. Use the button below to confirm it as if you had paid in MB WAY, home banking or by card."
+                />
+              </p>
+              <p style={{ marginTop: "0.75rem" }}>
+                <Link
+                  className="shop-button"
+                  href={`/demo-pay/${payment.id}${props.linkToken ? `?t=${props.linkToken}` : ""}`}
+                >
+                  <T pt="Simular pagamento" en="Simulate payment" />
+                </Link>
+              </p>
+            </section>
+          )}
+
           {order.status === "PENDING" && !payment && !props.onlinePayments && (
             <p className="shop-alert" style={{ marginBottom: "1.5rem" }}>
               <T

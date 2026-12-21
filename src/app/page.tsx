@@ -18,19 +18,19 @@ import "./home.css";
 
 export const metadata: Metadata = toPageMetadata(pageMetadata.home);
 
-const FOUNDING_YEAR = 1985;
+const FOUNDING_YEAR = 1971;
 
 // Same photo stack as the history page.
 const MEMORIES: PileCardData[] = [
   {
     src: "/images/home/lagar-frente.jpeg",
     caption: {
-      pt: "O Lagar do Vale Verde",
-      en: "The Lagar do Vale Verde",
+      pt: "O Lagar de Azeite de Cossourado",
+      en: "The Lagar de Azeite de Cossourado",
     },
     label: {
-      pt: "O edifício do Lagar do Vale Verde",
-      en: "The Lagar do Vale Verde building",
+      pt: "O edifício do Lagar de Azeite de Cossourado",
+      en: "The Lagar de Azeite de Cossourado building",
     },
   },
   {
@@ -67,8 +67,8 @@ export default async function HomePage() {
           <div className="hero-left">
             <p className="hero-eyebrow">
               <T
-                pt="Norte de Portugal · Desde 1985"
-                en="North of Portugal · Since 1985"
+                pt="Norte de Portugal · Desde 1971"
+                en="North of Portugal · Since 1971"
               />
             </p>
             <h1 className="hero-title">
@@ -93,14 +93,14 @@ export default async function HomePage() {
               <T
                 pt={
                   <>
-                    Em Vale Verde, Vila Exemplo, fazemos azeite com azeitona colhida no Norte de Portugal.
+                    Em Cossourado, Barcelos, fazemos azeite com azeitona colhida no Norte de Portugal.
                     <br />
                     Um lagar de família, onde conhecemos cada cliente pelo nome.
                   </>
                 }
                 en={
                   <>
-                    In Vale Verde, Vila Exemplo, we make olive oil from olives harvested in the North of Portugal.
+                    In Cossourado, Barcelos, we make olive oil from olives harvested in the North of Portugal.
                     <br />
                     A family mill, where we know every customer by name.
                   </>
@@ -123,8 +123,8 @@ export default async function HomePage() {
               <LocalizedImage
                 src="/lagar_home_v3.png"
                 alt={{
-                  pt: "Aguarela do edifício do Lagar do Vale Verde, em Vila Exemplo, entre oliveiras",
-                  en: "Watercolour of the Lagar do Vale Verde building in Vila Exemplo, among olive trees",
+                  pt: "Aguarela do edifício do Lagar de Azeite de Cossourado, em Barcelos, entre oliveiras",
+                  en: "Watercolour of the Lagar de Azeite de Cossourado building in Barcelos, among olive trees",
                 }}
                 fill
                 loading="eager"
@@ -184,8 +184,8 @@ export default async function HomePage() {
                 <LocalizedImage
                   src="/images/products/bottle-075l.png"
                   alt={{
-                    pt: "Garrafa de 0,75 L de azeite virgem Lagar do Vale Verde",
-                    en: "0.75 L bottle of Lagar do Vale Verde virgin olive oil",
+                    pt: "Garrafa de 0,75 L de azeite virgem Lagar de Azeite de Cossourado",
+                    en: "0.75 L bottle of Lagar de Azeite de Cossourado virgin olive oil",
                   }}
                   width={245}
                   height={1176}
@@ -197,8 +197,8 @@ export default async function HomePage() {
                 <LocalizedImage
                   src="/images/products/bottle-2l.png"
                   alt={{
-                    pt: "Garrafa de 2 L de azeite virgem Lagar do Vale Verde",
-                    en: "2 L bottle of Lagar do Vale Verde virgin olive oil",
+                    pt: "Garrafa de 2 L de azeite virgem Lagar de Azeite de Cossourado",
+                    en: "2 L bottle of Lagar de Azeite de Cossourado virgin olive oil",
                   }}
                   width={374}
                   height={1175}
@@ -208,8 +208,8 @@ export default async function HomePage() {
                 <LocalizedImage
                   src="/images/products/jug-5l.png"
                   alt={{
-                    pt: "Garrafão de 5 L de azeite virgem Lagar do Vale Verde",
-                    en: "5 L jug of Lagar do Vale Verde virgin olive oil",
+                    pt: "Garrafão de 5 L de azeite virgem Lagar de Azeite de Cossourado",
+                    en: "5 L jug of Lagar de Azeite de Cossourado virgin olive oil",
                   }}
                   width={895}
                   height={1176}
@@ -224,8 +224,8 @@ export default async function HomePage() {
               </p>
               <h2 id="home-oil-title">
                 <T
-                  pt="De Vila Exemplo, para a sua mesa."
-                  en="From Vila Exemplo to your table."
+                  pt="De Barcelos, para a sua mesa."
+                  en="From Barcelos to your table."
                 />
               </h2>
               <p className="home-description">
@@ -293,8 +293,8 @@ export default async function HomePage() {
               </h2>
               <p className="home-description">
                 <T
-                  pt={`Em 1985, Manuel Silva fundou o lagar em Vale Verde para valorizar a azeitona da região e dar força à economia local. Ao fim de ${yearsOfTradition} anos ao lado da comunidade, é hoje a sua família que mantém vivo um dos poucos lagares da região. Modernizámos o equipamento, mas guardamos as mesmas tradições e a mesma proximidade com quem nos procura.`}
-                  en={`In 1985, Manuel Silva founded the mill in Vale Verde to make the most of the region's olives and help the local economy move forward. After ${yearsOfTradition} years alongside the community, his family now keeps alive one of the few mills left in the region. We have modernised the equipment, but we keep the same traditions and the same close contact with everyone who comes to us.`}
+                  pt={`Em 1971, Fernando Baptista fundou o lagar em Cossourado para valorizar a azeitona da região e dar força à economia local. Ao fim de ${yearsOfTradition} anos ao lado da comunidade, é hoje a sua família que mantém vivo um dos poucos lagares da região. Modernizámos o equipamento, mas guardamos as mesmas tradições e a mesma proximidade com quem nos procura.`}
+                  en={`In 1971, Fernando Baptista founded the mill in Cossourado to make the most of the region's olives and help the local economy move forward. After ${yearsOfTradition} years alongside the community, his family now keeps alive one of the few mills left in the region. We have modernised the equipment, but we keep the same traditions and the same close contact with everyone who comes to us.`}
                 />
               </p>
               <Link href="/history" className="home-text-link">

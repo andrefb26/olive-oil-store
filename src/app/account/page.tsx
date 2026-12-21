@@ -5,7 +5,7 @@ import { formatPhone } from "@/lib/shop/validation";
 import { AccountNav } from "./account-nav";
 import { PasswordForm, ProfileForm } from "./forms";
 
-export const metadata: Metadata = { title: "A minha conta · Lagar do Vale Verde", robots: { index: false } };
+export const metadata: Metadata = { title: "A minha conta · Lagar de Azeite de Cossourado", robots: { index: false } };
 
 export default async function AccountPage() {
   const user = await requireUser("/account");

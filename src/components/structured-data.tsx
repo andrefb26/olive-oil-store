@@ -17,7 +17,7 @@ const localBusiness = {
   description: pageMetadata.home.pt.description,
   "@id": `${SITE_URL}/#business`,
   url: SITE_URL,
-  logo: `${SITE_URL}/images/logo-demo.png`,
+  logo: `${SITE_URL}/images/logo-cossourado.png`,
   image: `${SITE_URL}/images/home/lagar-frente.jpeg`,
   foundingDate: String(BUSINESS.foundingYear),
   founder: { "@type": "Person", name: BUSINESS.founder },

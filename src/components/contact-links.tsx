@@ -26,7 +26,7 @@ function useIsDesktop() {
 }
 
 type PhoneLinkProps = {
-  /** Digits with the country code, for example "+351210000000". */
+  /** Digits with the country code, for example "+351910000000". */
   number: string;
   children: React.ReactNode;
   className?: string;

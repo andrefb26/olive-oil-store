@@ -40,9 +40,9 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...(DEMO_MODE ? { robots: { index: false, follow: false } } : {}),
-  title: "Lagar do Vale Verde",
+  title: "Lagar de Azeite de Cossourado",
   description:
-    "Azeite virgem produzido em Vale Verde, Vila Exemplo, no coração do Norte. Tradição familiar desde 1985.",
+    "Azeite virgem produzido em Cossourado, Barcelos, no coração do Minho. Tradição familiar desde 1971.",
   // The icons live in public/, so their addresses never change. Google
   // recommends a stable favicon address, and many crawlers ask for
   // /favicon.ico directly. favicon.ico holds 16, 32 and 48px versions of

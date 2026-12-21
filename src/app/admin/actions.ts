@@ -161,7 +161,7 @@ export async function refundOrder(form: FormData) {
 }
 
 /**
- * Invoices are issued by hand in the invoicing program and emailed to the customer. This
+ * Invoices are issued by hand in ATOMgest and emailed to the customer. This
  * only records that it was done, so the order list shows what is missing.
  */
 export async function markInvoiceSent(form: FormData) {

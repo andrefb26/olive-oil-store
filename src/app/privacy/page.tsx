@@ -34,18 +34,20 @@ const SECTIONS: LegalSection[] = [
     },
     pt: (
       <p>
-        MARIA EXEMPLO DA SILVA, empresária em nome individual, explora
-        o Lagar do Vale Verde e é responsável pelo tratamento dos
-        dados descritos nesta política. NIF 000000000. Morada: Rua do Exemplo, 1, 0000-000 Vale Verde, Vila Exemplo. Para questões sobre os
+        MARIA LUCILIA GONÇALVES VILA CHÃ, empresária em nome individual, explora
+        o Lagar de Azeite de Cossourado e é responsável pelo tratamento dos
+        dados descritos nesta política. NIF 000000000. Morada: Rua da
+        Exemplo, 263, 4750-000 Cossourado, Barcelos. Para questões sobre os
         seus dados ou para exercer os seus direitos, escreva para {email} ou
         para esta morada.
       </p>
     ),
     en: (
       <p>
-        MARIA EXEMPLO DA SILVA, sole trader, runs Lagar do Vale Verde and is the controller of the data described in this policy.
-        Tax number (NIF) 000000000. Address: Rua do Exemplo, 1, 0000-000
-        Vale Verde, Vila Exemplo. For questions about your data, or to exercise your
+        MARIA LUCILIA GONÇALVES VILA CHÃ, sole trader, runs Lagar de Azeite de
+        Cossourado and is the controller of the data described in this policy.
+        Tax number (NIF) 000000000. Address: Rua do Exemplo, 1, 4750-000
+        Cossourado, Barcelos. For questions about your data, or to exercise your
         rights, write to {email} or to this address.
       </p>
     ),
@@ -255,10 +257,10 @@ const SECTIONS: LegalSection[] = [
         <p>
           O site está alojado na Cloudflare. Os e-mails de encomendas e de conta
           (confirmações, recuperação de password) são enviados pela Resend. Recorremos à IfThenPay para processar
-          pagamentos e ao fornecedor de faturação para a faturação. Os CTT, que fazem
+          pagamentos e à Inforcávado para a faturação. Os CTT, que fazem
           a entrega, recebem o nome do destinatário,
           a morada e os contactos necessários à entrega. Utilizamos um serviço
-          de correio eletrónico com domínio próprio, alojado pelo registador de domínios,
+          de correio eletrónico com domínio próprio, alojado pela Dominios.pt,
           para receber e enviar mensagens. Cada prestador recebe apenas os dados
           necessários à sua função. Facultamos às autoridades os dados que a lei
           nos obrigue a transmitir.
@@ -284,8 +286,8 @@ const SECTIONS: LegalSection[] = [
           Europeia, e nas cláusulas contratuais-tipo do seu acordo de tratamento
           de dados; as transferências para a Resend, nas cláusulas contratuais-tipo
           do seu acordo de tratamento de dados. A Meta e a Google podem transferir dados para os Estados
-          Unidos ao abrigo do mesmo quadro. O registador de domínios, a IfThenPay, o
-          fornecedor de faturação, os CTT e a OpenFreeMap têm sede no Espaço Económico
+          Unidos ao abrigo do mesmo quadro. A Dominios.pt, a IfThenPay, a
+          Inforcávado, os CTT e a OpenFreeMap têm sede no Espaço Económico
           Europeu. Pode pedir
           uma cópia das garantias aplicáveis através do contacto indicado no
           início da política.
@@ -297,10 +299,10 @@ const SECTIONS: LegalSection[] = [
         <p>
           The website is hosted by Cloudflare. Order and account emails
           (confirmations, password recovery) are sent by Resend. We use IfThenPay to process payments
-          and the invoicing provider for invoicing. CTT, which delivers the order,
+          and Inforcávado for invoicing. CTT, which delivers the order,
           receives the recipient’s name, address and the contact details needed
           for delivery. We use an email service on our own domain, hosted by
-          the domain registrar, to receive and send messages. Each provider receives only
+          Dominios.pt, to receive and send messages. Each provider receives only
           the data it needs for its role. We give the authorities the data the
           law requires us to give.
         </p>
@@ -325,7 +327,7 @@ const SECTIONS: LegalSection[] = [
           on the standard contractual clauses in its data processing agreement;
           transfers to Resend rely on the standard contractual clauses in its
           data processing agreement. Meta and Google can transfer data to the United States under the same
-          framework. The domain registrar, IfThenPay, the invoicing provider, CTT and
+          framework. Dominios.pt, IfThenPay, Inforcávado, CTT and
           OpenFreeMap are based in the European Economic Area. You can ask for a copy of the applicable
           safeguards through the contact given at the start of this policy.
         </p>

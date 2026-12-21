@@ -3,7 +3,7 @@ import Link from "next/link";
 import { T } from "@/components/lang-provider";
 
 export const metadata: Metadata = {
-  title: "Pagamento cancelado · Lagar do Vale Verde",
+  title: "Pagamento cancelado · Lagar de Azeite de Cossourado",
   robots: { index: false, follow: false },
 };
 

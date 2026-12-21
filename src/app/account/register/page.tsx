@@ -5,7 +5,7 @@ import { T } from "@/components/lang-provider";
 import { getCurrentUser } from "@/lib/server/session";
 import { RegisterForm } from "../forms";
 
-export const metadata: Metadata = { title: "Criar conta · Lagar do Vale Verde", robots: { index: false } };
+export const metadata: Metadata = { title: "Criar conta · Lagar de Azeite de Cossourado", robots: { index: false } };
 
 export default async function RegisterPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const query = await searchParams;

@@ -55,8 +55,8 @@ const questions = [
       en: "Where do the olives for your oil come from?",
     },
     answer: {
-      pt: "A nossa azeitona vem de produtores locais de Vila Exemplo e da região Norte, mas também recolhemos azeitona de Trás-os-Montes, que complementa a azeitona desta região.",
-      en: "Our olives come from local producers in Vila Exemplo and the northern region, but we also collect olives from Trás-os-Montes to complement the olives from this region.",
+      pt: "A nossa azeitona vem de produtores locais de Barcelos e da região do Minho, mas também recolhemos azeitona de Trás-os-Montes, que complementa a azeitona desta região.",
+      en: "Our olives come from local producers in Barcelos and the Minho region, but we also collect olives from Trás-os-Montes to complement the olives from this region.",
     },
   },
   {

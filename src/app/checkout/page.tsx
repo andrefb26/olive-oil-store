@@ -9,7 +9,7 @@ import { formatPhone } from "@/lib/shop/validation";
 import { CheckoutForm } from "./checkout-form";
 
 export const metadata: Metadata = {
-  title: "Finalizar compra · Lagar do Vale Verde",
+  title: "Finalizar compra · Lagar de Azeite de Cossourado",
   robots: { index: false, follow: false },
 };
 

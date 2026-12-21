@@ -6,7 +6,7 @@ import { onlinePaymentsEnabled } from "@/lib/server/payments";
 import { getCurrentUser } from "@/lib/server/session";
 
 export const metadata: Metadata = {
-  title: "Encomenda · Lagar do Vale Verde",
+  title: "Encomenda · Lagar de Azeite de Cossourado",
   robots: { index: false, follow: false },
   // The URL carries an access token; never send it to another site.
   referrer: "no-referrer",

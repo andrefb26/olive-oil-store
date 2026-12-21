@@ -1,13 +1,13 @@
-# Olive oil shop (sanitized demo)
+# Lagar de Azeite de Cossourado: online shop (public demo)
 
 A bilingual (Portuguese / English) online shop for a small olive-oil mill, built with **Next.js 16**, **Prisma** and **PostgreSQL**, and deployed on **Cloudflare Workers** through OpenNext.
 
-> **This is a sanitized public copy of a real project.** The brand ("Lagar do Vale Verde"), people, address, tax number, phone, e-mail, domain, photos, press mentions and testimonials are fictional placeholders. No secrets, customer data or production resource ids are included. Pages marked "demo" contain stand-in content.
+> **This is a public demo of a real project**: the family olive-oil mill shop, same design, photos and content as the live site. Personal and business identifiers (tax number, legal name, street address, phone numbers, e-mail addresses, domain and every key or resource id) are replaced with placeholders. No secrets or customer data are included. Payments run through a **simulated provider**, so no money moves.
 
 ## What it does
 
 - Catalogue, cart and checkout with server-side pricing (money in cents, VAT, shipping by weight bracket and zone)
-- Payments through Ifthenpay: MB WAY, Multibanco and card (hosted page, so card data never touches the app)
+- Payments through Ifthenpay: MB WAY, Multibanco and card (hosted page, so card data never touches the app). In demo mode a simulated provider takes their place (see below)
 - Orders become **PAID** only through a verified webhook whose amount matches the order total
 - Stock is reserved in the same transaction as the order, with a conditional update so two buyers cannot take the last bottle
 - Accounts with e-mail verification, password reset, login lockout and signed sessions; roles `ADMIN`, `STAFF`, `CUSTOMER`
@@ -37,11 +37,11 @@ npm run dev                   # http://localhost:3100
 npm test                      # uses TEST_DATABASE_URL, which it wipes
 ```
 
-Set NEXT_PUBLIC_DEMO_MODE="true" to show a demo badge and block search engines. Payment providers, e-mail and SMS switch on only when their keys are set; with none, orders are recorded and payment is arranged by hand. Use npm, not Bun (OpenNext switches to Bun when it finds `bun.lock`).
+Set NEXT_PUBLIC_DEMO_MODE="true" to show a demo badge, block search engines and enable the simulated payment provider. Real payment providers, e-mail and SMS switch on only when their keys are set; with none (and no demo mode), orders are recorded and payment is arranged by hand. Use npm, not Bun (OpenNext switches to Bun when it finds `bun.lock`).
 
 ## Deploy a public demo (Cloudflare Workers + Neon)
 
-All free tiers. Use test data only: leave every payment key empty, so orders are recorded but nobody is charged.
+All free tiers. Use test data only: leave every payment key empty. With demo mode on, checkout offers MB WAY, Multibanco and card, and a "Simulate payment" page confirms them through the same `markPaid` path the real webhook uses (amount checked), so nobody is charged.
 
 1. **Database.** Create a free project at [neon.com](https://neon.com). Copy the connection string (and a second one without `-pooler` in the host, for backups if you want them).
 2. **Cloudflare.** Create a free account, then `npx wrangler login`.
@@ -49,11 +49,11 @@ All free tiers. Use test data only: leave every payment key empty, so orders are
 4. **KV (page cache).** `npx wrangler kv namespace create NEXT_INC_CACHE_KV`, then paste the id over `<KV_NAMESPACE_ID>`.
 5. **Schema and seed.** From your machine: `DATABASE_URL="postgresql://…?sslmode=require" npm run db:setup` (asks for a demo admin email and password).
 6. **Secrets.** `npx wrangler secret put COOKIE_SECRET` (use `openssl rand -base64 48`), `CRON_SECRET` (any long random string) and `APP_URL` (the demo address, `https://…`). Leave `RESEND_API_KEY`, `IFTHENPAY_*` and `TWILIO_*` unset. Set `TURNSTILE_SECRET` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` only if you create a Turnstile widget, and `TURNSTILE_HOSTNAMES` to the demo hostname.
-7. **Demo mode.** Put `NEXT_PUBLIC_DEMO_MODE="true"` in `.env` (read at build time). It shows a "Demo" badge on every page, adds `noindex`, and makes `robots.txt` disallow everything.
+7. **Demo mode.** Put `NEXT_PUBLIC_DEMO_MODE="true"` in `.env` (read at build time). It shows a "Demo" badge on every page, adds `noindex`, makes `robots.txt` disallow everything and turns on the simulated payments.
 8. **Deploy.** `npm run deploy`. Wrangler prints a `*.workers.dev` address; open it and sign in at `/account/login` with the admin account.
 9. **Optional: restrict access.** Put the demo behind [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/policies/access/) (free for a few users) and allow recruiters' emails, or share the address only on request.
 
-Checks before sharing the link: the badge is visible, `/robots.txt` says `Disallow: /`, an order can be placed without any payment method, and `/admin` needs a sign-in. Use a throwaway admin password.
+Checks before sharing the link: the badge is visible, `/robots.txt` says `Disallow: /`, an order can be placed and "paid" with the simulated MB WAY, Multibanco and card, and `/admin` needs a sign-in. Use a throwaway admin password.
 
 ## Credits
 

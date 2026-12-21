@@ -34,10 +34,10 @@ export function SiteFooter() {
       <div className="footer-inner">
         <div className="footer-grid">
           <div className="footer-brand-col">
-            <Link href="/" className="footer-logo" aria-label="Lagar do Vale Verde">
+            <Link href="/" className="footer-logo" aria-label="Lagar de Azeite de Cossourado">
               <Image
                 className="footer-logo-image"
-                src="/images/logo-demo.png"
+                src="/images/logo-cossourado.png"
                 alt=""
                 width={453}
                 height={220}
@@ -131,7 +131,7 @@ export function SiteFooter() {
             </div>
           </div>
           <p className="footer-copy">
-            <span>© Lagar do Vale Verde · {currentYear}</span>
+            <span>© Lagar de Azeite de Cossourado · {currentYear}</span>
             <span className="footer-legal">
               <Link href="/terms">
                 <T pt="Termos e condições" en="Terms and conditions" />

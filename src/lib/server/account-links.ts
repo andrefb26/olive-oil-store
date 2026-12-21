@@ -72,7 +72,7 @@ export async function sendAccountLink(user: Pick<User, "id" | "name" | "email">,
   });
 
   try {
-    await sendEmail({ to: user.email, subject: `${subject} · Lagar do Vale Verde`, text, ...email });
+    await sendEmail({ to: user.email, subject: `${subject} · Lagar de Azeite de Cossourado`, text, ...email });
   } catch (error) {
     console.error(`[account] ${kind} email failed:`, (error as Error).message);
   }

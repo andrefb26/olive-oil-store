@@ -5,7 +5,7 @@ import { requireUser } from "@/lib/server/auth";
 import { loadOrderForViewer } from "@/lib/server/orders";
 import { onlinePaymentsEnabled } from "@/lib/server/payments";
 
-export const metadata: Metadata = { title: "Encomenda · Lagar do Vale Verde", robots: { index: false } };
+export const metadata: Metadata = { title: "Encomenda · Lagar de Azeite de Cossourado", robots: { index: false } };
 
 export default async function AccountOrderPage({
   params,

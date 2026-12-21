@@ -6,23 +6,23 @@ import type { Lang } from "@/components/lang-provider";
 type Localized = Record<Lang, string>;
 
 export const BUSINESS = {
-  name: "Lagar do Vale Verde",
-  foundingYear: 1985,
-  founder: "Manuel Silva",
+  name: "Lagar de Azeite de Cossourado",
+  foundingYear: 1971,
+  founder: "Fernando Baptista",
   /** The official address. The contact form also sends its messages here. */
   email: "geral@lagar-demo.example",
   phones: {
-    mobile: { e164: "+351210000000", display: "+351 210 000 000" },
+    mobile: { e164: "+351910000000", display: "+351 910 000 000" },
     landline: { e164: "+351210000001", display: "+351 210 000 001" },
   },
   address: {
     street: "Rua do Exemplo 1",
-    postalCode: "0000-000",
-    parish: "Vale Verde",
-    town: "Vila Exemplo",
+    postalCode: "4750-000",
+    parish: "Cossourado",
+    town: "Barcelos",
     country: "PT",
   },
-  geo: { lat: 39.5, lng: -8.0 },
+  geo: { lat: 41.5, lng: -8.6 },
   googlePlaceId: "PLACE_ID_PLACEHOLDER",
   social: {
     facebook: "https://www.facebook.com/",
@@ -32,12 +32,12 @@ export const BUSINESS = {
 
 const { geo } = BUSINESS;
 
-/** Locality line as the site writes it: "Vale Verde-Vila Exemplo". */
+/** Locality line as the site writes it: "Cossourado-Barcelos". */
 export const LOCALITY = `${BUSINESS.address.parish}-${BUSINESS.address.town}`;
 
 export const MAP_LINKS = {
   google: `https://www.google.com/maps/search/?api=1&query=${geo.lat},${geo.lng}&query_place_id=${BUSINESS.googlePlaceId}`,
-  apple: `https://maps.apple.com/?ll=${geo.lat},${geo.lng}&q=Lagar+do+Vale+Verde`,
+  apple: `https://maps.apple.com/?ll=${geo.lat},${geo.lng}&q=Lagar+de+Azeite+Cossourado`,
   waze: `https://waze.com/ul?ll=${geo.lat},${geo.lng}&navigate=yes`,
 };
 

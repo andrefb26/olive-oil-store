@@ -68,7 +68,7 @@ export async function markPaid({
   }
 
   // Never throws: a failed email must not undo the payment. Invoices are
-  // issued by hand in the invoicing program (see the "Fatura" box on the admin order page).
+  // issued by hand in ATOMgest (see the "Fatura" box on the admin order page).
   await notify("PAYMENT_CONFIRMED", { order: updated });
 
   return { ok: true };
