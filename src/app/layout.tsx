@@ -10,6 +10,8 @@ import { SkipLink } from "@/components/skip-link";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { CookieBanner } from "@/components/cookie-consent";
+import { DemoBanner } from "@/components/demo-banner";
+import { DEMO_MODE } from "@/lib/demo";
 import { SITE_URL } from "@/lib/site-url";
 import { homeFontVariables } from "./home-fonts";
 
@@ -37,6 +39,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  ...(DEMO_MODE ? { robots: { index: false, follow: false } } : {}),
   title: "Lagar do Vale Verde",
   description:
     "Azeite virgem produzido em Vale Verde, Vila Exemplo, no coração do Norte. Tradição familiar desde 1985.",
@@ -73,6 +76,7 @@ export default function RootLayout({
           <main id="main-content">{children}</main>
           <SiteFooter />
           <CookieBanner />
+          <DemoBanner />
         </LanguageProvider>
       </body>
     </html>
