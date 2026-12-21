@@ -1,3 +1,4 @@
+import { T } from "@/components/lang-provider";
 import { requireAdmin } from "@/lib/server/auth";
 import { createProduct } from "../../actions";
 import { AdminHeader, Flash, type SearchParams } from "../../admin-ui";
@@ -7,7 +8,7 @@ export default async function NewProduct({ searchParams }: { searchParams: Searc
   await requireAdmin("/admin/products/new");
   return (
     <>
-      <AdminHeader title="Novo produto" current="/admin/products" isAdmin />
+      <AdminHeader title={<T pt="Novo produto" en="New product" />} current="/admin/products" isAdmin />
       <Flash query={await searchParams} />
       <ProductForm action={createProduct} />
     </>

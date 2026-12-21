@@ -14,7 +14,7 @@ export async function countActiveAdmins(excludeId?: string): Promise<number> {
   });
 }
 
-/** An error message, or null when the change may go ahead. */
+/** An error message ("português | English"), or null when the change may go ahead. */
 export async function checkRoleChange({
   target,
   newRole,
@@ -28,18 +28,18 @@ export async function checkRoleChange({
 }): Promise<string | null> {
   // Admins are created outside the panel (seed / database), never promoted from it.
   if (newRole === "ADMIN" && target.role !== "ADMIN") {
-    return "Não é possível promover contas a administrador.";
+    return "Não é possível promover contas a administrador. | Accounts cannot be promoted to administrator.";
   }
 
   const staysAdmin = newRole === "ADMIN" && newActive;
 
   if (target.id === actorId && !staysAdmin) {
-    return "Não pode alterar o seu próprio papel nem desativar a sua conta.";
+    return "Não pode alterar o seu próprio papel nem desativar a sua conta. | You cannot change your own role or deactivate your own account.";
   }
 
   const wasActiveAdmin = target.role === "ADMIN" && target.active;
   if (wasActiveAdmin && !staysAdmin && (await countActiveAdmins(target.id)) === 0) {
-    return "Esta é a última conta de administrador ativa: não pode ser alterada.";
+    return "Esta é a última conta de administrador ativa: não pode ser alterada. | This is the last active administrator account: it cannot be changed.";
   }
 
   return null;

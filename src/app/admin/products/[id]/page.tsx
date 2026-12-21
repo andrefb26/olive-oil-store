@@ -1,3 +1,4 @@
+import { T } from "@/components/lang-provider";
 import { ConfirmButton } from "@/app/admin/confirm-button";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/server/auth";
@@ -14,13 +15,13 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
 
   return (
     <>
-      <AdminHeader title={`${product.name} · ${product.volume}`} current="/admin/products" isAdmin />
+      <AdminHeader title={<><T pt={product.name} en={product.nameEn} /> · {product.volume}</>} current="/admin/products" isAdmin />
       <Flash query={await searchParams} />
       <ProductForm product={product} action={updateProduct} />
       <form action={deleteProduct} style={{ marginTop: "2.5rem" }}>
         <input type="hidden" name="id" value={product.id} />
-        <ConfirmButton className="shop-link-button" message="Apagar este produto? Se já foi vendido, é só retirado da loja." confirmLabel="Apagar">
-          Apagar produto (se já foi vendido, é só retirado da loja)
+        <ConfirmButton className="shop-link-button" message={<T pt="Apagar este produto? Se já foi vendido, é só retirado da loja." en="Delete this product? If it has already been sold, it is only removed from the shop." />} confirmLabel={<T pt="Apagar" en="Delete" />}>
+          <T pt="Apagar produto (se já foi vendido, é só retirado da loja)" en="Delete product (if already sold, it is only removed from the shop)" />
         </ConfirmButton>
       </form>
     </>

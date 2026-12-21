@@ -86,8 +86,8 @@ export const DELIVERY_TIME: Record<string, Bilingual> = {
   MAINLAND: { pt: "2 a 3 dias úteis", en: "2 to 3 business days" },
 };
 
-export const ROLE: Record<string, string> = {
-  ADMIN: "Administrador",
-  STAFF: "Trabalhador",
-  CUSTOMER: "Cliente",
+export const ROLE: Record<string, Bilingual> = {
+  ADMIN: { pt: "Administrador", en: "Administrator" },
+  STAFF: { pt: "Trabalhador", en: "Staff" },
+  CUSTOMER: { pt: "Cliente", en: "Customer" },
 };

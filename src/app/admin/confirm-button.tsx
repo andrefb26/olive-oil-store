@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/lang-provider";
 import { useRef, type ReactNode } from "react";
 
 /**
@@ -10,12 +11,12 @@ import { useRef, type ReactNode } from "react";
 export function ConfirmButton({
   children,
   message,
-  confirmLabel = "Confirmar",
+  confirmLabel = <T pt="Confirmar" en="Confirm" />,
   className = "shop-button",
 }: {
   children: ReactNode;
-  message: string;
-  confirmLabel?: string;
+  message: ReactNode;
+  confirmLabel?: ReactNode;
   className?: string;
 }) {
   const button = useRef<HTMLButtonElement>(null);
@@ -37,7 +38,7 @@ export function ConfirmButton({
         <p>{message}</p>
         <div className="admin-confirm-actions">
           <button type="button" className="shop-button is-outline" onClick={() => dialog.current?.close()}>
-            Cancelar
+            <T pt="Cancelar" en="Cancel" />
           </button>
           <button
             type="button"

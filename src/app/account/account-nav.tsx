@@ -11,7 +11,7 @@ export function AccountNav({ current, isStaff }: { current: "profile" | "orders"
       <Link href="/account/orders" aria-current={current === "orders" ? "page" : undefined}>
         <T pt="Encomendas" en="Orders" />
       </Link>
-      {isStaff && <Link href="/admin">Painel de gestão</Link>}
+      {isStaff && <Link href="/admin"><T pt="Painel de gestão" en="Management panel" /></Link>}
       <form action={logoutAction}>
         <button type="submit" className="shop-link-button">
           <T pt="Sair" en="Sign out" />

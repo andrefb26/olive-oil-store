@@ -1,3 +1,5 @@
+import { T } from "@/components/lang-provider";
+import { Msg } from "@/components/shop/money";
 import { requireAdmin } from "@/lib/server/auth";
 import { prisma } from "@/lib/server/prisma";
 import { DELIVERY_METHOD, ORDER_STATUS } from "@/lib/shop/labels";
@@ -39,16 +41,16 @@ export default async function AdminReports() {
 
   return (
     <>
-      <AdminHeader title="Relatórios" current="/admin/reports" isAdmin />
+      <AdminHeader title={<T pt="Relatórios" en="Reports" />} current="/admin/reports" isAdmin />
       <div className="shop-grid">
         <div>
           <section className="shop-section">
-            <h2>Vendas pagas por mês</h2>
+            <h2><T pt="Vendas pagas por mês" en="Paid sales by month" /></h2>
             <table className="shop-table">
               <thead>
                 <tr>
-                  <th>Mês</th>
-                  <th className="is-num">Encomendas</th>
+                  <th><T pt="Mês" en="Month" /></th>
+                  <th className="is-num"><T pt="Encomendas" en="Orders" /></th>
                   <th className="is-num">Total</th>
                 </tr>
               </thead>
@@ -66,7 +68,7 @@ export default async function AdminReports() {
             </table>
           </section>
           <section className="shop-section">
-            <h2>Unidades vendidas</h2>
+            <h2><T pt="Unidades vendidas" en="Units sold" /></h2>
             <table className="shop-table">
               <tbody>
                 {products.map((p) => (
@@ -83,12 +85,12 @@ export default async function AdminReports() {
         </div>
         <div>
           <section className="shop-section">
-            <h2>Por estado</h2>
+            <h2><T pt="Por estado" en="By status" /></h2>
             <table className="shop-table">
               <tbody>
                 {byStatus.map((row) => (
                   <tr key={row.status}>
-                    <td>{ORDER_STATUS[row.status].pt}</td>
+                    <td><Msg text={ORDER_STATUS[row.status]} /></td>
                     <td className="is-num">{row._count._all}</td>
                     <td className="is-num">{euros(row._sum.totalCents ?? 0)}</td>
                   </tr>
@@ -97,17 +99,17 @@ export default async function AdminReports() {
             </table>
           </section>
           <section className="shop-section">
-            <h2>Por entrega (pagas)</h2>
+            <h2><T pt="Por entrega (pagas)" en="By delivery (paid)" /></h2>
             <table className="shop-table">
               <tbody>
                 {byDelivery.map((row) => (
                   <tr key={row.deliveryMethod}>
-                    <td>{DELIVERY_METHOD[row.deliveryMethod].pt}</td>
+                    <td><Msg text={DELIVERY_METHOD[row.deliveryMethod]} /></td>
                     <td className="is-num">{row._count._all}</td>
                     <td className="is-num">
                       {euros(row._sum.totalCents ?? 0)}
                       <br />
-                      <span className="shop-muted">portes {euros(row._sum.shippingCents ?? 0)}</span>
+                      <span className="shop-muted"><T pt="portes" en="shipping" /> {euros(row._sum.shippingCents ?? 0)}</span>
                     </td>
                   </tr>
                 ))}

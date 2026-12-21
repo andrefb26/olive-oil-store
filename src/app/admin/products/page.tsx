@@ -1,3 +1,4 @@
+import { T } from "@/components/lang-provider";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/server/auth";
 import { prisma } from "@/lib/server/prisma";
@@ -10,22 +11,22 @@ export default async function AdminProducts({ searchParams }: { searchParams: Se
 
   return (
     <>
-      <AdminHeader title="Produtos" current="/admin/products" isAdmin />
+      <AdminHeader title={<T pt="Produtos" en="Products" />} current="/admin/products" isAdmin />
       <Flash query={query} />
       <p style={{ marginBottom: "1.5rem" }}>
         <Link className="shop-button is-outline" href="/admin/products/new">
-          Novo produto
+          <T pt="Novo produto" en="New product" />
         </Link>
       </p>
       <table className="shop-table">
         <thead>
           <tr>
-            <th>Produto</th>
-            <th>Identificador</th>
-            <th className="is-num">Preço</th>
-            <th className="is-num">Peso</th>
+            <th><T pt="Produto" en="Product" /></th>
+            <th><T pt="Identificador" en="Identifier" /></th>
+            <th className="is-num"><T pt="Preço" en="Price" /></th>
+            <th className="is-num"><T pt="Peso" en="Weight" /></th>
             <th>Stock</th>
-            <th>Venda</th>
+            <th><T pt="Venda" en="On sale" /></th>
           </tr>
         </thead>
         <tbody>
@@ -33,21 +34,23 @@ export default async function AdminProducts({ searchParams }: { searchParams: Se
             <tr key={p.id}>
               <td>
                 <Link href={`/admin/products/${p.id}`}>
-                  {p.name} · {p.volume}
+                  <T pt={p.name} en={p.nameEn} /> · {p.volume}
                 </Link>
               </td>
               <td className="shop-muted">{p.slug}</td>
               <td className="is-num">{euros(p.priceCents)}</td>
               <td className="is-num">{p.weightGrams} g</td>
-              <td>{p.manageStock ? `${p.stock} un.` : "Não gerido"}</td>
-              <td>{p.available ? "Sim" : "Não"}</td>
+              <td>{p.manageStock ? <T pt={`${p.stock} un.`} en={`${p.stock} units`} /> : <T pt="Não gerido" en="Not tracked" />}</td>
+              <td>{p.available ? <T pt="Sim" en="Yes" /> : <T pt="Não" en="No" />}</td>
             </tr>
           ))}
         </tbody>
       </table>
       <p className="shop-hint" style={{ marginTop: "1rem" }}>
-        A página Produto mostra os cartões cujo identificador corresponde a um destes produtos. Um produto novo precisa de
-        um cartão nessa página para aparecer no site.
+        <T
+          pt="A página Produto mostra os cartões cujo identificador corresponde a um destes produtos. Um produto novo precisa de um cartão nessa página para aparecer no site."
+          en="The Product page shows the cards whose identifier matches one of these products. A new product needs a card on that page to appear on the site."
+        />
       </p>
     </>
   );

@@ -16,6 +16,7 @@
     "db:setup": "bash scripts/setup-database.sh",
     "db:studio": "prisma studio",
     "db:admin-password": "tsx --env-file=.env prisma/reset-admin-password.ts",
+    "db:demo-orders": "tsx --env-file=.env prisma/demo-orders.ts",
     "test": "vitest run",
     "check:images": "node scripts/check-image-sizes.mjs",
     "preview": "opennextjs-cloudflare build && CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=\"$(grep '^DATABASE_URL=' .env | cut -d'\"' -f2)\" opennextjs-cloudflare preview",

@@ -1,3 +1,5 @@
+import { T } from "@/components/lang-provider";
+import { Msg } from "@/components/shop/money";
 import { ConfirmButton } from "@/app/admin/confirm-button";
 import Link from "next/link";
 import { countryByCode } from "@/lib/shop/countries";
@@ -53,54 +55,56 @@ export default async function AdminOrder({ params, searchParams }: { params: Pro
   return (
     <>
       <p style={{ marginBottom: "1rem" }}>
-        <Link href="/admin/orders">← Todas as encomendas</Link>
+        <Link href="/admin/orders"><T pt="← Todas as encomendas" en="← All orders" /></Link>
       </p>
-      <p className="shop-kicker">Painel de gestão</p>
+      <p className="shop-kicker"><T pt="Painel de gestão" en="Management panel" /></p>
       <h1>Encomenda {order.number}</h1>
       <AdminNav current="/admin/orders" isAdmin={isAdmin} />
       <Flash query={query} />
       {withdrawals.map((w) => (
         <p key={w.id} className="shop-alert is-error" role="alert">
-          Livre resolução pedida em {when(w.createdAt)} por {w.name} ({w.email}). Produtos: {w.details || "toda a encomenda"}. Reembolsar
-          até 14 dias após esta data (pode aguardar pela devolução ou pela prova de envio).
+          <T
+            pt={<>Livre resolução pedida em {when(w.createdAt)} por {w.name} ({w.email}). Produtos: {w.details || "toda a encomenda"}. Reembolsar até 14 dias após esta data (pode aguardar pela devolução ou pela prova de envio).</>}
+            en={<>Withdrawal requested on {when(w.createdAt)} by {w.name} ({w.email}). Products: {w.details || "the whole order"}. Refund within 14 days of this date (you may wait for the return or proof of shipment).</>}
+          />
         </p>
       ))}
 
       <div className="shop-grid">
         <div>
           <section className="shop-section">
-            <h2>Estado</h2>
+            <h2><T pt="Estado" en="Status" /></h2>
             <p style={{ marginBottom: "1rem" }}>
-              <span className={`shop-status is-${order.status}`}>{ORDER_STATUS[order.status].pt}</span>{" "}
-              <span className="shop-muted">· criada {when(order.createdAt)}</span>
+              <span className={`shop-status is-${order.status}`}><Msg text={ORDER_STATUS[order.status]} /></span>{" "}
+              <span className="shop-muted">· <T pt="criada" en="created" /> {when(order.createdAt)}</span>
             </p>
             <form action={setOrderStatus} className="admin-inline">
               <input type="hidden" name="id" value={order.id} />
               <div className="shop-field">
-                <label htmlFor="status">Mudar estado</label>
+                <label htmlFor="status"><T pt="Mudar estado" en="Change status" /></label>
                 <select id="status" name="status" defaultValue={order.status}>
                   {Object.entries(ORDER_STATUS)
                     // FAILED is set only by the payment flow; listed only to show an order already in it.
                     .filter(([value]) => value !== "FAILED" || order.status === "FAILED")
                     .map(([value, label]) => (
                       <option key={value} value={value}>
-                        {label.pt}
+                        <Msg text={label} />
                       </option>
                     ))}
                 </select>
               </div>
-              <ConfirmButton className="shop-button is-outline" message="Mudar o estado desta encomenda? “Pronta para levantar” envia um email ao cliente e “Cancelada” devolve o stock.">
-                Guardar
+              <ConfirmButton className="shop-button is-outline" message={<T pt="Mudar o estado desta encomenda? “Pronta para levantar” envia um email ao cliente e “Cancelada” devolve o stock." en="Change the status of this order? “Ready for pickup” emails the customer and “Cancelled” returns the stock." />}>
+                <T pt="Guardar" en="Save" />
               </ConfirmButton>
             </form>
             <p className="shop-hint" style={{ marginTop: "0.5rem" }}>
-              “Pronta para levantar” avisa o cliente. Cancelar devolve o stock. Para “Enviada” use a expedição.
+              <T pt="“Pronta para levantar” avisa o cliente. Cancelar devolve o stock. Para “Enviada” use a expedição." en="“Ready for pickup” notifies the customer. Cancelling returns the stock. For “Shipped”, use the shipment form." />
             </p>
           </section>
 
           {order.deliveryMethod === "CARRIER" && (
             <section className="shop-section">
-              <h2>Expedição</h2>
+              <h2><T pt="Expedição" en="Shipment" /></h2>
               {order.trackingCode && (
                 <p style={{ marginBottom: "1rem" }}>
                   {carrierLabel(order.carrier)} ·{" "}
@@ -117,7 +121,7 @@ export default async function AdminOrder({ params, searchParams }: { params: Pro
               <form action={shipOrder} className="admin-inline">
                 <input type="hidden" name="id" value={order.id} />
                 <div className="shop-field">
-                  <label htmlFor="carrier">Transportadora</label>
+                  <label htmlFor="carrier"><T pt="Transportadora" en="Carrier" /></label>
                   <select id="carrier" name="carrier" defaultValue={order.carrier ?? "CTT_EXPRESSO"}>
                     {CARRIER_IDS.map((carrierId) => (
                       <option key={carrierId} value={carrierId}>
@@ -127,18 +131,18 @@ export default async function AdminOrder({ params, searchParams }: { params: Pro
                   </select>
                 </div>
                 <div className="shop-field">
-                  <label htmlFor="trackingCode">Código de rastreio</label>
+                  <label htmlFor="trackingCode"><T pt="Código de rastreio" en="Tracking code" /></label>
                   <input id="trackingCode" name="trackingCode" defaultValue={order.trackingCode ?? ""} required />
                 </div>
-                <ConfirmButton message="Marcar como enviada e enviar ao cliente um email com o código de rastreio?">
-                  {order.trackingCode ? "Atualizar e avisar" : "Marcar como enviada e avisar"}
+                <ConfirmButton message={<T pt="Marcar como enviada e enviar ao cliente um email com o código de rastreio?" en="Mark as shipped and email the customer the tracking code?" />}>
+                  {order.trackingCode ? <T pt="Atualizar e avisar" en="Update and notify" /> : <T pt="Marcar como enviada e avisar" en="Mark as shipped and notify" />}
                 </ConfirmButton>
               </form>
             </section>
           )}
 
           <section className="shop-section">
-            <h2>Artigos</h2>
+            <h2><T pt="Artigos" en="Items" /></h2>
             <table className="shop-table">
               <tbody>
                 {order.lines.map((line) => (
@@ -152,7 +156,7 @@ export default async function AdminOrder({ params, searchParams }: { params: Pro
                   </tr>
                 ))}
                 <tr>
-                  <td colSpan={3}>Envio ({DELIVERY_METHOD[order.deliveryMethod].pt})</td>
+                  <td colSpan={3}><T pt="Envio" en="Shipping" /> (<Msg text={DELIVERY_METHOD[order.deliveryMethod]} />)</td>
                   <td className="is-num">{euros(order.shippingCents)}</td>
                 </tr>
                 <tr>
@@ -164,17 +168,17 @@ export default async function AdminOrder({ params, searchParams }: { params: Pro
           </section>
 
           <section className="shop-section">
-            <h2>Pagamentos</h2>
+            <h2><T pt="Pagamentos" en="Payments" /></h2>
             {order.payments.length === 0 ? (
-              <p className="shop-muted">Sem pagamento em linha (combinar com o cliente).</p>
+              <p className="shop-muted"><T pt="Sem pagamento em linha (combinar com o cliente)." en="No online payment (arrange with the customer)." /></p>
             ) : (
               <table className="shop-table">
                 <thead>
                   <tr>
-                    <th>Data</th>
-                    <th>Meio</th>
-                    <th>Estado</th>
-                    <th className="is-num">Montante</th>
+                    <th><T pt="Data" en="Date" /></th>
+                    <th><T pt="Meio" en="Method" /></th>
+                    <th><T pt="Estado" en="Status" /></th>
+                    <th className="is-num"><T pt="Montante" en="Amount" /></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -182,7 +186,7 @@ export default async function AdminOrder({ params, searchParams }: { params: Pro
                     <tr key={p.id}>
                       <td>{when(p.createdAt)}</td>
                       <td>
-                        {PAYMENT_METHOD[p.method].pt}
+                        <Msg text={PAYMENT_METHOD[p.method]} />
                         {p.methodSummary && <span className="shop-muted"> · {p.methodSummary}</span>}
                         {p.mbReference && (
                           <span className="shop-muted">
@@ -197,7 +201,7 @@ export default async function AdminOrder({ params, searchParams }: { params: Pro
                           </span>
                         )}
                       </td>
-                      <td>{PAYMENT_STATUS[p.status].pt}</td>
+                      <td><Msg text={PAYMENT_STATUS[p.status]} /></td>
                       <td className="is-num">
                         {euros(p.amountCents)}
                         {p.refundedCents > 0 && <span className="shop-muted"> (−{euros(p.refundedCents)})</span>}
@@ -211,53 +215,55 @@ export default async function AdminOrder({ params, searchParams }: { params: Pro
               <form action={refundOrder} className="admin-inline" style={{ marginTop: "1rem" }}>
                 <input type="hidden" name="id" value={order.id} />
                 <div className="shop-field">
-                  <label htmlFor="amount">Reembolso já feito na ifthenpay ou por transferência (vazio = tudo)</label>
+                  <label htmlFor="amount"><T pt="Reembolso já feito na ifthenpay ou por transferência (vazio = tudo)" en="Refund already made in ifthenpay or by bank transfer (empty = all)" /></label>
                   <input id="amount" name="amount" inputMode="decimal" placeholder={centsToInput(paid.amountCents - paid.refundedCents)} />
                 </div>
-                <ConfirmButton className="shop-button is-outline" message="Registar o reembolso? Faça-o só depois de o dinheiro já ter sido devolvido na ifthenpay ou por transferência.">
-                  Registar reembolso
+                <ConfirmButton className="shop-button is-outline" message={<T pt="Registar o reembolso? Faça-o só depois de o dinheiro já ter sido devolvido na ifthenpay ou por transferência." en="Record the refund? Only do this once the money has been returned in ifthenpay or by bank transfer." />}>
+                  <T pt="Registar reembolso" en="Record refund" />
                 </ConfirmButton>
               </form>
             )}
           </section>
 
           <section className="shop-section">
-            <h2>Fatura</h2>
+            <h2><T pt="Fatura" en="Invoice" /></h2>
             {invoicesSent.length > 0 ? (
               <ul className="shop-muted">
                 {invoicesSent.map((entry) => (
                   <li key={entry.id}>
-                    Fatura {entry.invoiceNumber} enviada em {when(entry.createdAt)}
-                    {entry.actorName ? ` por ${entry.actorName}` : ""}
+                    <T pt="Fatura" en="Invoice" /> {entry.invoiceNumber} <T pt="enviada em" en="sent on" /> {when(entry.createdAt)}
+                    {entry.actorName && <T pt={` por ${entry.actorName}`} en={` by ${entry.actorName}`} />}
                   </li>
                 ))}
               </ul>
             ) : isPaid ? (
               <p className="shop-alert">
-                Emitir no ATOMgest e enviar ao cliente ({order.email}) até 5 dias úteis após o pagamento. Os dados de faturação estão em
-                «Cliente».
+                <T
+                  pt={`Emitir no ATOMgest e enviar ao cliente (${order.email}) até 5 dias úteis após o pagamento. Os dados de faturação estão em «Cliente».`}
+                  en={`Issue it in ATOMgest and send it to the customer (${order.email}) within 5 business days of payment. The billing details are under “Customer”.`}
+                />
               </p>
             ) : (
-              <p className="shop-muted">Emite-se depois de o pagamento ser confirmado.</p>
+              <p className="shop-muted"><T pt="Emite-se depois de o pagamento ser confirmado." en="Issued after the payment is confirmed." /></p>
             )}
             {isPaid && (
               <form action={markInvoiceSent} className="admin-inline" style={{ marginTop: "1rem" }}>
                 <input type="hidden" name="id" value={order.id} />
                 <div className="shop-field">
-                  <label htmlFor="invoiceNumber">N.º da fatura emitida no ATOMgest</label>
+                  <label htmlFor="invoiceNumber"><T pt="N.º da fatura emitida no ATOMgest" en="Number of the invoice issued in ATOMgest" /></label>
                   <input id="invoiceNumber" name="invoiceNumber" maxLength={40} required />
                 </div>
-                <ConfirmButton className="shop-button is-outline" message="Marcar a fatura como enviada ao cliente?">
-                  Marcar fatura como enviada
+                <ConfirmButton className="shop-button is-outline" message={<T pt="Marcar a fatura como enviada ao cliente?" en="Mark the invoice as sent to the customer?" />}>
+                  <T pt="Marcar fatura como enviada" en="Mark invoice as sent" />
                 </ConfirmButton>
               </form>
             )}
           </section>
 
           <section className="shop-section">
-            <h2>Notificações enviadas</h2>
+            <h2><T pt="Notificações enviadas" en="Notifications sent" /></h2>
             {order.notifications.length === 0 ? (
-              <p className="shop-muted">Nenhuma.</p>
+              <p className="shop-muted"><T pt="Nenhuma." en="None." /></p>
             ) : (
               <table className="shop-table">
                 <tbody>
@@ -281,9 +287,9 @@ export default async function AdminOrder({ params, searchParams }: { params: Pro
         </div>
 
         <aside className="shop-summary">
-          <h2>Cliente</h2>
+          <h2><T pt="Cliente" en="Customer" /></h2>
           <dl className="shop-dl">
-            <dt>Nome</dt>
+            <dt><T pt="Nome" en="Name" /></dt>
             <dd>{order.name}</dd>
             <dt>Email</dt>
             <dd>
@@ -291,26 +297,26 @@ export default async function AdminOrder({ params, searchParams }: { params: Pro
             </dd>
             {order.phone && (
               <>
-                <dt>Telefone</dt>
+                <dt><T pt="Telefone" en="Phone" /></dt>
                 <dd>
                   <a href={`tel:${order.phone}`}>{formatPhone(order.phone)}</a>
                 </dd>
               </>
             )}
-            <dt>Conta</dt>
-            <dd>{order.user ? order.user.email : "Sem conta"}</dd>
+            <dt><T pt="Conta" en="Account" /></dt>
+            <dd>{order.user ? order.user.email : <T pt="Sem conta" en="No account" />}</dd>
             {order.nif && (
               <>
-                <dt>NIF</dt>
+                <dt><T pt="NIF" en="Tax number (NIF)" /></dt>
                 <dd>{order.nif}</dd>
               </>
             )}
-            <dt>Idioma</dt>
+            <dt><T pt="Idioma" en="Language" /></dt>
             <dd>{order.locale.toUpperCase()}</dd>
           </dl>
           {order.deliveryMethod === "CARRIER" && (
             <>
-              <h2 style={{ marginTop: "1rem" }}>Morada de entrega</h2>
+              <h2 style={{ marginTop: "1rem" }}><T pt="Morada de entrega" en="Delivery address" /></h2>
               <p>
                 {order.recipientName}
                 <br />
@@ -318,16 +324,16 @@ export default async function AdminOrder({ params, searchParams }: { params: Pro
                 <br />
                 {order.postalCode} {order.city}
                 <br />
-                {countryByCode(order.country)?.pt ?? order.country}
+                {countryByCode(order.country) ? <Msg text={countryByCode(order.country)} /> : order.country}
               </p>
               <p className="shop-muted">
-                Serviço usado no preço: {SHIPPING_SERVICE}
+                <T pt="Serviço usado no preço:" en="Service used for pricing:" /> {SHIPPING_SERVICE}
               </p>
             </>
           )}
           {order.billingAddress && (
             <>
-              <h2 style={{ marginTop: "1rem" }}>Faturação</h2>
+              <h2 style={{ marginTop: "1rem" }}><T pt="Faturação" en="Billing" /></h2>
               <p>
                 {order.billingName}
                 <br />
@@ -335,24 +341,24 @@ export default async function AdminOrder({ params, searchParams }: { params: Pro
                 <br />
                 {order.billingPostalCode} {order.billingCity}
                 <br />
-                {countryByCode(order.billingCountry)?.pt ?? order.billingCountry}
+                {countryByCode(order.billingCountry) ? <Msg text={countryByCode(order.billingCountry)} /> : order.billingCountry}
               </p>
             </>
           )}
           {order.notes && (
             <>
-              <h2 style={{ marginTop: "1rem" }}>Notas</h2>
+              <h2 style={{ marginTop: "1rem" }}><T pt="Notas" en="Notes" /></h2>
               <p style={{ whiteSpace: "pre-line" }}>{order.notes}</p>
             </>
           )}
           <p className="shop-muted" style={{ marginTop: "1rem" }}>
-            Termos aceites {order.termsAcceptedAt ? when(order.termsAcceptedAt) : "—"} (versão {order.termsVersion ?? "—"})
+            <T pt="Termos aceites" en="Terms accepted" /> {order.termsAcceptedAt ? when(order.termsAcceptedAt) : "—"} (<T pt="versão" en="version" /> {order.termsVersion ?? "—"})
           </p>
           <p className="shop-muted">
             <a href={`/order/${order.id}?t=${orderAccessToken(order.id)}`} target="_blank" rel="noopener noreferrer">
-              Página do cliente
+              <T pt="Página do cliente" en="Customer page" />
             </a>{" "}
-            {payment?.status === "PENDING" && "· pagamento por confirmar"}
+            {payment?.status === "PENDING" && <>· <T pt="pagamento por confirmar" en="payment not confirmed" /></>}
           </p>
         </aside>
       </div>
