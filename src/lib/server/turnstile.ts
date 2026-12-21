@@ -1,4 +1,5 @@
 import "server-only";
+import { DEMO_MODE } from "@/lib/demo";
 import { clientIp } from "./request";
 
 // Cloudflare Turnstile ("are you human?") on public forms. The browser widget
@@ -9,8 +10,9 @@ export type TurnstileAction = "login" | "signup" | "forgot" | "contact";
 
 export async function verifyTurnstile(form: FormData, action: TurnstileAction): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET;
-  // Not configured: let it through in development and tests, refuse in production.
-  if (!secret) return process.env.NODE_ENV !== "production";
+  // Not configured: let it through in development, tests and the public demo
+  // (NEXT_PUBLIC_DEMO_MODE), refuse in production.
+  if (!secret) return DEMO_MODE || process.env.NODE_ENV !== "production";
 
   // Frontend hostnames this deployment serves; production must not list localhost.
   const hostnames = new Set((process.env.TURNSTILE_HOSTNAMES ?? "").split(",").map((h) => h.trim()).filter(Boolean));
