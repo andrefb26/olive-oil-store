@@ -45,4 +45,4 @@ Settings are in `wrangler.jsonc`; the ids in it are placeholders (`<HYPERDRIVE_I
 
 ## Credits
 
-This codebase was originally developed in a private repository. Add contributor credits here before sharing the repo widely.
+Developed by [André Baptista](https://github.com/andrefb26).
