@@ -1,0 +1,678 @@
+/* ── SHOP: cart, checkout, orders, account ──
+   Same palette, type and form look as the contact page. */
+
+/* Nav icons */
+.nav-shop {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-right: 0.5rem;
+}
+.nav-shop-mobile {
+  display: none;
+}
+.nav-lang-buttons {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+@media (max-width: 990px) {
+  .nav-shop-mobile {
+    display: flex;
+    margin-left: auto;
+    margin-right: 1.25rem;
+  }
+}
+.nav-shop-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--olive);
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+.nav-shop-link:hover {
+  background: color-mix(in srgb, var(--olive) 8%, transparent);
+}
+.nav-cart-badge {
+  position: absolute;
+  top: 0.1rem;
+  right: 0.05rem;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font: 600 0.62rem/1.05rem var(--brand-body);
+  text-align: center;
+}
+
+/* Page frame */
+.shop-page {
+  --shop-rule: color-mix(in srgb, var(--olive) 20%, transparent);
+  width: calc(min(100%, var(--site-content-max)) - 2 * var(--site-content-gutter));
+  margin-inline: auto;
+  /* The nav hides while the footer is in view; on a short page (empty cart,
+     sign-in) that would be at once. Keep the footer below the first screen. */
+  min-height: calc(100svh + 2rem);
+  padding: calc(4.5rem + clamp(2.5rem, 6vw, 4.5rem)) 0 clamp(4rem, 8vw, 7rem);
+  font: 400 0.9375rem/1.7 var(--brand-body);
+  color: var(--ink);
+}
+.shop-page.shop-narrow {
+  max-width: 34rem;
+}
+.shop-page :is(h1, h2, h3) {
+  font-family: var(--brand-heading);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0;
+}
+.shop-page h1 {
+  font-size: clamp(2.3rem, 4vw, 3.4rem);
+  margin-bottom: 0.5rem;
+}
+.shop-page h2 {
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  margin-bottom: 1rem;
+}
+.shop-page p {
+  margin: 0;
+}
+.shop-lead {
+  color: var(--ink-light);
+  margin-bottom: 2.5rem !important;
+  max-width: 48ch;
+}
+.shop-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 600;
+}
+.shop-page a:not(.shop-button) {
+  color: var(--olive);
+  text-underline-offset: 0.25rem;
+}
+.shop-muted {
+  color: var(--ink-light);
+  font-size: 0.85rem;
+}
+
+/* Two columns: content + summary */
+.shop-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+@media (max-width: 990px) {
+  .shop-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.shop-section {
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--shop-rule);
+}
+.shop-section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Buttons */
+.shop-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--olive);
+  background: var(--olive);
+  color: var(--cream);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.shop-button:hover {
+  background: color-mix(in srgb, var(--olive) 88%, var(--ink));
+}
+.shop-button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+.shop-button.is-outline {
+  background: transparent;
+  color: var(--olive);
+}
+.shop-button.is-outline:hover {
+  background: color-mix(in srgb, var(--olive) 8%, transparent);
+}
+.shop-button.is-block {
+  width: 100%;
+}
+.shop-link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--olive);
+  font: inherit;
+  font-size: 0.82rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  cursor: pointer;
+}
+
+/* Forms */
+.shop-form {
+  display: grid;
+  gap: 1.1rem;
+}
+.shop-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.shop-row.is-postal {
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+}
+@media (max-width: 600px) {
+  .shop-row,
+  .shop-row.is-postal {
+    grid-template-columns: 1fr;
+  }
+}
+.shop-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  /* In a row, a neighbour with a hint is taller: keep this input its own height. */
+  align-content: start;
+}
+.shop-field > label,
+.shop-legend {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 600;
+}
+.shop-field :is(input, select, textarea) {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--shop-rule);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 200ms;
+}
+.shop-field :is(input, select, textarea):focus {
+  outline: none;
+  border-color: var(--olive);
+}
+.shop-field [aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+.shop-hint {
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+.shop-error {
+  color: var(--destructive);
+  font-size: 0.8rem;
+}
+fieldset.shop-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.shop-choice {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.25rem 0.85rem;
+  align-items: start;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--shop-rule);
+  background: var(--white);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.shop-choice:has(input:checked) {
+  border-color: var(--olive);
+  box-shadow: inset 0 0 0 1px var(--olive);
+}
+.shop-choice input {
+  margin-top: 0.3rem;
+  accent-color: var(--olive);
+}
+.shop-choice-title {
+  font-weight: 500;
+}
+.shop-choice-price {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.shop-choice-text {
+  grid-column: 2 / -1;
+  color: var(--ink-light);
+  font-size: 0.82rem;
+}
+.shop-check {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  font-size: 0.88rem;
+}
+.shop-check input {
+  margin-top: 0.3rem;
+  accent-color: var(--olive);
+}
+
+/* Alerts */
+.shop-alert {
+  padding: 0.85rem 1rem;
+  border-left: 0.2rem solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 12%, var(--white));
+  font-size: 0.88rem;
+}
+.shop-alert.is-error {
+  border-left-color: var(--destructive);
+  background: color-mix(in srgb, var(--destructive) 7%, var(--white));
+}
+.shop-alert.is-success {
+  border-left-color: var(--olive);
+  background: color-mix(in srgb, var(--olive-pale) 55%, var(--white));
+}
+
+/* Summary box */
+.shop-summary {
+  position: sticky;
+  top: 6rem;
+  padding: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--shop-rule);
+  display: grid;
+  gap: 0.6rem;
+}
+.shop-summary h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+.shop-sum-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+.shop-sum-row.is-total {
+  padding-top: 0.6rem;
+  margin-top: 0.2rem;
+  border-top: 1px solid var(--shop-rule);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.shop-sum-row .shop-muted {
+  font-size: 0.78rem;
+}
+
+/* Cart / order lines */
+.shop-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.shop-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--shop-rule);
+}
+.shop-line:first-child {
+  border-top: 1px solid var(--shop-rule);
+}
+.shop-line-name {
+  font-family: var(--brand-heading);
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.shop-line-total {
+  font-weight: 500;
+  text-align: right;
+  min-width: 5rem;
+}
+.shop-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--shop-rule);
+  background: var(--white);
+}
+.shop-qty button {
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  background: none;
+  color: var(--olive);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.shop-qty button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.shop-qty output {
+  min-width: 1.8rem;
+  text-align: center;
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .shop-line {
+    grid-template-columns: 1fr auto;
+  }
+  .shop-line-total {
+    grid-column: 2;
+  }
+}
+
+/* Payment instructions */
+.shop-reference {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--shop-rule);
+  font-size: 0.95rem;
+}
+.shop-reference dt {
+  color: var(--ink-light);
+}
+.shop-reference dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.shop-status {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--olive-pale);
+  color: var(--olive);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.shop-status.is-PENDING {
+  background: color-mix(in srgb, var(--gold) 30%, var(--white));
+  color: var(--ink);
+}
+.shop-status.is-FAILED,
+.shop-status.is-CANCELLED {
+  background: color-mix(in srgb, var(--destructive) 12%, var(--white));
+  color: var(--destructive);
+}
+
+.shop-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1.25rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.shop-dl dt {
+  color: var(--ink-light);
+}
+.shop-dl dd {
+  margin: 0;
+}
+
+.shop-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 0.85rem;
+}
+.shop-tabs a[aria-current="page"] {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.shop-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.shop-table :is(th, td) {
+  padding: 0.7rem 0.6rem;
+  border-bottom: 1px solid var(--shop-rule);
+  text-align: left;
+  vertical-align: top;
+}
+.shop-table th {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 600;
+}
+.shop-table .is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Product page: price and buy button under each card */
+.oil-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--oil-rule);
+}
+.oil-product-copy .oil-buy p {
+  min-height: 0;
+  max-width: none;
+}
+.oil-price {
+  display: grid;
+  line-height: 1.2;
+}
+.oil-price strong {
+  font: 400 1.7rem/1.1 var(--brand-heading);
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.oil-price span {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+.oil-buy-status {
+  flex-basis: 100%;
+  font-size: 0.8rem;
+  color: var(--olive);
+  min-height: 1.2em;
+}
+/* The next step ("Ver carrinho", "Ver os nossos azeites") stands out. */
+.oil-buy-status a,
+.shop-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--olive);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+.oil-buy-status a:hover,
+.shop-next-link:hover {
+  text-decoration-color: currentColor;
+}
+.oil-sold-out {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* Legal pages */
+.legal-prose {
+  max-width: 44rem;
+}
+.legal-prose :is(h2, h3) {
+  margin-top: 2.25rem !important;
+}
+.legal-prose :is(p, ul, ol) {
+  margin: 0 0 1rem !important;
+  color: var(--ink-light);
+}
+.legal-prose li {
+  margin-bottom: 0.35rem;
+}
+.legal-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+.legal-prose :is(th, td) {
+  border-bottom: 1px solid var(--shop-rule);
+  padding: 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Admin panel (Portuguese only, staff) */
+.admin-page {
+  max-width: none;
+}
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  padding: 0.85rem 0;
+  margin-bottom: 2rem;
+  border-block: 1px solid var(--shop-rule);
+  font-size: 0.85rem;
+}
+.admin-nav a[aria-current="page"] {
+  font-weight: 600;
+  text-decoration: none;
+}
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.admin-stat {
+  padding: 1.1rem 1.25rem;
+  background: var(--white);
+  border: 1px solid var(--shop-rule);
+}
+.admin-stat strong {
+  display: block;
+  font: 400 2rem/1.1 var(--brand-heading);
+}
+.admin-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+.admin-inline .shop-field {
+  min-width: 10rem;
+}
+.admin-check {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+}
+.admin-check .is-ok::before {
+  content: "✓ ";
+  color: var(--olive);
+  font-weight: 700;
+}
+.admin-check .is-missing::before {
+  content: "✗ ";
+  color: var(--destructive);
+  font-weight: 700;
+}
+.admin-check .is-warn::before {
+  content: "! ";
+  color: var(--gold);
+  font-weight: 700;
+}
+.shop-choice-logos {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  /* As wide as the MB WAY logo, left-aligned: both "MB" marks start at the same x. */
+  min-width: 4.55rem;
+}
+.shop-choice-logos img {
+  height: 1.5rem;
+  width: auto;
+}
+.shop-choice-logos img:is([src$="mbway.svg"], [src$="multibanco.svg"]) {
+  height: 2.2rem;
+}
+.shop-password {
+  position: relative;
+}
+.shop-password input {
+  padding-right: 2.75rem;
+}
+.shop-password button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 2.75rem;
+  display: grid;
+  place-items: center;
+  color: var(--ink-light);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.shop-password button:hover,
+.shop-password button:focus-visible {
+  color: var(--olive);
+}
+.admin-confirm {
+  max-width: min(28rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--shop-rule);
+  background: var(--white);
+  color: var(--ink);
+}
+.admin-confirm::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+.admin-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}

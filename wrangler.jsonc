@@ -1,0 +1,46 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Entry: OpenNext's worker plus the nightly cleanup (worker.ts).
+	"main": "worker.ts",
+	"name": "lagar-demo",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	// Add your own domain here, for example:
+	// "routes": [{ "pattern": "www.example.com", "custom_domain": true }],
+	// Runs the Worker near the database (Frankfurt) instead of near each visitor.
+	"placement": { "mode": "smart" },
+	"services": [
+		// Self-reference used by OpenNext's cache, see https://opennext.js.org/cloudflare/caching
+		{ "binding": "WORKER_SELF_REFERENCE", "service": "lagar-demo" }
+	],
+	"hyperdrive": [
+		{
+			// Pools the connections to PostgreSQL. Create it with
+			//   npx wrangler hyperdrive create lagar-db --connection-string="<DATABASE_URL>" --caching-disabled
+			// and paste the id it prints here. Caching must stay off: with it, reads lag up to
+			// a minute behind writes (a confirmed email still refused at login, a paid order
+			// still shown as pending, stale admin pages).
+			"binding": "HYPERDRIVE",
+			"id": "<HYPERDRIVE_ID>",
+			// Fallback for local preview; npm run preview passes DATABASE_URL from .env instead.
+			"localConnectionString": "postgresql://lagar:lagar@localhost:5434/lagar_site"
+		}
+	],
+	"kv_namespaces": [
+		// Incremental cache, so revalidatePath (admin edits) reaches the live site.
+		// KV rather than R2: R2 needs a payment card on the account even on its free tier.
+		// Create it with: npx wrangler kv namespace create <name>, and paste the id here.
+		{ "binding": "NEXT_INC_CACHE_KV", "id": "<KV_NAMESPACE_ID>" }
+	],
+	// next/image resizing through Cloudflare Images.
+	"images": { "binding": "IMAGES" },
+	// Daily cleanup at 04:00 UTC, as on Vercel.
+	"triggers": { "crons": ["0 4 * * *"] },
+	"observability": { "enabled": true }
+	// Secrets (never in this file): npx wrangler secret put <NAME> for COOKIE_SECRET,
+	// CRON_SECRET, APP_URL, RESEND_API_KEY, EMAIL_FROM and the IFTHENPAY_* keys.
+}

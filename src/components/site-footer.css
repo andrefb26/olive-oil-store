@@ -1,0 +1,279 @@
+.site-footer.harvest-footer {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  --footer-paper: var(--olive);
+  --footer-sky: #f5ebda;
+  background: var(--footer-sky);
+  color: var(--footer-paper);
+  padding: 0;
+  isolation: isolate;
+  overflow: visible;
+  box-shadow: 0 100vh 0 100vh var(--footer-ground);
+}
+.footer-wave {
+  --home-section-color: var(--footer-sky);
+  --home-edge-wash: var(--gold-light);
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% - 1px);
+  height: clamp(3rem, 6vw, 5.625rem);
+  pointer-events: none;
+  z-index: 1;
+}
+.footer-wave .home-watercolor-divider {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The gold band is the footer's top edge. It is drawn at 25% opacity, so the
+   section above showed through it. A solid mix keeps the same tone and hides
+   whatever sits behind the band. */
+.footer-wave .home-watercolor-divider path:first-of-type {
+  fill: color-mix(in srgb, var(--gold-light) 25%, var(--footer-sky));
+  opacity: 1;
+}
+.harvest-footer::before {
+  display: none;
+}
+.harvest-footer .footer-inner {
+  width: 100%;
+  flex-shrink: 0;
+  max-width: var(--site-content-max);
+  padding: max(1rem, calc(clamp(2.75rem, 4.75vw, 4.75rem) - 1.25rem))
+    var(--site-content-gutter) 0;
+  z-index: 1;
+}
+.harvest-footer .footer-grid {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) max-content;
+  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  border: 0;
+  padding-bottom: 2.5rem;
+}
+.harvest-footer .footer-logo {
+  display: block;
+  width: 100%;
+  max-width: 13.75rem;
+  margin-bottom: 1.25rem;
+}
+.harvest-footer .footer-logo:hover {
+  text-decoration: none;
+}
+.harvest-footer .footer-logo-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.harvest-footer .footer-tagline {
+  color: var(--footer-paper);
+  font: italic 400 0.95rem/1.6 var(--brand-heading);
+  max-width: 21.25rem;
+  white-space: pre-line;
+}
+.harvest-footer .footer-copy {
+  grid-column: 2 / -1;
+  align-self: end;
+  justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.25rem;
+  min-height: 2.5rem;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-light);
+}
+.harvest-footer .footer-copy a {
+  color: inherit;
+}
+/* The legal links wrap as one group, below the copyright line. */
+.harvest-footer .footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
+.harvest-footer .footer-socials {
+  display: flex;
+  margin: auto 0 0 -9px;
+}
+.harvest-footer .footer-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--footer-paper);
+  transition: color 0.2s ease;
+}
+.harvest-footer .footer-nowrap {
+  white-space: nowrap;
+}
+.harvest-footer .footer-brand-col {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.harvest-footer .footer-col {
+  align-self: start;
+  padding-top: 1rem;
+}
+/* The two link columns. On desktop they share one top line, and the bottom
+   of the visit column lines up with the bottom of the tagline. */
+.harvest-footer .footer-nav {
+  display: contents;
+}
+@media (min-width: 771px) {
+  .harvest-footer .footer-grid {
+    grid-template-rows: auto auto auto;
+  }
+  .harvest-footer .footer-brand-col {
+    display: contents;
+  }
+  .harvest-footer .footer-logo {
+    grid-row: 1;
+    margin-bottom: 0.5rem;
+  }
+  .harvest-footer .footer-tagline {
+    grid-row: 2;
+    align-self: end;
+  }
+  .harvest-footer .footer-socials {
+    grid-row: 3;
+    align-self: end;
+    margin: 0 0 0 -9px;
+  }
+  .harvest-footer .footer-nav {
+    grid-column: 2 / -1;
+    grid-row: 1 / 3;
+    align-self: end;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: start;
+  }
+  .harvest-footer .footer-copy {
+    grid-row: 3;
+    justify-content: flex-end;
+  }
+}
+.harvest-footer .footer-social:hover {
+  color: var(--olive-light);
+}
+.harvest-footer .footer-col-title {
+  font: 400 0.75rem/1.5 var(--brand-body);
+  letter-spacing: 0.12em;
+  color: var(--footer-paper);
+  margin-bottom: 1.25rem;
+}
+.harvest-footer .footer-col-title::after {
+  content: "";
+  display: block;
+  width: 2.375rem;
+  height: 1px;
+  background: var(--footer-paper);
+  opacity: 0.5;
+  margin-top: 0.75rem;
+}
+.harvest-footer .footer-links {
+  gap: 0.55rem;
+}
+.harvest-footer .footer-links a,
+.harvest-footer .footer-address-btn {
+  color: var(--footer-paper);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.harvest-footer .footer-hours {
+  color: var(--ink-light);
+  font-size: 0.78rem;
+}
+/* Visit column: phones, hours and address as three separate groups. */
+.harvest-footer .footer-visit {
+  gap: 1.1rem;
+}
+.harvest-footer .footer-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
+.harvest-footer :is(a, button):hover {
+  color: var(--olive-light);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.harvest-footer :is(a, button):focus-visible {
+  outline: 0.125rem solid var(--footer-paper);
+  outline-offset: 0.3125rem;
+}
+.footer-harvest-art {
+  flex: 1;
+  /* The art fills whatever the text leaves, so longer text (e.g. English)
+     pushes the content down into the art instead of growing the footer and
+     shifting the logo up. */
+  min-height: clamp(12.5rem, 24vw, 28.75rem);
+  position: relative;
+  background: var(--footer-sky);
+  overflow: hidden;
+  pointer-events: none;
+  margin-top: auto;
+  mask-image: linear-gradient(to bottom, transparent, black 20%);
+}
+/* The art's bottom edge fades into the ground colour that continues below
+   the page (under the iOS Safari toolbar), so there is no hard line. */
+.footer-harvest-art::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.5rem;
+  background: linear-gradient(to bottom, transparent, var(--footer-ground));
+}
+.footer-harvest-image {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  /* When the art box is taller than the image (about 771 to 1280px wide),
+     the image grows to the box height and crops its sides. Its painted sky
+     then sits under the top fade, as on wide screens, with no hard edge. */
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+@media (max-width: 770px) {
+  .harvest-footer .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 1.5rem;
+
+  }
+  .harvest-footer .footer-brand-col {
+    grid-row: auto;
+  }
+  .harvest-footer .footer-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+  .harvest-footer .footer-copy {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .footer-harvest-art {
+    aspect-ratio: auto;
+    height: 16.25rem;
+  }
+  .footer-harvest-image {
+    width: max(100%, 47.5rem);
+    left: 50%;
+    transform: translateX(-42%);
+  }
+}
+@media (max-width: 418px) {
+  .harvest-footer .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

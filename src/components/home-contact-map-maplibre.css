@@ -1,0 +1,21 @@
+/* Rules for elements that MapLibre also styles. They load after
+   maplibre-gl.css (see home-contact-map-styles.ts), so they win over
+   MapLibre rules of equal specificity. The map container stays empty
+   until the map loads, so it needs no styles before that. */
+.home-map-canvas {
+  position: absolute;
+  inset: 0 0 0 34%;
+  mask-image: linear-gradient(to right, transparent, #0003 9%, #000b 24%, black 38%);
+}
+.home-map-credits .maplibregl-ctrl-attrib {
+  margin: 0;
+  background: #f7f3e7;
+  color: var(--ink-light);
+}
+.home-map-credits a { color: inherit; }
+@media (max-width: 990px) {
+  .home-map-canvas {
+    inset: 0;
+    mask-image: linear-gradient(to bottom, transparent, black 20%, black 75%, transparent);
+  }
+}

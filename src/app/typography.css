@@ -1,0 +1,7 @@
+:root {
+  --brand-heading: var(--font-eb-garamond), Georgia, serif;
+  --brand-body: var(--font-nunito), sans-serif;
+  --home-hero-scale: 1.25;
+  --home-heading-scale: 1;
+  --home-body-size: 0.9375rem;
+}

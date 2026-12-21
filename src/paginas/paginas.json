@@ -1,6 +1,0 @@
-{
-  "layout": "layouts/pagina.njk",
-  "eleventyComputed": {
-    "permalink": "/{{ page.fileSlug }}/index.html"
-  }
-}

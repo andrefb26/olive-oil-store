@@ -1,0 +1,229 @@
+/* ── MOBILE MENU ──
+   A full-screen sheet under the nav. It reuses the page language: EB
+   Garamond titles, the thin rules and small olive labels of the contact
+   details, and the watercolour olive branch of the product intro. It opens
+   with a wash from the top. */
+.mobile-menu {
+  --menu-rule: color-mix(in srgb, var(--olive) 14%, transparent);
+  --menu-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--cream);
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.6s var(--menu-ease),
+    visibility 0s 0.6s;
+}
+.mobile-menu.open {
+  visibility: visible;
+  clip-path: inset(0);
+  transition: clip-path 0.6s var(--menu-ease);
+}
+/* The page under the menu. iOS Safari draws the page, not fixed elements,
+   below its floating toolbar, so the page fades out to the plain cream body. */
+html.menu-open,
+html.menu-open body {
+  background: var(--cream);
+}
+html.menu-open :is(main, .site-footer) {
+  opacity: 0;
+  transition: opacity 0.3s 0.2s;
+}
+.mobile-menu-branch {
+  position: absolute;
+  z-index: 0;
+  top: 3.5rem;
+  right: -18vw;
+  width: min(78vw, 28rem);
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.8s ease 0.25s;
+}
+.mobile-menu.open .mobile-menu-branch {
+  opacity: 0.4;
+}
+.mobile-menu-inner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 36rem;
+  padding: calc(4.5rem + env(safe-area-inset-top, 0px) + 2.25rem) var(--site-content-gutter)
+    calc(2rem + env(safe-area-inset-bottom, 0px));
+}
+.mobile-menu-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--menu-rule);
+}
+.mobile-menu-links li {
+  border-bottom: 1px solid var(--menu-rule);
+}
+.mobile-menu-links a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.95rem 0 0.85rem;
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-menu-label {
+  flex: 1;
+  font: 400 2.1rem/1.05 var(--brand-heading);
+  letter-spacing: -0.035em;
+  transition: color 0.25s;
+}
+.mobile-menu-links a:active .mobile-menu-label {
+  color: var(--olive-light);
+}
+.mobile-menu-links a.active .mobile-menu-label {
+  color: var(--olive);
+}
+.mobile-menu-links a:focus-visible {
+  outline: 0.125rem solid var(--olive-light);
+  outline-offset: 0.25rem;
+}
+.mobile-menu-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2.75rem;
+}
+.mobile-menu-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.mobile-menu-label-small {
+  margin: 0 0 0.45rem;
+  font: 600 0.68rem/1.4 var(--brand-body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+.mobile-menu-lang {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
+.mobile-menu-lang button {
+  position: relative;
+  padding: 0.3rem 0 0.3rem 1rem;
+  border: 0;
+  background: none;
+  font: 400 1.15rem/1.3 var(--brand-heading);
+  letter-spacing: -0.02em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.25s;
+}
+/* The gold dot marks the active language, as the gold marks the active page. */
+.mobile-menu-lang button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-top: -0.1875rem;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.mobile-menu-lang button.active {
+  color: var(--olive);
+}
+.mobile-menu-lang button.active::before {
+  opacity: 1;
+  transform: none;
+}
+.mobile-menu-phone {
+  font: 400 1.15rem/1.3 var(--brand-heading);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.3rem 0;
+  white-space: nowrap;
+}
+.mobile-menu-hours {
+  font: 400 0.75rem/1.5 var(--brand-body);
+  color: var(--ink-light);
+}
+.mobile-menu :is(button, .mobile-menu-phone):focus-visible {
+  outline: 0.125rem solid var(--olive-light);
+  outline-offset: 0.25rem;
+}
+
+/* Content rises in after the wash, one row at a time. */
+.mobile-menu :is(.mobile-menu-links li, .mobile-menu-meta) {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+.mobile-menu.open :is(.mobile-menu-links li, .mobile-menu-meta) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s var(--menu-ease);
+}
+.mobile-menu.open .mobile-menu-links li {
+  transition-delay: calc(0.2s + var(--i, 0) * 0.06s);
+}
+.mobile-menu.open .mobile-menu-meta {
+  transition-delay: 0.55s;
+}
+
+/* The nav and the sheet read as one surface while the menu is open. */
+.site-nav.menu-open {
+  box-shadow: none;
+  border-bottom-color: transparent;
+}
+
+/* Short screens (landscape phones): smaller titles, no forced gap. */
+@media (max-height: 34rem) {
+  .mobile-menu-inner {
+    padding-top: calc(4.5rem + 1rem);
+  }
+  .mobile-menu-label {
+    font-size: 1.6rem;
+  }
+  .mobile-menu-links a {
+    padding-block: 0.6rem 0.5rem;
+  }
+}
+@media (min-width: 991px) {
+  .mobile-menu {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  .mobile-menu.open,
+  .mobile-menu *,
+  html.menu-open :is(main, .site-footer) {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}

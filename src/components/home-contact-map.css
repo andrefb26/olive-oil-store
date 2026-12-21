@@ -1,0 +1,69 @@
+.home-map {
+  /* Same height as the section wave (home.css .home-watercolor-divider). */
+  --home-map-edge: clamp(3rem, 6vw, 5.625rem);
+  position: absolute;
+  inset: calc(1px - var(--home-map-edge)) 0 0;
+  width: 100%;
+  isolation: isolate;
+  /* The map starts at the top of the section wave and is cut by the same
+     rough wave shape, so no section colour shows above the map. */
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cfilter id='g' x='-5%' y='-40%' width='110%' height='180%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.08' numOctaves='3' seed='7' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='9' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpath d='M-20 55 C190 15 340 93 585 57 S920 22 1125 53 S1350 80 1460 40 L1460 120 L-20 120Z' filter='url(%23g)'/%3E%3C/svg%3E"),
+    linear-gradient(#000, #000);
+  mask-position: 0 0, 0 calc(var(--home-map-edge) - 2px);
+  mask-size: 100% var(--home-map-edge), 100% 100%;
+  mask-repeat: no-repeat;
+}
+.home-map-link {
+  position: absolute;
+  inset: 0 0 0 44%;
+  z-index: 2;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.home-map-link:focus-visible { outline-offset: -6px; }
+.home-map-credits {
+  position: absolute;
+  top: 3.75rem;
+  right: 1.5rem;
+  z-index: 3;
+  max-width: calc(56% - 1.5rem);
+  font: 400 0.625rem/1.5 var(--brand-body);
+}
+.home-map-pin {
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0.5rem 0.625rem #29332140);
+}
+.home-map-pin svg { position: relative; }
+.home-map-pin-pulse {
+  position: absolute;
+  bottom: -9px;
+  width: 2.75rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  border: 0.125rem solid #c9a75a;
+  opacity: 0;
+  animation: home-map-pulse 2.6s ease-out infinite;
+}
+@keyframes home-map-pulse {
+  0% { transform: scale(0.3); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@media (max-width: 990px) {
+  .home-map {
+    position: relative;
+    inset: auto;
+    height: 16.25rem;
+    margin-top: 0.5rem;
+    margin-bottom: -2rem;
+    mask-image: none;
+  }
+  .home-map-link { inset: 0; }
+  .home-map-credits { top: 1.875rem; max-width: calc(100% - 3rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-map-pin-pulse { display: none; }
+}

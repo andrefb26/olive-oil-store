@@ -1,0 +1,423 @@
+// Shop database. Ported from the Express + Prisma store in Lagar_Demo.
+//
+// Money is always stored in CENTS (Int), never Float.
+// Prices in the catalogue include VAT; invoices break them down.
+
+generator client {
+  provider   = "prisma-client-js"
+  // No Rust engine binary: Workers cannot run one. Queries go through @prisma/adapter-pg.
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+  CUSTOMER
+}
+
+enum Locale {
+  pt
+  en
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  PREPARING
+  READY_FOR_PICKUP
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  FAILED
+  REFUNDED
+}
+
+enum DeliveryMethod {
+  PICKUP
+  CARRIER
+}
+
+enum ShippingZone {
+  MAINLAND
+  MADEIRA
+  AZORES
+  // CTT international parcel zones 1 and 2 (lib/shop/countries.ts)
+  EUROPE_1
+  EUROPE_2
+}
+
+enum PaymentProvider {
+  STRIPE
+  IFTHENPAY
+}
+
+enum PaymentMethod {
+  CARD
+  MBWAY
+  MULTIBANCO
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+  CANCELLED
+  EXPIRED
+}
+
+enum InvoiceProvider {
+  INVOICEXPRESS
+  LOCAL
+}
+
+enum InvoiceStatus {
+  PENDING
+  ISSUED
+  FAILED
+  VOIDED
+}
+
+enum NotificationChannel {
+  EMAIL
+  SMS
+  WHATSAPP
+}
+
+enum NotificationEvent {
+  ORDER_CREATED
+  PAYMENT_CONFIRMED
+  INVOICE_ISSUED
+  ORDER_SHIPPED
+  READY_FOR_PICKUP
+}
+
+enum NotificationStatus {
+  SENT
+  FAILED
+  SKIPPED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  // Null for an account made at checkout until the customer sets one.
+  passwordHash String?
+  // Null until the customer opens the link sent to this address. Unconfirmed
+  // accounts cannot sign in.
+  emailVerifiedAt DateTime?
+  role         Role     @default(CUSTOMER)
+  phone        String?
+  // Saved on the profile to prefill checkout.
+  address      String?
+  postalCode   String?
+  city         String?
+  nif          String?
+  // GDPR: marketing consent is separate from the account and can be withdrawn.
+  newsletter   Boolean  @default(false)
+  // When consent was given; the daily cleanup withdraws it after 24 months (privacy policy).
+  newsletterSince DateTime?
+  // Deactivating instead of deleting keeps the order history intact.
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions    Session[]
+  resetTokens PasswordResetToken[]
+  orders      Order[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  // Only the SHA-256 of the token is stored; the plain value lives in the cookie.
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  userAgent String?
+  ip        String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  // The product page matches its cards to products by slug.
+  slug        String   @unique
+  name        String
+  nameEn      String
+  // A label such as "0,75 L"; also used for the price per litre.
+  volume      String
+  priceCents  Int
+  // Packed weight, used to compute shipping.
+  weightGrams Int      @default(500)
+  available   Boolean  @default(true)
+  // Off by default: `available` alone decides. On, stock is reserved in the
+  // same transaction that creates the order.
+  manageStock Boolean  @default(false)
+  stock       Int      @default(0)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  lines OrderLine[]
+}
+
+model Order {
+  id     String      @id @default(cuid())
+  number String      @unique
+  // Optional: guest checkout has no user. Contact details live on the order.
+  userId String?
+  status OrderStatus @default(PENDING)
+  // Language the customer used, so emails go out in it.
+  locale Locale      @default(pt)
+
+  email String
+  name  String
+  // E.164 (+351912345678), the format SMS gateways and MB WAY expect.
+  phone String?
+
+  deliveryMethod    DeliveryMethod
+  shippingCents     Int
+  subtotalCents     Int
+  totalCents        Int
+
+  // Only for CARRIER deliveries.
+  recipientName String?
+  address       String?
+  postalCode    String?
+  city          String?
+  country       String? @default("PT")
+  notes         String?
+
+  // NIF is optional (final consumer).
+  nif               String?
+  // Only filled in when billing differs from delivery.
+  billingName       String?
+  billingAddress    String?
+  billingPostalCode String?
+  billingCity       String?
+  billingCountry    String?
+
+  // A date rather than a boolean: proof of acceptance needs when and which version.
+  termsAcceptedAt DateTime?
+  termsVersion    String?
+  newsletter      Boolean   @default(false)
+
+  // Guest access needs no stored token: links carry an HMAC of the order id
+  // (see src/lib/server/access.ts), so every email can include a working link.
+
+  // Carrier: see src/lib/server/carriers.ts
+  carrier        String?
+  trackingCode   String?
+  shippedAt      DateTime?
+  deliveredAt    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user          User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  lines         OrderLine[]
+  payments      Payment[]
+  invoices      Invoice[]
+  notifications Notification[]
+
+  @@index([userId])
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model OrderLine {
+  id        String @id @default(cuid())
+  orderId   String
+  productId String
+
+  // Copies taken at purchase time: changing a price must not rewrite history.
+  productName    String
+  volume         String
+  unitPriceCents Int
+  quantity       Int
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+}
+
+// Admin-editable settings (fallback shipping cost, free-shipping thresholds...).
+model Setting {
+  key         String   @id
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt
+}
+
+model Payment {
+  id      String @id @default(cuid())
+  orderId String
+
+  provider PaymentProvider
+  method   PaymentMethod
+  status   PaymentStatus   @default(PENDING)
+
+  stripeSessionId       String? @unique
+  stripePaymentIntentId String? @unique
+  // Provider-side id for non-Stripe payments (Ifthenpay requestId). Unique so
+  // the callback can find the payment without trusting anything in its body.
+  externalRef           String? @unique
+
+  // Multibanco only. Not secrets (they are emailed), but they expire.
+  mbEntity    String?
+  mbReference String?
+  expiresAt   DateTime?
+
+  amountCents   Int
+  refundedCents Int    @default(0)
+  currency      String @default("eur")
+
+  // e.g. "visa ****4242". Never the card number.
+  methodSummary String?
+  failureReason String?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  paidAt    DateTime?
+
+  order  Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  events WebhookEvent[]
+
+  @@index([orderId])
+}
+
+// Webhook idempotency: the event id is the primary key, so a replay fails
+// with P2002 instead of being processed twice.
+model WebhookEvent {
+  id          String          @id
+  provider    PaymentProvider
+  type        String
+  paymentId   String?
+  processedAt DateTime        @default(now())
+
+  payment Payment? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  @@index([type])
+}
+
+// TAX NOTICE: in Portugal, invoices to consumers must be issued by software
+// certified by the AT. The LOCAL PDF is provisional, never a substitute.
+model Invoice {
+  id      String @id @default(cuid())
+  orderId String
+
+  provider InvoiceProvider @default(LOCAL)
+  status   InvoiceStatus   @default(PENDING)
+
+  number      String?
+  externalId  String? @unique
+  externalUrl String?
+  // Locally generated PDF. Kept in the database so no host filesystem is needed.
+  pdf         Bytes?
+
+  nif           String?
+  name          String?
+  totalCents    Int
+  failureReason String?
+
+  issuedAt  DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([status])
+}
+
+// What was sent to whom. Prevents duplicate messages and answers
+// "the customer says they never got the reference".
+model Notification {
+  id      String  @id @default(cuid())
+  orderId String?
+
+  channel     NotificationChannel
+  event       NotificationEvent
+  status      NotificationStatus
+  destination String
+
+  provider      String?
+  externalId    String?
+  failureReason String?
+
+  createdAt DateTime @default(now())
+
+  order Order? @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@unique([orderId, channel, event])
+  @@index([createdAt])
+}
+
+// Shipping rate brackets by zone and weight. Editable in /admin/settings.
+model ShippingRate {
+  id             String       @id @default(cuid())
+  zone           ShippingZone
+  maxWeightGrams Int
+  costCents      Int
+  active         Boolean      @default(true)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([zone, maxWeightGrams])
+}
+
+// Who did what in the admin panel.
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actorName  String?
+  action     String
+  targetId   String?
+  // Small JSON with the relevant before/after. Never sensitive data.
+  details    String?
+  ip         String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([action])
+}
+
+// Order number counter. A count() is not a reservation.
+model OrderSequence {
+  key   String @id
+  value Int    @default(0)
+}
+
+// Per-account login throttle; per-IP limits alone miss distributed attacks.
+model LoginAttempt {
+  email        String    @id
+  failures     Int       @default(0)
+  lastFailure  DateTime  @default(now())
+  blockedUntil DateTime?
+}

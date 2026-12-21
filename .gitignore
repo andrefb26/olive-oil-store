@@ -1,12 +1,56 @@
-node_modules/
-_site/
-.DS_Store
-*.log
-.cache/
-.env
-*.db
-*.db-journal
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# PDFs de faturas gerados localmente. Contêm dados pessoais (nome, morada,
-# NIF) e não pertencem ao repositório — mas faça cópia de segurança deles.
-dados/
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# copied from node_modules by scripts/copy-maplibre-worker.mjs
+/public/vendor/maplibre/
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# example env is committed
+!.env.example
+
+# graphify code graph (local only)
+graphify-out/
+.neon
+
+# Cloudflare (OpenNext build output, local Worker state and secrets)
+.open-next/
+.wrangler/
+.dev.vars*

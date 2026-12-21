@@ -1,0 +1,614 @@
+.home-page {
+  --home-content-left: max(3.5rem, calc((100vw - 75rem) / 2));
+  --home-heading: var(--brand-heading);
+  --home-body: var(--brand-body);
+  font-family: var(--home-body);
+  font-weight: 400;
+}
+
+.home-page .hero-left {
+  padding-left: var(--site-content-left);
+}
+/* The image bleeds past the content column so its watercolor edge stays visible. */
+@media (min-width: 991px) {
+  .home-page .hero-right {
+    margin-right: calc(var(--site-content-left) / 2);
+  }
+}
+.home-page :is(.home-history, .home-contact) .home-copy {
+  padding-left: max(0px, calc(var(--site-content-left) - var(--home-content-left)));
+}
+
+.home-page .hero-title,
+.home-page h2 {
+  font-family: var(--home-heading);
+  font-weight: 400;
+  letter-spacing: var(--home-heading-letter, -0.045em);
+  text-wrap: balance;
+}
+
+.home-page .hero-title {
+  font-size: calc(clamp(2.8rem, 4.3vw, 4.7rem) * var(--home-hero-scale, 1));
+  line-height: var(--home-heading-line, 1.12);
+}
+
+.home-page .hero-title em {
+  font-style: normal;
+  font-weight: inherit;
+  color: var(--olive);
+}
+
+.home-page .hero-eyebrow {
+  font-family: var(--home-body);
+  color: var(--ink-light);
+}
+.home-page .hero-subtitle {
+  font-family: var(--home-body);
+  max-width: 36ch;
+  text-wrap: pretty;
+  font-size: var(--home-body-size, 1.1rem);
+  line-height: var(--home-body-line, 1.75);
+  letter-spacing: var(--home-body-letter, 0em);
+}
+.home-page .hero-cta {
+  flex-wrap: wrap;
+}
+
+.home-page .home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid var(--olive);
+  background: var(--olive);
+  color: var(--white);
+  font: 500 calc(var(--home-body-size, 1.1rem) * 0.864)/1.4 var(--home-body);
+  text-decoration: none;
+  transition:
+    background-color 200ms,
+    border-color 200ms,
+    color 200ms,
+    transform 200ms;
+}
+
+.home-page .home-button-outline {
+  background: var(--cream);
+  color: var(--olive);
+}
+.home-page .home-button svg {
+  flex: none;
+  transition: transform 250ms ease;
+}
+.home-page :is(a, button, [tabindex]):focus-visible {
+  outline: 0.1875rem solid var(--olive-light);
+  outline-offset: 0.3125rem;
+}
+.home-page .home-button:active {
+  transform: translateY(1px);
+}
+
+.home-text-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-block: 0.6rem;
+  color: var(--olive);
+  font: 500 var(--home-body-size, 1.1rem)/1.5 var(--home-body);
+  letter-spacing: var(--home-body-letter, 0em);
+  text-decoration: none;
+  transition: color 200ms;
+}
+.home-text-link svg {
+  flex-shrink: 0;
+  transition: transform 200ms;
+}
+.home-text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -4px;
+  bottom: 0.45rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.home-text-link:is(:hover, :focus-visible) {
+  color: var(--olive-light);
+}
+.home-text-link:is(:hover, :focus-visible) svg {
+  transform: translateX(0.25rem);
+}
+.home-text-link:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+.home-container {
+  width: min(75rem, calc(100% - 7rem));
+  margin-inline: auto;
+}
+.home-section {
+  isolation: isolate;
+  padding-block: calc(clamp(4rem, 7vw, 7rem) * var(--home-section-scale, 1));
+}
+.home-watercolor-divider {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: clamp(3rem, 6vw, 5.625rem);
+  pointer-events: none;
+}
+.home-section-art {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: -1;
+}
+.home-section-art .wc-splash {
+  opacity: 1;
+}
+.home-history-pigment {
+  width: min(36.25rem, 60vw);
+  height: auto;
+  right: -2%;
+  top: -8%;
+  transform: rotate(-12deg);
+}
+.home-contact-pigment {
+  width: min(38.75rem, 85vw);
+  height: auto;
+  left: -12%;
+  bottom: -45%;
+}
+.home-split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: calc(clamp(3rem, 7vw, 7rem) * var(--home-gap-scale, 1));
+}
+.home-copy {
+  max-width: 29.375rem;
+}
+.home-kicker {
+  color: var(--olive);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.home-page h2 {
+  font-size: calc(clamp(2.2rem, 3.3vw, 3.5rem) * var(--home-heading-scale, 1));
+  line-height: var(--home-heading-line, 1.16);
+  color: var(--olive);
+  margin-bottom: 1.5rem;
+}
+.home-description {
+  font-size: var(--home-body-size, 1.1rem);
+  line-height: var(--home-body-line, 1.8);
+  letter-spacing: var(--home-body-letter, 0em);
+  color: var(--ink-light);
+  margin-bottom: 1.75rem;
+}
+.home-content-note {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink-light);
+  margin-bottom: 1.75rem;
+}
+.home-oil {
+  --home-section-color: var(--white);
+  --home-edge-wash: var(--olive-pale);
+  --home-first-wave-offset: clamp(1.5rem, 5vw, 4.5rem);
+  background: linear-gradient(
+    to bottom,
+    var(--cream) 0 var(--home-first-wave-offset),
+    var(--home-section-color) var(--home-first-wave-offset)
+  );
+}
+.home-oil > .home-watercolor-divider {
+  bottom: calc(100% - 1px - var(--home-first-wave-offset));
+}
+
+.home-product-stage {
+  position: relative;
+  container-type: inline-size;
+  min-height: 29.375rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 3rem 1rem 1.5rem;
+  isolation: isolate;
+  overflow: clip;
+}
+.home-product-wash {
+  position: absolute;
+  inset: 8% -2% 12%;
+  z-index: -1;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+.home-product-wash .wc-splash {
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+}
+.home-bottles {
+  --home-bottle-height: min(22.5rem, 78cqw);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.1rem;
+  width: 100%;
+  padding-top: 1.75rem;
+  padding-bottom: 2rem;
+}
+.home-bottle {
+  display: block;
+  flex-shrink: 0;
+  width: auto;
+  filter: drop-shadow(0.625rem 1rem 0.875rem #29332130);
+  transition: transform 350ms;
+}
+.home-bottle-075 {
+  height: calc(var(--home-bottle-height) * 0.9);
+  transform: rotate(-5deg);
+}
+.home-bottle-2l {
+  height: var(--home-bottle-height);
+  position: relative;
+  z-index: 1;
+}
+.home-bottle-5l {
+  height: calc(var(--home-bottle-height) * 0.933333);
+  transform: rotate(4deg);
+}
+
+.home-history {
+  --home-section-color: var(--cream);
+  --home-edge-wash: var(--gold-light);
+  --home-stack-top: 1rem;
+  --home-stack-bottom: 1.25rem;
+  /* Lifts the copy and photos. The same space moves to the bottom, so the
+     section height and the watercolor stain stay where they are. */
+  --home-history-lift: clamp(1.5rem, 3vw, 3rem);
+  background: var(--home-section-color);
+}
+.home-page .home-history.home-section {
+  padding-top: max(
+    1rem,
+    calc(clamp(4rem, 7vw, 7rem) * var(--home-section-scale, 1) - var(--home-history-lift))
+  );
+  padding-bottom: calc(
+    clamp(4rem, 7vw, 7rem) * var(--home-section-scale, 1) + var(--home-history-lift)
+  );
+}
+.home-history .home-split {
+  grid-template-columns: 0.9fr 1.1fr;
+}
+/* Kicker lines up with the top of the front photo, the link with its bottom. */
+@media (min-width: 991px) {
+  .home-history .home-split {
+    align-items: stretch;
+    column-gap: 4rem;
+  }
+  .home-history .home-copy {
+    max-width: 33.75rem;
+    display: flex;
+    flex-direction: column;
+    /* 1.25rem + 3.5rem is the caption strip and the counter under the photo. */
+    padding-block: var(--home-stack-top) calc(var(--home-stack-bottom) + 3.5rem);
+  }
+  .home-history .home-copy .home-text-link {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+}
+.home-album {
+  min-width: 0;
+}
+/* The stack sits beside the copy here, so it needs no space above it. */
+.home-album .postcard-pile-scene {
+  margin-top: 0;
+  padding-top: 0;
+}
+.home-contact {
+  --home-section-color: #eeeddf;
+  --home-edge-wash: var(--olive-pale);
+  position: relative;
+  background: var(--home-section-color);
+  min-height: 30rem;
+  padding-block: clamp(1rem, 1.5vw, 1.5rem) 4rem;
+}
+.home-contact-inner {
+  position: relative;
+  z-index: 2;
+  /* Pull the copy up into the watercolor edge above the section. */
+  margin-top: -1.5rem;
+  pointer-events: none;
+}
+.home-contact .home-copy {
+  width: 43%;
+  max-width: 38.125rem;
+  pointer-events: auto;
+}
+.home-page .home-contact .home-kicker {
+  margin-bottom: 1rem;
+}
+.home-page .home-contact h2 {
+  margin-bottom: 0;
+}
+.home-page .home-contact .home-description {
+  margin-bottom: 0;
+}
+.home-contact-actions {
+  display: grid;
+  /* Clear space between the heading, the visit block and the contact block. */
+  gap: 2rem;
+  margin-top: 2.25rem;
+}
+.home-contact-action {
+  display: grid;
+  justify-items: start;
+}
+/* The directions link is a button, so drop the native button chrome. */
+.home-contact-action button.home-text-link {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+/* Tighter links so both blocks fit above the watercolor edge. */
+.home-contact-action .home-text-link {
+  padding-block: 0.2rem;
+}
+.home-contact-action .home-text-link::after {
+  bottom: 0.05rem;
+}
+/* The address and "Como chegar" form one button: address on top, link below. */
+.home-contact-directions {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  text-align: left;
+}
+.home-contact-address {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--olive);
+}
+.home-contact-directions-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+/* The underline spans only "Como chegar" and its arrow, not the address. */
+.home-contact-directions::after {
+  display: none;
+}
+.home-contact-directions-label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -4px;
+  bottom: -0.15rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.home-contact-directions:is(:hover, :focus-visible) .home-contact-directions-label::after {
+  opacity: 1;
+}
+.home-contact-directions:is(:hover, :focus-visible) svg {
+  transform: translateX(0.25rem);
+}
+@media (max-width: 990px) {
+  .home-contact { min-height: 0; }
+  .home-contact .home-copy { width: 100%; }
+  /* The map no longer sits beside the copy, so the copy starts below the
+     wave with the same space as the history section. */
+  .home-page .home-contact.home-section { padding-top: 2.5rem; }
+  .home-contact-inner { margin-top: 0; }
+  /* Taller tap area for the contact links; the negative margin keeps the
+     visible spacing. */
+  .home-contact-action .home-text-link {
+    padding-block: 0.6rem;
+    margin-block: -0.4rem;
+  }
+  .home-contact-action .home-text-link::after {
+    bottom: 0.45rem;
+  }
+}
+.home-contact-place {
+  font-size: 1.1rem;
+  color: var(--olive);
+  margin-bottom: 0.5rem;
+}
+.home-contact-phone {
+  color: var(--olive);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.home-contact-phone:hover {
+  color: var(--olive-light);
+}
+/* Keeps hyphenated words such as "envie-nos" on one line. */
+.home-nowrap {
+  white-space: nowrap;
+}
+
+.home-page .home-copy > :is(h2, p) {
+  margin-bottom: calc(1.5rem * var(--home-text-gap-scale, 1));
+}
+.home-page .hero-title {
+  margin-bottom: calc(2rem * var(--home-text-gap-scale, 1));
+}
+.home-page .hero-subtitle {
+  margin-bottom: calc(3rem * var(--home-text-gap-scale, 1));
+}
+.home-page
+  :is(
+    .home-kicker,
+    .home-content-note,
+    .home-placeholder-note,
+    .home-contact-place
+  ) {
+  font-size: calc(var(--home-body-size, 1.1rem) * 0.8);
+  line-height: var(--home-body-line, 1.6);
+  letter-spacing: var(--home-body-letter, 0em);
+}
+.home-page :is(.home-copy, .hero-left) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  .home-page .home-button:hover {
+    background: #263b22;
+    color: var(--white);
+  }
+  /* The outline button fills with the olive-oil gold. Dark text keeps the
+     label readable on the light gold. */
+  .home-page .home-button-outline:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+  .home-page .home-button:hover svg {
+    transform: rotate(45deg);
+  }
+  .home-product-stage:hover .home-bottle-075 {
+    transform: translateY(-4px) rotate(-8deg);
+  }
+  .home-product-stage:hover .home-bottle-2l {
+    transform: translateY(-7px);
+  }
+  .home-product-stage:hover .home-bottle-5l {
+    transform: translateY(-4px) rotate(7deg);
+  }
+}
+
+@media (max-width: 990px) {
+  .home-container {
+    width: calc(100% - 3rem);
+  }
+  .home-page { --home-content-left: 1.5rem; }
+  .home-page .home-oil .home-copy {
+    padding-left: max(0px, calc(var(--site-content-left) - var(--home-content-left)));
+  }
+  .home-split,
+  .home-history .home-split {
+    grid-template-columns: 1fr;
+    gap: calc(2.5rem * var(--home-gap-scale, 1));
+  }
+  .home-copy {
+    max-width: 36.25rem;
+  }
+  /* No space above the bottles: the copy sits above them here, and the
+     grid gap already separates the two. */
+  .home-product-stage {
+    min-height: 0;
+    padding-top: 0.5rem;
+  }
+  .home-bottles {
+    padding-top: 0;
+    padding-bottom: 1rem;
+  }
+  .home-oil .home-copy {
+    grid-row: 1;
+  }
+  .home-album {
+    width: 100%;
+    max-width: 37.5rem;
+    justify-self: center;
+  }
+  .home-contact-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .home-page .hero-img-wrap {
+    min-height: 21.875rem;
+  }
+  .home-page .hero-right {
+    min-height: 24.375rem;
+  }
+  /* The painting keeps a soft top edge only. It runs down under the next
+     section's wave, so the wave is its bottom edge. */
+  .home-page .hero-img-wrap {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 12%);
+    height: calc(100% + 1.5rem);
+  }
+  .home-page .hero {
+    overflow: clip visible;
+  }
+  /* Let the painting show above the wave line instead of a cream band. */
+  .home-page .home-oil {
+    background: linear-gradient(
+      to bottom,
+      transparent 0 var(--home-first-wave-offset),
+      var(--home-section-color) var(--home-first-wave-offset)
+    );
+  }
+  /* Start the stain below the section edge so its top is not cut flat. */
+  .home-history-pigment {
+    top: 2rem;
+  }
+}
+
+@media (max-width: 528px) {
+  .home-page { --home-content-left: 1.25rem; }
+  .home-container {
+    width: calc(100% - 2.5rem);
+  }
+  .home-page .hero-title {
+    font-size: calc(clamp(2.5rem, 10.5vw, 3.5rem) * var(--home-hero-scale, 1));
+  }
+  .home-page .hero-cta .home-button {
+    width: 100%;
+  }
+  .home-page h2 {
+    font-size: calc(2.25rem * var(--home-heading-scale, 1));
+  }
+  .home-bottle-075 {
+    height: calc(var(--home-bottle-height) * 0.892857);
+  }
+  .home-bottle-2l {
+    height: var(--home-bottle-height);
+  }
+  .home-bottle-5l {
+    height: calc(var(--home-bottle-height) * 0.928571);
+  }
+  .home-bottles {
+    --home-bottle-height: min(16.8rem, 78cqw);
+    gap: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page *,
+  .home-page *::before,
+  .home-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .home-page
+    :is(
+      .hero-eyebrow,
+      .hero-title,
+      .hero-subtitle,
+      .hero-cta,
+      .hero-img-wrap,
+      .reveal
+    ) {
+    opacity: 1;
+    transform: none;
+  }
+}

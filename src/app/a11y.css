@@ -1,0 +1,42 @@
+/* Accessibility rules that apply on every page. Imported after globals.css
+   in the root layout, so these rules win over the base rules they adjust. */
+
+/* Hidden above the page until a keyboard user tabs to it. */
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 10000;
+    padding: 0.6rem 1rem;
+    border-radius: 0.25rem;
+    background: var(--olive);
+    color: var(--cream);
+    font-family: var(--brand-body);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+.skip-link:focus {
+    transform: none;
+    outline: 0.125rem solid var(--gold);
+    outline-offset: 0.125rem;
+}
+/* The skip link moves focus to main. Main needs no ring of its own. */
+#main-content:focus {
+    outline: none;
+}
+
+/* With reduced motion, content shows in place and the page jumps on anchor
+   links. Home and product have their own rules; this covers every page. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .reveal,
+    .reveal-paint {
+        opacity: 1;
+        transform: none;
+        clip-path: none;
+        transition: none;
+    }
+}

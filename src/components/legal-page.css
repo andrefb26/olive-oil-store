@@ -1,0 +1,88 @@
+/* Terms and privacy pages. Type and colours follow the contact page (app/contact/contact.css).
+   Page CSS stays loaded after navigation, so every rule is scoped here. */
+.legal-page {
+  font: 400 0.9375rem/1.75 var(--brand-body);
+  color: var(--ink);
+  padding-top: calc(4.5rem + 1.25rem);
+  padding-bottom: 6rem;
+}
+.legal-container {
+  /* Same side spacing as the nav, home hero and footer (content-alignment.css). */
+  width: calc(
+    min(100%, var(--site-content-max)) - 2 * var(--site-content-gutter)
+  );
+  margin-inline: auto;
+}
+.legal-page :is(h1, h2) {
+  font-family: var(--brand-heading);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.legal-page h1 {
+  font-size: clamp(2.75rem, 5.5vw, 4.75rem);
+  margin: 0 0 2.5rem;
+}
+.legal-page section {
+  max-width: 68ch;
+  margin-top: 2.5rem;
+}
+.legal-page h2 {
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  color: var(--olive);
+  margin: 0 0 0.75rem;
+  /* Clears the fixed nav when a link jumps to a section. */
+  scroll-margin-top: 6rem;
+}
+.legal-page p {
+  margin: 0 0 1rem;
+  color: var(--ink-light);
+}
+.legal-page a {
+  color: var(--olive);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+.legal-page a:focus-visible {
+  outline: 0.1875rem solid var(--olive-light);
+  outline-offset: 0.3125rem;
+}
+/* A form to copy or print, set apart from the legal text on a card. */
+.legal-form {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid color-mix(in srgb, var(--olive) 20%, transparent);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, white 45%, transparent);
+}
+/* One field per row. Each line fills what its label leaves, so the lines
+   end at the same right edge. */
+.legal-page .legal-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.legal-page .legal-field:last-child {
+  margin-bottom: 0;
+}
+.legal-blank {
+  flex: 1 1 6rem;
+  height: 1.1em;
+  border-bottom: 1px solid currentColor;
+}
+.legal-page .cookie-preferences-button {
+  color: var(--olive);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.legal-page .cookie-preferences-button:focus-visible {
+  outline: 0.1875rem solid var(--olive-light);
+  outline-offset: 0.3125rem;
+}
+.legal-page .legal-date {
+  max-width: 68ch;
+  margin-top: 2.5rem;
+}

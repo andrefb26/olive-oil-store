@@ -1,0 +1,147 @@
+/* Same type, spacing and colours as the product page (product.css). */
+.story-page {
+  font: 400 0.9375rem/1.75 var(--brand-body);
+  color: var(--ink);
+  overflow: clip;
+}
+.story-container {
+  /* Same side spacing as the nav, home hero and footer (content-alignment.css). */
+  width: calc(
+    min(100%, var(--site-content-max)) - 2 * var(--site-content-gutter)
+  );
+  margin-inline: auto;
+}
+.story-page h1 {
+  font-family: var(--brand-heading);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.story-page p {
+  margin: 0;
+}
+.story-page a:focus-visible {
+  outline: 0.1875rem solid var(--olive-light);
+  outline-offset: 0.3125rem;
+}
+.story-intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  column-gap: 2rem;
+  grid-template-areas: "copy art";
+  align-items: center;
+  padding-top: calc(4.5rem + 2rem);
+  padding-bottom: 2.5rem;
+}
+.story-intro-copy {
+  grid-area: copy;
+  position: relative;
+  z-index: 1;
+}
+.story-intro h1 {
+  font-size: clamp(3.5rem, 6.7vw, 6.8rem);
+  line-height: 1.01;
+  margin: 0 0 2.2rem;
+}
+.story-intro h1 em {
+  font-style: normal;
+  color: var(--olive);
+}
+.story-intro-copy > p {
+  max-width: 50ch;
+  color: var(--ink-light);
+}
+/* Watercolour house beside the text, faded like the home hero image. */
+.story-intro-art {
+  grid-area: art;
+  /* Starts beside the heading and runs a little past the content edge. */
+  width: calc(100% + 4rem);
+  max-width: none;
+  height: auto;
+  margin-right: -4rem;
+  /* The painting sits on white paper. Multiply blends the paper into the cream page. */
+  mix-blend-mode: multiply;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 12%, black 97%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  mask-composite: intersect;
+  pointer-events: none;
+  user-select: none;
+}
+.story-timeline {
+  padding-block: 2rem 1rem;
+  scroll-margin-top: 4.5rem;
+}
+@media (max-width: 770px) {
+  .story-intro {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "art";
+    padding-top: 6rem;
+    padding-bottom: 1rem;
+  }
+  .story-intro h1 {
+    font-size: clamp(3.2rem, 12vw, 5rem);
+  }
+  .story-intro-art {
+    width: 100%;
+    margin: 1.5rem 0 0;
+  }
+}
+/* Source credit at the end of a milestone. */
+/* Source credit, on its own line below the milestone text. */
+.story-page .tl-credit {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+.story-page .tl-credit a {
+  color: var(--olive);
+  text-underline-offset: 0.25rem;
+}
+/* Even line lengths, so a heading or credit does not end on one word. */
+.story-page .tl-title,
+.story-page .tl-credit {
+  text-wrap: balance;
+}
+/* All cards in a pile have the height of the tallest one. A two-line caption
+   no longer lets the card behind it show below the top card. */
+.story-page .pile-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.story-page .pile-card .postcard-bar {
+  flex: 1;
+}
+/* Single-column timeline (globals.css switches at 990px). */
+@media (max-width: 990px) {
+  /* The spine starts just above the first year, close to the house painting. */
+  .story-timeline {
+    padding-top: 0.5rem;
+    /* Clear the footer wave (same height as .footer-wave) plus a gap. */
+    padding-bottom: calc(clamp(3rem, 6vw, 5.625rem) + 2rem);
+  }
+  .story-page .timeline {
+    padding-block: 1.5rem 2.5rem;
+  }
+  .story-page .timeline-item:last-child {
+    margin-bottom: 0;
+  }
+  /* The active milestone grows from its left edge, so its text stays on the
+     same line as the other milestones. */
+  .story-page .tl-content {
+    transform-origin: left top;
+  }
+  /* The watercolour bloom sits behind the year, not across the whole column. */
+  .story-page .tl-year {
+    width: fit-content;
+  }
+  /* The pile keeps its padding for the tilted cards, but the cards line up
+     with the text column, like the single postcard. */
+  .story-page .postcard-pile {
+    margin-inline: -0.625rem;
+  }
+}

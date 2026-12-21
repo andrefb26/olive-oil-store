@@ -1,0 +1,470 @@
+/* Type, spacing and controls follow the product page (product/product.css).
+   Page CSS stays loaded after navigation, so every rule is scoped here. */
+.contact-page {
+  font: 400 0.9375rem/1.75 var(--brand-body);
+  color: var(--ink);
+  overflow: clip;
+  --contact-rule: color-mix(in srgb, var(--olive) 20%, transparent);
+}
+.contact-container {
+  /* Same side spacing as the nav, home hero and footer (content-alignment.css). */
+  width: calc(
+    min(100%, var(--site-content-max)) - 2 * var(--site-content-gutter)
+  );
+  margin-inline: auto;
+}
+.contact-page :is(h1, h2) {
+  font-family: var(--brand-heading);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.contact-page p {
+  margin: 0;
+}
+.contact-page :is(button, a, summary):focus-visible {
+  outline: 0.1875rem solid var(--olive-light);
+  outline-offset: 0.3125rem;
+}
+.contact-page .contact-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 600;
+}
+
+/* The first screen ends below the fold, so the edge of the next section
+   is out of view on load, as on the home and product pages.
+   The extra height is the edge height (.contact-visit::before). */
+.contact-first-screen {
+  min-height: calc(100svh + 1.875rem);
+}
+
+/* Intro */
+.contact-intro {
+  position: relative;
+  padding-top: calc(4.5rem + 1.25rem);
+  padding-bottom: 1.75rem;
+}
+.contact-intro > :not(.contact-intro-wash) {
+  position: relative;
+  z-index: 1;
+}
+.contact-intro-wash .wc-splash {
+  top: 2rem;
+  /* Bleed past the container to the screen edge. */
+  right: calc((100% - 100vw) / 2 - 6rem);
+  width: min(38.75rem, 80vw);
+  height: auto;
+  opacity: 1;
+}
+.contact-intro h1 {
+  font-size: clamp(2.8rem, 4.8vw, 4.8rem);
+  line-height: 1.05;
+  margin: 0 0 1rem;
+}
+.contact-intro h1 em {
+  font-style: normal;
+  color: var(--olive);
+}
+.contact-lede {
+  max-width: 49ch;
+  color: var(--ink-light);
+}
+
+/* Form and details */
+.contact-main {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: start;
+  padding-bottom: 7rem;
+}
+.contact-form {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+.contact-field {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+}
+.contact-field label {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 600;
+}
+.contact-field :is(input, textarea) {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--contact-rule);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+  transition: border-color 200ms;
+}
+.contact-field :is(input, textarea)::placeholder {
+  color: var(--ink-muted);
+}
+/* Focus shows on the field border, not with an outer outline. */
+.contact-field :is(input, textarea):focus {
+  outline: none;
+  border-color: var(--olive);
+}
+.contact-note {
+  padding-left: 1rem;
+  border-left: 0.125rem solid var(--gold);
+  color: var(--ink-light);
+  font-size: 0.85rem;
+}
+.contact-page .contact-note-label {
+  margin-bottom: 0.2rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 600;
+}
+/* The note and the button share one row, so the whole form fits the first screen. */
+.contact-form-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: 0.3rem;
+}
+.contact-button {
+  flex: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.1rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.15rem;
+  border: 0;
+  background: var(--olive);
+  color: var(--cream);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.contact-button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+.contact-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.contact-status:empty {
+  display: none;
+}
+.contact-status {
+  justify-self: end;
+  font-size: 0.85rem;
+  color: var(--olive);
+}
+.contact-status:is([data-status="invalid"], [data-status="limited"], [data-status="error"]) {
+  color: oklch(48% 0.14 30);
+}
+.contact-button:hover:not(:disabled) {
+  background: var(--olive-light);
+}
+.contact-button svg {
+  flex: none;
+  transition: transform 250ms ease;
+}
+/* The paper plane tilts up, as if it takes off. */
+.contact-button:is(:hover, :focus-visible) svg {
+  transform: rotate(-35deg);
+}
+.contact-details {
+  margin: 0;
+  border-top: 1px solid var(--contact-rule);
+}
+.contact-details > div {
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--contact-rule);
+}
+.contact-details dt {
+  margin-bottom: 0.4rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 600;
+}
+.contact-details dd {
+  display: grid;
+  justify-items: start;
+  margin: 0;
+  font: 400 1.2rem/1.45 var(--brand-heading);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.contact-details a {
+  color: inherit;
+  text-decoration: none;
+}
+.contact-details .contact-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.contact-social svg {
+  flex: none;
+  color: var(--olive);
+}
+.contact-details a:hover {
+  color: var(--olive);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3125rem;
+}
+
+/* Visit: same composition as the home contact section, with the map on the right. */
+.contact-visit {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(4rem, 7vw, 7rem);
+  background: var(--white);
+}
+/* Rough paper edge above each section, as on the product page
+   (product.css .oil-stories). */
+.contact-visit::before,
+.contact-faq::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 0.5rem);
+  left: 0;
+  right: 0;
+  height: 1.875rem;
+  background: inherit;
+  mask-image: url("/images/stories-edge.svg");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+/* Mirror the FAQ edge so it differs from the visit edge. */
+.contact-faq::before {
+  transform: scaleX(-1);
+}
+.contact-visit-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+/* The map is a framed rectangle here, with the same rough paper edge as the
+   product page photos (product.css .oil-uses-media). */
+.contact-visit .home-map {
+  position: relative;
+  inset: auto;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  margin: 0;
+  clip-path: none;
+  mask-image: url("/images/uses/photo-mask.svg");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.contact-visit .home-map-canvas {
+  inset: 0;
+  mask-image: none;
+}
+.contact-visit .home-map-link {
+  inset: 0;
+}
+.contact-visit .maplibregl-ctrl-bottom-right {
+  margin: 0 0.875rem 1.375rem 0;
+}
+/* The map is flat here, so the pulse is a circle instead of a tilted ellipse.
+   It stays centred on the pin tip. */
+.contact-visit .home-map-pin-pulse {
+  width: 2.5rem;
+  height: 2.5rem;
+  bottom: -20px;
+}
+.contact-visit .home-map-credits {
+  top: 1.125rem;
+  right: 1.125rem;
+  max-width: calc(100% - 2.25rem);
+}
+.contact-visit h2 {
+  font-size: clamp(2.5rem, 4.3vw, 4rem);
+  color: var(--olive);
+  margin: 1rem 0;
+}
+.contact-visit address {
+  font-style: normal;
+  color: var(--ink-light);
+}
+/* Same link as "Como chegar" on the home page (home.css .home-text-link). */
+.contact-text-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.75rem 0 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--olive);
+  font: 500 var(--home-body-size, 0.9375rem)/1.5 var(--brand-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 200ms;
+}
+.contact-text-link svg {
+  flex-shrink: 0;
+  transition: transform 200ms;
+}
+.contact-text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -4px;
+  bottom: 0.45rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.contact-text-link:is(:hover, :focus-visible) {
+  color: var(--olive-light);
+}
+.contact-text-link:is(:hover, :focus-visible) svg {
+  transform: translateX(0.25rem);
+}
+.contact-text-link:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+/* FAQ */
+.contact-faq {
+  position: relative;
+  padding-block: clamp(3rem, 6vw, 6rem) clamp(6rem, 9vw, 8.5rem);
+  /* Cream sits between the white map section and the warmer footer. */
+  background: var(--cream);
+}
+.contact-faq-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+.contact-faq-intro h2 {
+  margin: 0 0 1rem;
+  color: var(--olive);
+  font-size: clamp(2.3rem, 3.5vw, 3.5rem);
+}
+.contact-faq-intro > p:last-child {
+  max-width: 34ch;
+  color: var(--ink-light);
+}
+.contact-faq-list {
+  border-top: 1px solid var(--contact-rule);
+}
+.contact-faq-item {
+  border-bottom: 1px solid var(--contact-rule);
+}
+.contact-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 2.75rem;
+  padding-block: 1.35rem;
+  color: var(--ink);
+  font: 400 clamp(1.2rem, 1.7vw, 1.45rem)/1.35 var(--brand-heading);
+  cursor: pointer;
+  list-style: none;
+}
+.contact-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+/* Balanced lines, so a question does not end on one short word on phones. */
+.contact-faq-item summary span {
+  text-wrap: balance;
+}
+.contact-faq-item summary:hover {
+  color: var(--olive);
+}
+.contact-faq-item summary svg {
+  flex: none;
+  color: var(--olive);
+  transition: transform 200ms;
+}
+.contact-faq-item[open] summary svg {
+  transform: rotate(180deg);
+}
+.contact-faq-answer {
+  padding: 0 2.5rem 1.5rem 0;
+  color: var(--ink-light);
+}
+.contact-faq-answer p {
+  max-width: 65ch;
+}
+.contact-faq-answer p + p {
+  margin-top: 0.75rem;
+}
+.contact-faq-answer p a {
+  color: var(--olive);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25rem;
+}
+.contact-faq-answer p a:hover {
+  color: var(--olive-light);
+}
+
+@media (max-width: 990px) {
+  .contact-main {
+    grid-template-columns: 1fr;
+    padding-bottom: 5rem;
+  }
+  .contact-form-end {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  /* The note keeps the left content edge; only the button sits on the right. */
+  .contact-form-end .contact-button {
+    align-self: flex-end;
+  }
+  .contact-visit-inner,
+  .contact-faq-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+@media (max-width: 770px) {
+  .contact-intro {
+    padding-bottom: 2.5rem;
+  }
+  .contact-intro h1 {
+    font-size: clamp(2.6rem, 10vw, 3.6rem);
+  }
+  /* Each phone and social link gets a 44px tap target. The negative
+     margin keeps the row height the same as the rows without links. */
+  .contact-details dd:has(> a) {
+    margin-block: -0.375rem;
+  }
+  .contact-details dd > a {
+    padding-block: 0.375rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-page * {
+    transition: none !important;
+  }
+}

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Placeholder product image, 500 ml">
-<rect width="600" height="600" fill="#f3f1ec"/>
-<rect x="255" y="90" width="90" height="70" rx="10" fill="#3b4252"/>
-<path d="M230 160 H370 Q400 200 400 260 V500 Q400 520 380 520 H220 Q200 520 200 500 V260 Q200 200 230 160Z" fill="#b08d2c"/>
-<rect x="220" y="320" width="160" height="110" rx="8" fill="#ffffff" opacity="0.9"/>
-<g transform="translate(300 385)"><text y="0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#3b4252">500 ml</text></g>
-<text x="300" y="570" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#8a8a8a">Placeholder image</text>
-</svg>

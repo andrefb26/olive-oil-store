@@ -1,0 +1,1394 @@
+.oil-page {
+  font: 400 0.9375rem/1.75 var(--brand-body);
+  color: var(--ink);
+  overflow: clip;
+  --oil-rule: color-mix(in srgb, var(--olive) 20%, transparent);
+}
+.oil-container {
+  /* Same side spacing as the nav, home hero and footer (content-alignment.css). */
+  width: calc(
+    min(100%, var(--site-content-max)) - 2 * var(--site-content-gutter)
+  );
+  margin-inline: auto;
+}
+.oil-page :is(h1, h2, h3) {
+  font-family: var(--brand-heading);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.oil-page h2 {
+  font-size: clamp(2.5rem, 4.3vw, 4rem);
+}
+.oil-page h3 {
+  font-size: clamp(2rem, 3.3vw, 3.1rem);
+}
+.oil-page p {
+  margin: 0;
+}
+.oil-page :is(button, a):focus-visible {
+  outline: 0.1875rem solid var(--olive-light);
+  outline-offset: 0.3125rem;
+}
+.oil-page button {
+  cursor: pointer;
+  font-family: inherit;
+}
+.oil-page button:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+.oil-page .oil-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 600;
+}
+.oil-intro {
+  /* First screen: the gap under the fixed nav matches the gap under the
+     product cards. --oil-card-h is the height of a card's image panel. */
+  --oil-first-gap: 1.75rem;
+  --oil-card-h: 25.375rem;
+  --oil-nav-h: 4.5rem;
+  display: flex;
+  flex-direction: column;
+  /* Equal space above the headline and below the intro line. */
+  padding-top: calc(var(--oil-nav-h) + var(--oil-first-gap) - 0.05rem);
+  padding-bottom: 2.45rem;
+  min-height: calc(100svh - var(--oil-card-h) - var(--oil-first-gap));
+}
+.oil-intro :is(h1, h2) {
+  font-size: clamp(3.5rem, 6.7vw, 6.8rem);
+  margin: 0 0 2.2rem;
+  line-height: 1.01;
+}
+.oil-intro-bottom {
+  margin-top: auto;
+}
+.oil-intro {
+  position: relative;
+}
+.oil-intro > :not(.oil-intro-branch) {
+  position: relative;
+  z-index: 1;
+}
+/* Watercolour branch in the background, growing in from the top right. */
+.oil-intro-branch {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--oil-nav-h) - 1.5rem);
+  /* Bleed past the container to the screen edge. */
+  right: calc((100% - 100vw) / 2);
+  width: min(53vw, 56.25rem);
+  height: auto;
+  opacity: 0.45;
+  pointer-events: none;
+  user-select: none;
+}
+.oil-intro :is(h1, h2) em {
+  font-style: normal;
+  color: var(--olive);
+}
+.oil-intro-bottom {
+  display: flex;
+  justify-content: space-between;
+  /* Line up the link text with the intro line. The link box is taller than
+     its text, so aligning box bottoms put its text higher. */
+  align-items: last baseline;
+  gap: 2rem;
+}
+.oil-intro-bottom > p {
+  max-width: 49ch;
+  color: var(--ink-light);
+}
+.oil-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  color: var(--olive);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.oil-text-link svg {
+  transition: transform 200ms;
+}
+.oil-text-link:hover svg {
+  transform: translate(0.125rem, -2px);
+}
+/* The scroll-down link points down, so its arrow moves down. */
+.oil-intro .oil-text-link {
+  flex: none;
+  align-items: baseline;
+  white-space: nowrap;
+}
+/* Sit the arrow tip on the text baseline. */
+.oil-intro .oil-text-link svg {
+  position: relative;
+  top: calc(0.1em + 0.1094rem);
+  align-self: baseline;
+}
+.oil-intro .oil-text-link:hover svg,
+.oil-intro .oil-text-link:focus-visible svg {
+  transform: translateY(0.25rem);
+}
+.oil-text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3125rem;
+}
+.oil-products {
+  padding-top: 0;
+  padding-bottom: 1.5rem;
+}
+.oil-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.oil-product-image {
+  position: relative;
+  padding: 3rem 1.5rem 1.6rem;
+  background: #eeeede;
+  min-height: 21.875rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.oil-product-image-1 {
+  background: #e4e8d8;
+}
+.oil-product-image-2 {
+  background: #eee4cf;
+}
+.oil-product-index {
+  position: absolute;
+  top: 1.15rem;
+  left: 1.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+.oil-placeholder {
+  min-height: 13.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  text-align: center;
+  color: var(--olive);
+  padding: 2rem;
+  border: 1px dashed color-mix(in srgb, var(--olive) 22%, transparent);
+  background: color-mix(in srgb, var(--white) 15%, transparent);
+}
+.oil-placeholder-type {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+.oil-placeholder p {
+  max-width: 32ch;
+  font-size: 0.75rem;
+  line-height: 1.65;
+  color: var(--ink-light);
+}
+.oil-placeholder-art {
+  border-radius: 48% 44% 46% 42% / 44% 48% 40% 46%;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    color-mix(in srgb, var(--gold-light) 18%, transparent),
+    transparent 72%
+  );
+}
+.oil-product-image .oil-placeholder {
+  flex: 1;
+  border: 0;
+  background: none;
+  padding: 1rem;
+}
+.oil-product-photo {
+  position: relative;
+  flex: 1;
+  min-height: 16.25rem;
+  margin-bottom: 1rem;
+}
+.oil-product-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Files are cropped tight to the product, so every product shares the
+     same top and bottom line. */
+  object-position: center bottom;
+  /* Slow, symmetric ease-in-out so the fade has no abrupt start or end. */
+  transition: opacity 900ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+/* The front photo fades in on top of the angled one while the angled one
+   fades out, so the angled photo (wider, with its own shadow) never shows
+   around the front one. The photos have transparent backgrounds, so the
+   card tint shows through without a blend mode. */
+.oil-product-photo-hover {
+  z-index: 2;
+  opacity: 0;
+}
+/* The angled photo stays solid under the front one for the first half of the
+   fade, so the card tint never shows through the product mid-swap. */
+.oil-product-photo-rest {
+  transition-duration: 450ms;
+}
+.oil-product-card:hover .oil-product-photo-hover,
+.oil-product-card:focus-within .oil-product-photo-hover,
+.oil-product-photo[data-view="front"] .oil-product-photo-hover {
+  opacity: 1;
+}
+.oil-product-card:hover .oil-product-photo-rest,
+.oil-product-card:focus-within .oil-product-photo-rest,
+.oil-product-photo[data-view="front"] .oil-product-photo-rest {
+  opacity: 0;
+  transition-delay: 450ms;
+}
+.oil-size {
+  font: 400 3.5rem/1 var(--brand-heading);
+  color: var(--olive);
+  letter-spacing: -0.045em;
+}
+/* Cards stretch to the tallest one in the row; the description takes up the
+   slack so the price rows line up across cards. */
+/* Rows shared across the cards (image, copy, facts): opening one card's
+   facts grows only the last row, so prices and buttons stay level. */
+.oil-product-card {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.oil-product-copy {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 0.2rem 0;
+}
+.oil-product-copy > p {
+  flex-grow: 1;
+}
+.oil-product-copy h2 {
+  font-size: clamp(1.65rem, 2.2vw, 2.2rem);
+  margin: 0 0 0.8rem;
+}
+.oil-product-copy p {
+  min-height: 5.25em;
+  max-width: 35ch;
+  color: var(--ink-light);
+  font-size: 0.9rem;
+}
+.oil-product-copy .oil-text-link {
+  margin-top: 0.65rem;
+}
+.oil-facts {
+  align-self: start;
+  margin: 1rem 0.2rem 0;
+  border-top: 1px solid var(--oil-rule);
+  padding-top: 0.7rem;
+  font-size: 0.85rem;
+  color: var(--ink-light);
+}
+.oil-facts summary {
+  cursor: pointer;
+  color: var(--olive);
+  font-weight: 600;
+}
+.oil-facts p {
+  min-height: 0;
+  max-width: none;
+  margin: 0.6rem 0 0;
+  font-size: inherit;
+}
+.oil-facts table {
+  width: 100%;
+  margin-top: 0.6rem;
+  border-collapse: collapse;
+}
+.oil-facts caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.3rem;
+}
+.oil-facts th,
+.oil-facts td {
+  padding: 0.15rem 0;
+  border-bottom: 1px solid var(--oil-rule);
+  font-weight: 400;
+  text-align: left;
+}
+.oil-facts td {
+  text-align: right;
+}
+.oil-product-footnote {
+  text-align: center;
+  color: var(--ink-light);
+  font: italic 1.3rem var(--brand-heading);
+  padding-top: 3rem;
+}
+.oil-section {
+  padding-block: clamp(4rem, 7vw, 6.5rem);
+}
+/* Holds the gold band behind the production section's top wave. */
+.oil-production-wrap {
+  position: relative;
+}
+.oil-production-edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Band thickness above the wave. */
+  transform: translateY(-9px);
+  pointer-events: none;
+}
+.oil-production {
+  position: relative;
+  /* The rough wave edges take about 10% at each end, so the section grows
+     past the viewport and the solid colour still fills the screen. */
+  --oil-process-view: calc(100svh - 4.5rem);
+  /* Fixed height: the steps never change the size of the section. */
+  height: calc(var(--oil-process-view) * 1.2);
+  min-height: 40rem;
+  /* Same tone as the illustration paper, so the artwork blends in. */
+  background: #f6ecdc;
+  mask-image: url("/images/process/section-mask.svg");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  padding-block: 0;
+  scroll-margin-top: calc(4.5rem - var(--oil-process-view) * 0.11);
+}
+.oil-page .home-watercolor-divider {
+  position: absolute;
+  left: 0;
+  top: -55px;
+  height: 4.375rem;
+  width: 100%;
+  pointer-events: none;
+}
+.oil-section-heading {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+.oil-section-heading h2 {
+  margin: 1rem 0;
+}
+.oil-section-heading > p:last-child {
+  color: var(--ink-light);
+}
+/* The section owns the artwork, so it reaches both wave boundaries. */
+.oil-process-content {
+  /* Moves the text and the artwork fade to the right by the same amount. */
+  --oil-process-shift: clamp(2.5rem, 6vw, 6rem);
+  position: static;
+  display: block;
+}
+.oil-process-scene {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: calc(57% - var(--site-content-left) * 0.14 + var(--oil-process-shift));
+}
+.oil-process-art-right .oil-process-scene {
+  left: auto;
+  right: 0;
+  width: calc(57% - var(--site-content-left) * 0.14);
+}
+/* Same directional fade as the home map, mirrored for left-side artwork. */
+.oil-process-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  --oil-art-mask: linear-gradient(
+    to left,
+    transparent,
+    #0003 9%,
+    #000b 24%,
+    black 38%
+  );
+  mask-image: var(--oil-art-mask);
+}
+.oil-process-art-right .oil-process-art {
+  --oil-art-mask: linear-gradient(
+    to right,
+    transparent,
+    #0003 9%,
+    #000b 24%,
+    black 38%
+  );
+}
+.oil-process-art img {
+  object-fit: cover;
+  object-position: left center;
+}
+/* Per-step shift (only steps with a "pull" value): the art grows past the left edge, so the subject moves left. */
+@media (min-width: 771px) {
+  .oil-process-art-left .oil-process-art-pulled img {
+    inset: 0 auto 0 calc(var(--oil-art-pull, 0%) * -1) !important;
+    width: calc(100% + var(--oil-art-pull, 0%)) !important;
+    max-width: none;
+  }
+}
+.oil-process-art-right .oil-process-art img {
+  object-position: right center;
+}
+.oil-process-art:has(img) {
+  background: none;
+}
+.oil-process-art-note {
+  position: absolute;
+  inset: 0 28% 0 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: var(--olive);
+}
+.oil-process-art-right .oil-process-art-note {
+  inset: 0 8% 0 28%;
+}
+.oil-process-art-note .oil-placeholder {
+  min-height: 0;
+  padding: 1.25rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.oil-art-size {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+.oil-art-direction {
+  font-size: 0.7rem;
+  padding: 0.5rem 1rem;
+}
+/* Reserved text area. Its position and size depend only on the screen,
+   so long or short step text never moves the layout. */
+.oil-process-copy-area {
+  --oil-process-shift: clamp(2.5rem, 6vw, 6rem);
+  --oil-container-w: calc(100% - 2 * var(--site-content-left));
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--oil-process-view) * 0.08 + clamp(2.5rem, 9vh, 6rem));
+  bottom: calc(var(--oil-process-view) * 0.12 + 7rem);
+  left: calc(
+    var(--site-content-left) + var(--oil-container-w) * 0.57 +
+      var(--oil-process-shift)
+  );
+  right: var(--site-content-left);
+  display: grid;
+  /* The track is as tall as the longest step and sits centred, so every
+     step starts at the same line. */
+  align-content: center;
+  align-items: start;
+}
+/* Large monitors: the text reaches into the right gutter, so lines run wider.
+   Laptops keep the text inside the content column, aligned with the cards. */
+@media (min-width: 1848px) {
+  .oil-process-copy-area {
+    right: calc(var(--site-content-left) - var(--site-content-gutter) * 1.25);
+  }
+}
+.oil-process-copy {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 400ms ease,
+    visibility 0s linear 400ms;
+}
+.oil-process-copy.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 400ms ease;
+}
+.oil-process-art-right .oil-process-copy {
+  margin-left: 0;
+  margin-right: auto;
+  padding-left: 0;
+}
+.oil-process-copy .oil-quality-draft {
+  margin-top: 1.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--oil-rule);
+  font-size: 0.7rem;
+}
+.oil-process-copy h3 {
+  margin: 1.3rem 0;
+  max-width: 24ch;
+  /* Capped by screen height so the longest step fits the reserved area. */
+  font-size: clamp(1.9rem, min(3.3vw, 5.4vh), 3.1rem);
+}
+.oil-process-copy > p {
+  text-align: justify;
+  hyphens: auto;
+  color: var(--ink-light);
+  font-size: clamp(0.8125rem, 1.75vh, 0.9375rem);
+  line-height: 1.7;
+}
+.oil-process-copy > p + p:not(.oil-quality-draft) {
+  margin-top: 0.9rem;
+}
+/* Pinned slightly above the visible bottom of the section. */
+.oil-process-controls {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--oil-process-view) * 0.12 + 1.5rem);
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  align-items: center;
+}
+.oil-step-list {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  min-width: 0;
+}
+.oil-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.125rem;
+  min-width: 3.125rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 1.875rem;
+  background: color-mix(in srgb, var(--cream) 88%, transparent);
+  backdrop-filter: blur(0.25rem);
+  color: var(--olive);
+  font-size: 0.8rem;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s;
+}
+.oil-step:not(.is-active):hover {
+  border-color: var(--gold);
+}
+.oil-step.is-active {
+  background: var(--olive);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+.oil-step.is-active .oil-step-label {
+  color: var(--cream);
+}
+.oil-step-label {
+  white-space: nowrap;
+}
+.oil-step.is-active {
+  position: relative;
+}
+/* The active pill is already marked by its fill and gold border. */
+.oil-page .oil-step.is-active:focus-visible {
+  outline: none;
+}
+/* Progress around the active step. It sits on the gold border. */
+.oil-step-timer {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 0.125rem);
+  height: calc(100% + 0.125rem);
+  /* Tailwind's base styles cap SVGs at 100% width. */
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+}
+.oil-step-timer-trail {
+  fill: none;
+  stroke: var(--gold-light);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0 1;
+}
+.oil-step-timer-dot {
+  opacity: 0;
+  fill: var(--gold-light);
+  filter: drop-shadow(0 0 0.1875rem color-mix(in srgb, var(--gold) 80%, transparent));
+}
+.oil-arrows {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.oil-arrows button {
+  width: 2.875rem;
+  height: 2.875rem;
+  border: 1px solid var(--oil-rule);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--olive);
+  transition: background-color 180ms;
+}
+.oil-arrows button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--olive) 10%, transparent);
+}
+.oil-everyday {
+  /* Vertical space under the section title and above the bars. */
+  --oil-uses-space: 1.25rem;
+  /* Horizontal space between the text and the photo. */
+  --oil-uses-gap: clamp(2rem, 3.5vw, 3.5rem);
+}
+/* The section title is styled as a kicker. */
+.oil-page .oil-everyday h2.oil-kicker {
+  margin: 0 0 var(--oil-uses-space);
+  font-family: var(--brand-body);
+  line-height: 1.75;
+}
+/* Row 1: text beside the photo. Row 2: progress bars under the text.
+   The text sits inside the photo height, and the bars start under it. */
+.oil-uses {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-areas:
+    "texts media"
+    "tabs .";
+  column-gap: var(--oil-uses-gap);
+  row-gap: var(--oil-uses-space);
+  align-items: start;
+}
+.oil-uses-copy {
+  display: contents;
+}
+/* All blocks share one grid cell, so the column keeps the height of the
+   longest block and nothing jumps when the text changes. */
+.oil-uses-texts {
+  grid-area: texts;
+  display: grid;
+  align-items: start;
+}
+.oil-uses-text {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.75rem);
+  visibility: hidden;
+  transition:
+    opacity 600ms ease,
+    transform 600ms ease,
+    visibility 0s 600ms;
+}
+.oil-uses-text[data-active] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 700ms ease 150ms,
+    transform 700ms ease 150ms;
+}
+.oil-uses-text h3 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+}
+.oil-uses-text p {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-light);
+  text-align: justify;
+  hyphens: auto;
+}
+.oil-page .oil-uses-text p + p {
+  margin-top: 0.6em;
+}
+.oil-uses-tabs {
+  grid-area: tabs;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.oil-page .oil-uses-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 0 0 0.6rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--ink-light);
+}
+.oil-uses-bar {
+  position: relative;
+  display: block;
+  height: 0.1875rem;
+  border-radius: 0.125rem;
+  overflow: hidden;
+  background: var(--oil-rule);
+}
+.oil-uses-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--olive);
+  transform-origin: left;
+}
+.oil-uses-fill.is-running {
+  animation: oil-uses-fill var(--oil-uses-step) linear both;
+}
+.oil-uses-tick {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  animation: oil-uses-tick var(--oil-uses-frame) linear;
+}
+@keyframes oil-uses-tick {
+  to {
+    opacity: 0;
+  }
+}
+.oil-uses[data-paused] :is(.oil-uses-fill.is-running, .oil-uses-tick) {
+  animation-play-state: paused;
+}
+@keyframes oil-uses-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.oil-uses-tab-label {
+  font-size: 0.68rem;
+  line-height: 1.75;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  transition: color 300ms;
+}
+.oil-uses-tab[aria-current] .oil-uses-tab-label,
+.oil-uses-tab:hover .oil-uses-tab-label {
+  color: var(--olive);
+}
+/* The photo starts at the top of the section title:
+   0.68rem font x 1.75 line height + the space under the title. */
+.oil-uses-media {
+  grid-area: media;
+  position: relative;
+  aspect-ratio: 5 / 4;
+  height: auto;
+  margin-top: calc(-1 * (0.68rem * 1.75 + var(--oil-uses-space)));
+  overflow: hidden;
+  /* Rough paper edge with small waves, like the production section. */
+  mask-image: url("/images/uses/photo-mask.svg");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.oil-uses-image {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 900ms ease,
+    transform 7s ease-out;
+}
+.oil-uses-image[data-active] {
+  opacity: 1;
+  transform: scale(1);
+}
+.oil-stories {
+  position: relative;
+  background: var(--cream-dark);
+}
+/* Rough paper edges above and below the section, so its lines are not ruler cuts. */
+.oil-stories::before,
+.oil-stories::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.875rem;
+  background: var(--cream-dark);
+  mask-image: url("/images/stories-edge.svg");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+.oil-stories::before {
+  bottom: calc(100% - 0.5rem);
+}
+.oil-stories::after {
+  top: calc(100% - 0.5rem);
+  /* Flip so the rough side faces down; mirror too so it differs from the top. */
+  transform: scale(-1, -1);
+}
+.oil-stories-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+.oil-customer {
+  border-left: 1px solid var(--oil-rule);
+  padding-left: 4rem;
+}
+.oil-media-photo {
+  min-height: 14.375rem;
+  background: color-mix(in srgb, var(--olive-pale) 45%, var(--cream));
+}
+.oil-media-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--olive);
+}
+.oil-draft-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+.oil-media-note {
+  margin-top: 0.75rem !important;
+  color: var(--ink-light);
+  font-size: 0.8rem;
+}
+.oil-quotes {
+  color: var(--olive);
+}
+.oil-quote-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 15rem;
+  padding-top: 1.5rem;
+}
+.oil-quote-content > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.oil-quote-theme {
+  font: 400 clamp(1.8rem, 2.9vw, 2.9rem)/1.22 var(--brand-heading);
+  letter-spacing: -0.02em;
+  margin: 0 0 1.5rem !important;
+  white-space: pre-line;
+}
+.oil-quote-name {
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--olive);
+}
+.oil-quote-name::before {
+  content: "— ";
+}
+.oil-media,
+.oil-customer,
+.oil-quotes {
+  display: flex;
+  flex-direction: column;
+}
+.oil-quotes {
+  flex: 1;
+  margin-top: 2rem;
+}
+.oil-quotes .oil-dots {
+  margin-top: auto;
+}
+.oil-contact {
+  text-align: center;
+  /* Equal space above and below the content; the bottom also clears the footer
+     wave (same height as .footer-wave), so the content sits centred above it. */
+  padding-block: 5.5rem calc(5.5rem + clamp(3rem, 6vw, 5.625rem));
+}
+.oil-contact h2 {
+  margin: 1rem 0;
+}
+.oil-contact > p:not(.oil-kicker) {
+  color: var(--ink-light);
+  max-width: none;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.oil-contact-actions {
+  /* Two equal columns as wide as the widest button, so both buttons have the
+     same width. On narrow phones they stack, still at one width. */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: fit-content;
+  margin-inline: auto;
+  gap: 0.75rem;
+  margin-top: 1.8rem;
+}
+@media (max-width: 23.75em) {
+  .oil-contact-actions {
+    grid-template-columns: 1fr;
+  }
+}
+.oil-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.1rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.15rem;
+  background: var(--olive);
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.oil-button:hover {
+  background: var(--olive-light);
+}
+.oil-button-outline {
+  border: 1px solid var(--olive);
+  background: transparent;
+  color: var(--olive);
+}
+.oil-button-outline:hover {
+  background: color-mix(in srgb, var(--olive) 10%, transparent);
+}
+@media (max-width: 1100px) {
+  .oil-stories-grid {
+    gap: 2rem;
+  }
+  .oil-customer {
+    padding-left: 2rem;
+  }
+  .oil-product-image {
+    padding-inline: 0.8rem;
+  }
+  /* Same left line as the size number below it. */
+  .oil-product-index {
+    left: 0.8rem;
+  }
+}
+@media (max-width: 770px) {
+  .oil-intro {
+    padding-top: calc(4.5rem + 2rem);
+    padding-bottom: 0;
+    min-height: 0;
+  }
+  .oil-intro :is(h1, h2) {
+    font-size: clamp(3.2rem, 12vw, 5rem);
+  }
+  .oil-intro-bottom {
+    align-items: start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .oil-products {
+    padding-top: 1.25rem;
+  }
+  .oil-product-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .oil-product-image {
+    min-height: 19.375rem;
+    /* One column: wider cards get back the roomier side padding. */
+    padding-inline: 1.4rem;
+  }
+  .oil-product-index {
+    left: 1.4rem;
+  }
+  .oil-product-copy h2 {
+    font-size: 2rem;
+  }
+  .oil-product-copy p {
+    min-height: auto;
+    max-width: 45ch;
+  }
+  .oil-product-footnote {
+    padding-top: 2rem;
+  }
+  .oil-section-heading {
+    margin-bottom: 2rem;
+  }
+  .oil-process-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .oil-process-scene,
+  .oil-process-art-right .oil-process-scene {
+    position: relative;
+    inset: auto;
+    width: 100vw;
+    /* Full bleed: pull the art out of the container to the screen edge. */
+    margin-left: calc(50% - 50vw);
+    aspect-ratio: 3 / 2;
+    margin-top: -6rem;
+    padding-top: 6rem;
+    box-sizing: content-box;
+  }
+  .oil-process-art,
+  .oil-process-art-right .oil-process-art {
+    mask-image: linear-gradient(to bottom, black 65%, transparent);
+  }
+  .oil-process-art-note,
+  .oil-process-art-right .oil-process-art-note {
+    inset: 0 8% 12%;
+  }
+  .oil-production {
+    height: auto;
+    min-height: 0;
+    /* The bottom wave of the mask takes about 9% of the section height, so
+       the bottom padding must clear it or the wave cuts the step buttons. */
+    padding-block: 6rem 8.5rem;
+  }
+  /* The production section's bottom wave already adds space above. */
+  .oil-everyday {
+    padding-top: 2rem;
+  }
+  .oil-process-copy-area {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    padding-block: 1rem;
+  }
+  .oil-process-copy > p {
+    font-size: 0.9375rem;
+  }
+  .oil-process-copy h3 {
+    font-size: 2.5rem;
+    max-width: 20ch;
+  }
+  .oil-process-controls {
+    position: relative;
+    inset: auto;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    gap: 1.3rem;
+  }
+  .oil-step-list {
+    gap: 0.35rem;
+    width: 100%;
+  }
+  .oil-step {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.65rem;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+  }
+  .oil-step.is-active {
+    flex: 1;
+  }
+  .oil-step-label {
+    white-space: normal;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .oil-uses {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "media"
+      "texts"
+      "tabs";
+    gap: 1.5rem;
+  }
+  .oil-uses-media {
+    aspect-ratio: 4 / 3;
+    margin-block: 0;
+  }
+  .oil-uses-tabs {
+    gap: 0.75rem;
+  }
+  .oil-stories-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .oil-customer {
+    border-left: 0;
+    border-top: 1px solid var(--oil-rule);
+    padding: 2.5rem 0 0;
+  }
+  .oil-quote-content {
+    min-height: 13.125rem;
+  }
+  /* Avoid a single word alone on the last line of a quote. */
+  .oil-quote-theme {
+    text-wrap: pretty;
+  }
+  .oil-contact {
+    padding-block: 4rem 7rem;
+  }
+}
+/* Phones: justified text in a narrow column opens wide gaps between words. */
+@media (max-width: 480px) {
+  .oil-process-copy > p,
+  .oil-uses-text p {
+    text-align: left;
+    hyphens: manual;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oil-page *,
+  .oil-page *::before,
+  .oil-page *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  /* The progress bar drives the block change, so it keeps running. */
+  .oil-page .oil-uses-fill.is-running {
+    animation: oil-uses-fill var(--oil-uses-step) linear both !important;
+  }
+}
+
+.oil-media {
+  min-width: 0;
+}
+.oil-media-strip {
+  --oil-media-gap: 2.5rem;
+  display: flex;
+  gap: var(--oil-media-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-top: 2rem;
+}
+.oil-media-strip::-webkit-scrollbar {
+  display: none;
+}
+/* End spacer so the last (square) post can scroll to the centre. */
+.oil-media-strip::after {
+  content: "";
+  flex: 0 0
+    max(
+      0px,
+      calc((100% - min(100%, (100% - var(--oil-media-gap)) / 2 * 16 / 9)) / 2)
+    );
+  margin-left: calc(-1 * var(--oil-media-gap));
+}
+.oil-media-strip:focus-visible {
+  outline: 0.1875rem solid var(--olive-light);
+  outline-offset: 0.3125rem;
+}
+.oil-media-embed {
+  flex: 0 0 calc((100% - var(--oil-media-gap)) / 2);
+  min-width: 0;
+  aspect-ratio: 9 / 16;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--olive) 12%, transparent);
+  border-radius: 0.375rem;
+  background: var(--white);
+  box-shadow:
+    0 1px 0.125rem color-mix(in srgb, var(--olive) 8%, transparent),
+    0 0.625rem 1.5rem -14px color-mix(in srgb, var(--olive) 35%, transparent);
+  scroll-snap-align: center;
+}
+.oil-media-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0.1875rem;
+  background: var(--cream);
+}
+/* Reload button for an embed that failed. Shown on hover and focus, and
+   always on touch screens, where there is no hover. */
+.oil-media-reload {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cream) 92%, transparent);
+  color: var(--olive);
+  box-shadow: 0 0.125rem 0.5rem -2px color-mix(in srgb, var(--olive) 35%, transparent);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 200ms,
+    background-color 200ms;
+}
+.oil-media-embed:hover .oil-media-reload,
+.oil-media-reload:focus-visible {
+  opacity: 1;
+}
+.oil-media-reload:hover {
+  background: var(--cream);
+}
+.oil-media-reload:hover svg {
+  transform: rotate(90deg);
+}
+.oil-media-reload svg {
+  transition: transform 300ms;
+}
+.oil-media-reload:focus-visible {
+  outline: 0.1875rem solid var(--olive-light);
+  outline-offset: 0.125rem;
+}
+@media (hover: none) {
+  .oil-media-reload {
+    opacity: 1;
+  }
+}
+.oil-media-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (max-width: 770px) {
+  .oil-media-embed {
+    flex-basis: 100%;
+  }
+}
+.oil-media-embed.is-wide {
+  /* Square, as tall as the 9:16 cards beside it. */
+  flex-basis: min(100%, calc((100% - var(--oil-media-gap)) / 2 * 16 / 9));
+  aspect-ratio: 1;
+  align-self: center;
+}
+@media (max-width: 770px) {
+  .oil-media-embed.is-wide {
+    flex-basis: 100%;
+  }
+}
+.oil-media-divider {
+  flex: 0 0 0.125rem;
+  align-self: center;
+  height: 50%;
+  border-radius: 1px;
+  background: var(--olive);
+}
+
+/* Short entrance sequence, matching the home page's fade-up motion.
+   Base styles stay visible when animations are unavailable or disabled. */
+@media (prefers-reduced-motion: no-preference) {
+  .oil-intro :is(h1, h2),
+  .oil-intro-bottom,
+  .oil-product-card {
+    animation: oil-enter 800ms ease both;
+  }
+  .oil-intro :is(h1, h2) {
+    animation-duration: 900ms;
+    animation-delay: 500ms;
+  }
+  .oil-intro-bottom {
+    animation-delay: 700ms;
+  }
+  .oil-product-card:nth-child(1) {
+    animation-delay: 900ms;
+  }
+  .oil-product-card:nth-child(2) {
+    animation-delay: 1100ms;
+  }
+  .oil-product-card:nth-child(3) {
+    animation-delay: 1300ms;
+  }
+  .oil-intro-branch {
+    animation: oil-branch-enter 1400ms cubic-bezier(0.4, 0, 0.2, 1) 300ms both;
+  }
+}
+
+@keyframes oil-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes oil-branch-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* Wide artwork shows in full across the section. Its top and bottom fade
+   into the paper colour, and its own paper side sits under the text. */
+.oil-process-wide .oil-process-scene {
+  width: 100%;
+}
+.oil-process-wide .oil-process-art {
+  mask-image: none;
+}
+.oil-process-wide .oil-process-art img {
+  /* Slide the painting left so its plain paper edge sits under the text. */
+  inset: 44% auto auto -12% !important;
+  width: 95% !important;
+  height: auto !important;
+  aspect-ratio: 2072 / 759;
+  transform: translateY(-50%);
+  object-fit: cover;
+  mask-image:
+    linear-gradient(to bottom, transparent, black 14%, black 86%, transparent),
+    linear-gradient(to left, transparent, black 18%);
+  mask-composite: intersect;
+}
+.oil-process-wide .oil-process-copy {
+  width: 38%;
+}
+@media (max-width: 770px) {
+  .oil-process-wide .oil-process-scene {
+    width: 100vw;
+  }
+  .oil-process-wide .oil-process-art img {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    transform: none;
+    object-position: 20% center;
+    mask-image: linear-gradient(to bottom, black 65%, transparent);
+  }
+  .oil-process-wide .oil-process-copy {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+/* Shown in place of an embed until the visitor accepts Meta's cookies. */
+.oil-media-consent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--ink-light);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.oil-media-consent button {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--olive);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--olive);
+  font: 500 0.875rem/1 var(--brand-body);
+  cursor: pointer;
+  transition: background-color 200ms, color 200ms;
+}
+.oil-media-consent button:hover {
+  background: var(--olive);
+  color: var(--cream);
+}
+.oil-media-consent button:focus-visible {
+  outline: 0.1875rem solid var(--olive-light);
+  outline-offset: 0.1875rem;
+}

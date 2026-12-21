@@ -1,9 +1,0 @@
-/* Eyebrow — pequena etiqueta em maiúsculas acima dos títulos. */
-
-.eyebrow {
-  color: var(--cor-oliva);
-  font-size: var(--texto-xs);
-  font-weight: var(--peso-forte);
-  letter-spacing: var(--espacamento-letras);
-  text-transform: uppercase;
-}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <defs>
+    <filter id="paper-edge" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.08" numOctaves="3" seed="7" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper-edge)">
+    <path fill="white" d="M-20 63 C187 13 346 108 585 66 S920 24 1125 61 S1350 92 1460 46 L1460 855 C1238 819 1109 891 864 855 S504 819 288 864 S86 882 -20 855Z"/>
+  </g>
+</svg>
