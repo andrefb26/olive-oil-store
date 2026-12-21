@@ -37,11 +37,23 @@ npm run dev                   # http://localhost:3100
 npm test                      # uses TEST_DATABASE_URL, which it wipes
 ```
 
-Payment providers, e-mail and SMS switch on only when their keys are set; with none, orders are recorded and payment is arranged by hand. Use npm, not Bun (OpenNext switches to Bun when it finds `bun.lock`).
+Set NEXT_PUBLIC_DEMO_MODE="true" to show a demo badge and block search engines. Payment providers, e-mail and SMS switch on only when their keys are set; with none, orders are recorded and payment is arranged by hand. Use npm, not Bun (OpenNext switches to Bun when it finds `bun.lock`).
 
-## Deploy (Cloudflare Workers)
+## Deploy a public demo (Cloudflare Workers + Neon)
 
-Settings are in `wrangler.jsonc`; the ids in it are placeholders (`<HYPERDRIVE_ID>`, `<KV_NAMESPACE_ID>`). Create a Hyperdrive config and a KV namespace, set the secrets with `npx wrangler secret put`, then `npm run deploy`.
+All free tiers. Use test data only: leave every payment key empty, so orders are recorded but nobody is charged.
+
+1. **Database.** Create a free project at [neon.com](https://neon.com). Copy the connection string (and a second one without `-pooler` in the host, for backups if you want them).
+2. **Cloudflare.** Create a free account, then `npx wrangler login`.
+3. **Hyperdrive.** `npx wrangler hyperdrive create shop-db --connection-string="<DATABASE_URL>" --caching-disabled`, then paste the printed id over `<HYPERDRIVE_ID>` in `wrangler.jsonc`.
+4. **KV (page cache).** `npx wrangler kv namespace create NEXT_INC_CACHE_KV`, then paste the id over `<KV_NAMESPACE_ID>`.
+5. **Schema and seed.** From your machine: `DATABASE_URL="postgresql://…?sslmode=require" npm run db:setup` (asks for a demo admin email and password).
+6. **Secrets.** `npx wrangler secret put COOKIE_SECRET` (use `openssl rand -base64 48`), `CRON_SECRET` (any long random string) and `APP_URL` (the demo address, `https://…`). Leave `RESEND_API_KEY`, `IFTHENPAY_*` and `TWILIO_*` unset. Set `TURNSTILE_SECRET` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` only if you create a Turnstile widget, and `TURNSTILE_HOSTNAMES` to the demo hostname.
+7. **Demo mode.** Put `NEXT_PUBLIC_DEMO_MODE="true"` in `.env` (read at build time). It shows a "Demo" badge on every page, adds `noindex`, and makes `robots.txt` disallow everything.
+8. **Deploy.** `npm run deploy`. Wrangler prints a `*.workers.dev` address; open it and sign in at `/account/login` with the admin account.
+9. **Optional: restrict access.** Put the demo behind [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/policies/access/) (free for a few users) and allow recruiters' emails, or share the address only on request.
+
+Checks before sharing the link: the badge is visible, `/robots.txt` says `Disallow: /`, an order can be placed without any payment method, and `/admin` needs a sign-in. Use a throwaway admin password.
 
 ## Credits
 
