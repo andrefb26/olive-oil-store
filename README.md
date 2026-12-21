@@ -25,13 +25,45 @@ More detail, including the rules the code must never break, is in [`docs/shop.md
 
 The public shop runs on Cloudflare Workers with a separate Neon database that holds only fictional data. No real payment, e-mail or SMS keys are configured, so nothing is charged or sent. Please do not enter real personal data.
 
-The admin panel is not open to visitors. The admin features (products, orders and shipping, users, refunds, settings, reports, audit log) are shown in screenshots instead.
+The admin panel is not open to visitors. The admin features (products, orders and shipping, users, refunds, settings, reports, audit log) are shown in the [screenshots below](#admin-back-office) instead.
 
 **Try the purchase flow**
 
 1. Open a product, add it to the cart and go to checkout (as a guest, or after creating a customer account at `/account/register`).
 2. Fill in the details and choose **MB WAY** (needs a Portuguese mobile number such as `912 345 678`), **Multibanco** or **card**. These are simulated providers: no money moves and no card details are asked for.
 3. On the order page press **Simulate payment** (for card, you are taken to a stand-in payment page first). The order becomes **PAID** through the same code path as the real webhook, amount check included.
+
+## Admin back office
+
+Bilingual (PT / EN) like the shop. The screenshots use fictional orders and customers (`npm run db:demo-orders`).
+
+**Dashboard**: orders to prepare, paid sales, orders by status, and which payment, e-mail and anti-bot keys are configured.
+
+![Admin dashboard](docs/screenshots/admin-home.webp)
+
+**Orders**: filter by status, search by number, name or e-mail, then open an order to update its status, add tracking or refund it.
+
+![Orders list](docs/screenshots/admin-orders.webp)
+
+**Products**: price, packed weight (drives shipping), optional stock tracking and whether it is on sale.
+
+![Products](docs/screenshots/admin-products.webp)
+
+**Users**: customer and staff accounts and their orders. An admin can never be created from the panel, nor can the last active admin be demoted.
+
+![Users](docs/screenshots/admin-users.webp)
+
+**Shipping**: weight brackets per zone and the general rules; changes only affect new orders.
+
+![Shipping settings](docs/screenshots/admin-shipping.webp)
+
+**Reports**: paid sales by month, totals by status, units sold and sales by delivery method.
+
+![Reports](docs/screenshots/admin-reports.webp)
+
+**Audit log**: every admin action, with who did it and what changed.
+
+![Audit log](docs/screenshots/admin-audit.webp)
 
 ## Security notes
 
