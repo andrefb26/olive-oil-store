@@ -19,6 +19,27 @@ A bilingual (Portuguese / English) online shop for a small olive-oil mill, built
 
 More detail, including the rules the code must never break, is in [`docs/shop.md`](docs/shop.md).
 
+## Live demo
+
+**https://lagar-demo.website-lagar.workers.dev/**
+
+Hosted on Cloudflare Workers with a separate Neon database that holds only fictional data. No real payment, e-mail or SMS keys are configured, so nothing is charged or sent. Please do not enter real personal data: orders and accounts are visible to anyone with the admin login below, and the demo may be reset at any time.
+
+**Admin login** (`/account/login`, then `/admin`)
+
+| Email | Password |
+| --- | --- |
+| `admin@example.com` | `adminexample12345` |
+
+These credentials only work on the demo database. Anyone can use them, so the demo data can change.
+
+**Try the purchase flow**
+
+1. Open a product, add it to the cart and go to checkout (as a guest, or after creating a customer account at `/account/register`).
+2. Fill in the details and choose **MB WAY** (needs a Portuguese mobile number such as `912 345 678`), **Multibanco** or **card**. These are simulated providers: no money moves and no card details are asked for.
+3. On the order page press **Simulate payment** (for card, you are taken to a stand-in payment page first). The order becomes **PAID** through the same code path as the real webhook, amount check included.
+4. Sign in as admin and open `/admin` to see the order, change its status, add tracking and look at the audit log.
+
 ## Security notes
 
 Server-side totals, HMAC-signed order links for guests, hashed passwords, per-account lockout in the database, security headers and a content-security policy in `next.config.ts`, rate limiting, and audit logging of admin actions.
